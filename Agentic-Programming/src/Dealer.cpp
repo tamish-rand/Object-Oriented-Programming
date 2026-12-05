@@ -19,7 +19,7 @@ int Dealer::playTurn(Shoe& shoe) {
     revealHole();
     int drawn = 0;
     while (hands_[0].total() < kStandOn) {   // soft 17 is >= 17, so the dealer stands on it
-        hit(shoe);
+        if (!hit(shoe)) break;   // cannot happen (hand is open and < 17); prevents any endless loop
         ++drawn;
     }
     stand();

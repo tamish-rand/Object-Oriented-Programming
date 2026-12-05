@@ -34,11 +34,16 @@ std::string InputHandler::trim(const std::string& s) {
 
 std::optional<long long> InputHandler::parseWholeNumber(const std::string& text) {
     const std::string t = trim(text);
-    if (t.empty() || t.size() > kMaxDigits) return std::nullopt;
+    if (t.empty()) return std::nullopt;
     for (char c : t) {
         if (!std::isdigit(static_cast<unsigned char>(c))) return std::nullopt;
     }
-    return std::stoll(t);
+    // Strip leading zeros first so "0000000050" is read as 50 (keep one digit for "000" -> 0).
+    const std::size_t firstNonZero = t.find_first_not_of('0');
+    const std::string digits = (firstNonZero == std::string::npos) ? "0" : t.substr(firstNonZero);
+    // Only the significant digits are length-limited, so std::stoll can never overflow.
+    if (digits.size() > kMaxDigits) return std::nullopt;
+    return std::stoll(digits);
 }
 
 std::optional<int> InputHandler::readBet(int minBet, int maxBet) {
@@ -59,8 +64,9 @@ std::optional<int> InputHandler::readBet(int minBet, int maxBet) {
             out_ << "  '" << t << "' is not a valid whole number. Please enter digits only.\n";
             continue;
         }
-        // parseWholeNumber returns nullopt for digit strings too long to be a legal
-        // bet (avoids overflow), which is reported as out of range.
+        // parseWholeNumber ignores leading zeros and returns nullopt only for numbers
+        // with more than 9 significant digits (far too large; avoids overflow), which
+        // is reported with the same out-of-range message.
         std::optional<long long> value = parseWholeNumber(t);
         if (!value || *value < minBet || *value > maxBet) {
             out_ << "  Bet must be between " << minBet << " and " << maxBet << ".\n";

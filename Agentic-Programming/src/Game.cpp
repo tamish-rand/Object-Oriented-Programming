@@ -93,6 +93,14 @@ int Game::run() {
 }
 
 bool Game::playRound() {
+    // Guard: with fewer than kMinBet chips no legal bet exists (the prompt would show an
+    // impossible range like "10-5"). run() already checks this; the guard protects direct
+    // callers such as tests. Returning false means "no further round can be played".
+    if (player_.bankroll() < kMinBet) {
+        out_ << "You need at least " << kMinBet << " chips to place a bet.\n";
+        return false;
+    }
+
     // Between rounds every card is in the shoe, so this is the only place a reshuffle happens.
     if (shoe_.needsReshuffle()) {
         shoe_.reshuffle();
@@ -103,7 +111,12 @@ bool Game::playRound() {
     const int maxBet = std::min(kMaxBet, player_.bankroll());
     std::optional<int> bet = input_.readBet(kMinBet, maxBet);
     if (!bet) return false;               // EOF before any card is dealt: nothing to undo
-    player_.placeBet(*bet);
+    if (!player_.placeBet(*bet)) {
+        // Unreachable: readBet only returns values in [kMinBet, min(kMaxBet, bankroll)].
+        // Kept as a model-level check so a hand is never dealt with a bet of 0.
+        out_ << "That bet could not be placed.\n";
+        return false;
+    }
 
     // Deal order: player, dealer up, player, dealer hole.
     player_.hit(shoe_);
@@ -113,18 +126,16 @@ bool Game::playRound() {
     showTable();
 
     bool inputOpen = true;
-    const Card& up = dealer_.upCard();
-    const bool dealerCanPeek = up.isAce() || up.isTenValue();
 
-    if (dealerCanPeek && dealer_.peekForBlackjack()) {
+    // Rule 1: silent peek. peekForBlackjack() is true only for an A/10-value up card
+    // that completes a blackjack; when it is false nothing is printed or revealed.
+    if (dealer_.peekForBlackjack()) {
         // Rule 1: reveal and end the round at once. Player BJ pushes, otherwise
         // only the original bet is lost (no double/split happened yet).
         dealer_.revealHole();
         out_ << "Dealer checks the hole card... Dealer has BLACKJACK!\n";
         showTable();
     } else {
-        if (dealerCanPeek) out_ << "Dealer checks the hole card... no blackjack.\n";
-
         if (player_.hand(0).isBlackjack()) {
             // Rule 6: natural blackjack paid immediately, no player action.
             dealer_.revealHole();

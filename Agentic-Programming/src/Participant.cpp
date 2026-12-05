@@ -2,8 +2,14 @@
 
 Participant::Participant() : hands_(1) {}
 
-void Participant::hit(Shoe& shoe, std::size_t handIndex) {
-    hands_.at(handIndex).add(shoe.draw());
+bool Participant::hit(Shoe& shoe, std::size_t handIndex) {
+    if (handIndex >= hands_.size()) return false;
+    Hand& h = hands_[handIndex];
+    // A finished hand (stood, doubled, split aces) or a bust hand never takes a card.
+    // Checked before draw(), so a refused hit moves no card out of the shoe.
+    if (h.isFinished() || h.isBust()) return false;
+    h.add(shoe.draw());
+    return true;
 }
 
 void Participant::stand(std::size_t handIndex) {

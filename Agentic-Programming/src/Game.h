@@ -29,7 +29,9 @@ public:
     int run();
 
     // Plays exactly one round (reshuffling first if needed). Returns false if
-    // input ended (EOF) during the round, true otherwise. If EOF happens at the
+    // input ended (EOF) during the round, or if no round could be played because
+    // the bankroll is below kMinBet (no prompt, nothing dealt); true otherwise.
+    // If EOF happens at the
     // bet prompt no cards are dealt; if it happens during the player's turn,
     // all remaining hands stand and the round is finished normally.
     bool playRound();

@@ -295,3 +295,38 @@ Scripted runs via `printf ... | ./blackjack <seed>`:
 - Note for the Tester: on this machine Windows Application Control blocked a freshly
   compiled scratch driver executable (`drv.exe`), so I could not run a `stackTop`-based
   driver myself; `stackTop` was checked by code reading only.
+
+---
+
+# Iteration 2 - fixes for the Evaluator's six minor issues
+
+Input: `logs/evaluator_log.md` (READY, 0 critical, 6 minor) and `logs/tester_log.md`
+(260/260 passed). No rules, payouts or test hooks changed. The signatures used by
+`tests/test_blackjack.cpp` still compile. The one exception is `Participant::hit`, which
+now returns `bool` instead of `void`; callers that ignore the result are unaffected.
+
+| # | File | Change | Why |
+|---|---|---|---|
+| 1 | `Game.cpp` `playRound()` | Returns `false` straight away (one message, no prompt, nothing dealt) when `bankroll < kMinBet`. Now checks the result of `placeBet`: if it fails, it returns `false` before dealing. | `playRound()` is public for tests. Without the guard, a direct call with fewer than 10 chips asked for an impossible "10-5" bet. Returning `false` means "no further round can be played", so a caller that loops on `playRound()` stops instead of spinning. Ignoring `placeBet`'s result could, in theory, deal a hand with a bet of 0. `run()` behaviour is unchanged because it already checks the bankroll first. |
+| 2 | `Participant.h/.cpp` `hit()` | Now `bool hit(...)`. It refuses an invalid index, a finished hand (stood, doubled, split aces) or a bust hand, and returns `false` without drawing. | "Split aces get no more cards" and "a double takes exactly one card" were enforced only by Game's loop. They are now enforced in the model, just as `Player` already re-checks double and split. The check runs *before* `shoe.draw()`, so a refused hit moves no card and the 312 invariant holds. `Dealer::playTurn` breaks out of its loop if `hit` ever refuses (unreachable), so no endless loop is possible. |
+| 3 | `Game.cpp` `playRound()` | Removed the "Dealer checks the hole card... no blackjack." line and the unused `dealerCanPeek` local. The peek is now just `if (dealer_.peekForBlackjack())`. | Rule Clarification 1 says the peek is silent and "nothing is revealed" when there is no blackjack. The doc is the source of truth. When the dealer *has* blackjack, the hole card is still revealed with "Dealer has BLACKJACK!" as the rule requires. |
+| 4 | `Player.cpp` `showHand()` | A single (unsplit) doubled hand now shows "(doubled)" after its bet. | Matches the label split hands already had. |
+| 5 | `Player.cpp` `split()` | `hands_.push_back(std::move(second))` (added `<utility>`). | The comment says the card is moved, not copied. Now the code does that. It has no visible effect on behaviour or the card count. |
+| 6 | `InputHandler.cpp` `parseWholeNumber()` | After the all-digits check, leading zeros are stripped ("000" becomes "0"), and the 9-digit limit applies only to the significant digits. | `0000000050` was wrongly rejected as out of range. Huge numbers (more than 9 significant digits) still return `nullopt`, so `std::stoll` cannot overflow. `readBet` reports them with the usual "Bet must be between X and Y." message, the same one used for 501 or 0, which is accurate. |
+
+## Build and test results (iteration 2)
+
+- `g++ -std=c++17 -Wall -Wextra -o blackjack src/*.cpp`: exit 0, **no warnings**.
+- `g++ -std=c++17 -Wall -Wextra -Isrc -o tests/run_tests tests/test_blackjack.cpp <src/*.cpp except main.cpp>`:
+  exit 0, no warnings.
+- `tests/run_tests`: **228 passed, 1 failed, 229 total.** The only failure is
+  **U167 "Dealer A-up no BJ: 'no blackjack', player acts"**. It asserts that the
+  "no blackjack" text appears, which is exactly the message intentionally removed by fix 3.
+  The test needs updating by the Tester (for example: assert the player is prompted and the
+  output does *not* contain "no blackjack" or the hole card). I did not edit `tests/`.
+- Windows Application Control blocked the newly rebuilt `blackjack.exe` (Permission denied),
+  including after one rebuild, so I could not run piped game sessions this iteration. The
+  unit test binary did run. Fix 6 (leading zeros) and fix 4 (doubled label) were checked by
+  code reading only. No current unit test covers them directly, so the Tester may want to
+  add them, e.g. `parseWholeNumber("0000000050") == 50`, `parseWholeNumber("000") == 0`,
+  a 30-digit zero-padded `50` is accepted, and `"1" + 20 zeros` is rejected.

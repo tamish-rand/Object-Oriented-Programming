@@ -17,8 +17,10 @@ public:
     Participant();
     virtual ~Participant() = default;
 
-    // Draws one card from the shoe into the given hand.
-    void hit(Shoe& shoe, std::size_t handIndex = 0);
+    // Draws one card from the shoe into the given hand. Refuses (returns false and
+    // draws nothing) if the index is invalid or the hand is finished or bust, so
+    // "no hit on split aces / after a double / after standing" is enforced in the model.
+    bool hit(Shoe& shoe, std::size_t handIndex = 0);
 
     // Marks the given hand as finished (no more actions).
     void stand(std::size_t handIndex = 0);

@@ -1,6 +1,7 @@
 #include "Player.h"
 
 #include <iomanip>
+#include <utility>
 
 Player::Player(int startingBankroll) : bankroll_(startingBankroll) {}
 
@@ -56,7 +57,7 @@ bool Player::split(Shoe& shoe, std::size_t handIndex) {
     second.add(hands_[handIndex].removeSecondCard());   // card moves, never copied into existence
     second.markFromSplit(aces);
     hands_[handIndex].markFromSplit(aces);
-    hands_.push_back(second);                            // may reallocate: re-index below
+    hands_.push_back(std::move(second));                 // may reallocate: re-index below
 
     // Each split hand immediately receives its second card: hand 1 first, then hand 2.
     hands_[0].add(shoe.draw());
@@ -77,7 +78,8 @@ void Player::showHand(std::ostream& out) const {
     if (hands_.size() == 1) {
         const Hand& h = hands_[0];
         out << "  You    : " << std::left << std::setw(28) << h.cardsString()
-            << "(" << h.totalString() << ")   bet " << h.bet() << "\n";
+            << "(" << h.totalString() << ")   bet " << h.bet()
+            << (h.isDoubled() ? " (doubled)" : "") << "\n";
         return;
     }
     for (std::size_t i = 0; i < hands_.size(); ++i) {
