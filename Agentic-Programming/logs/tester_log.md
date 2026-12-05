@@ -997,3 +997,238 @@ timeout 300 ./blackjack_gui --autoplay 50; echo $?
 timeout 300 ./blackjack_gui --autoplay 200 --seed 7; echo $?
 timeout 300 ./blackjack_gui --bogus; echo $?    # expect usage, 2
 ```
+
+---
+
+# Phase 2, Iteration 2
+
+Input: the "Phase 2, Iteration 2" section of `logs/developer_log.md`. The changes are: the critical Play Again
+reshuffle fix through a single `enterBetting()`; `canDealerStep()`, `canNextRound()` and
+`canPlayAgain()`; `Dealer::upCardText()`; autoplay moved to `gui/AutoPlayer.*` and screenshots
+to `gui/ScreenshotSaver.*`; label and card-spacing layout; and the `BlackjackTable::shoeForTesting()`
+test seam. `src/` and `gui/` were not edited. Nothing committed.
+
+## Summary (Phase 2, iteration 2)
+
+| Suite | Passed | Failed | Total |
+|---|---|---|---|
+| Builds (GUI, console, unit-test binary, table-test binary; all `-Wall -Wextra`, 0 warnings) | 4 | 0 | 4 |
+| Regression: `tests/test_blackjack.cpp` U001-U265 | 265 | 0 | 265 |
+| Regression: `tests/test_table.cpp` T001-T270 (fuzz T264-T270 now extended, see below) | 270 | 0 | 270 |
+| New: `tests/test_table.cpp` T271-T365 | 95 | 0 | 95 |
+| Regression: `tests/blackbox.sh` B01-B36 (against `tests/blackjack_console.exe`) | 36 | 0 | 36 |
+| GUI runs: 3 autoplay + 4 bad-argument rechecks (G21-G27) | 7 | 0 | 7 |
+| **Total** | **677** | **0** | **677** |
+
+**No failures in the game code.** The critical fix is verified. The new Play Again test fails on
+the iteration-1 code and passes on the fixed code (see "How the Play Again test catches the bug").
+One new test (T293) failed on its first run because of **my own setup error**, not the product.
+229 simulated dealt cards plus a 4-card round gives 233, which is below the 234 threshold, so no reshuffle was
+due. I changed the setup to 231 dealt cards, and it passes. The game code was not involved.
+
+Manual visual checks are again **left to the human programmer in the loop**. These are the measured label
+widths (fix 2), the split-hand and long-hand card spacing (fix 6), the "showing A" / "BUST 23" /
+"BLACKJACK!" wording on screen, button appearance and F12 screenshots. Autoplay does not check how anything looks.
+
+## Build (Phase 2, iteration 2)
+
+| ID | Command | Result |
+|---|---|---|
+| BLD-I2-1 | `g++ -std=c++17 -Wall -Wextra -Isrc -o blackjack_gui gui/*.cpp src/Card.cpp src/Shoe.cpp src/Hand.cpp src/Participant.cpp src/Bettor.cpp src/Player.cpp src/Dealer.cpp src/Rules.cpp src/BlackjackTable.cpp -lraylib -lopengl32 -lgdi32 -lwinmm` (gui/*.cpp now includes AutoPlayer.cpp and ScreenshotSaver.cpp) | PASS - exit 0, 0 warnings |
+| BLD-I2-2 | `g++ -std=c++17 -Wall -Wextra -o tests/blackjack_console src/*.cpp` | PASS - exit 0, 0 warnings. The user's `blackjack.exe` was not touched or killed. |
+| BLD-I2-3 | `g++ -std=c++17 -Wall -Wextra -Isrc -o tests/run_tests tests/test_blackjack.cpp <src/*.cpp except main.cpp>` | PASS - exit 0, 0 warnings |
+| BLD-I2-4 | `g++ -std=c++17 -Wall -Wextra -Isrc -o tests/run_table_tests tests/test_table.cpp <model files, no raylib>` | PASS - exit 0, 0 warnings. Before and after adding the new tests. |
+
+Application Control blocked nothing.
+
+## Regression rerun
+
+| Suite | Result |
+|---|---|
+| `tests/run_tests` | **265 passed, 0 failed, 265 total** |
+| `tests/run_table_tests`, unchanged iteration-1 file, before any edit | **270 passed, 0 failed, 270 total** |
+| `BLACKJACK_EXE=./tests/blackjack_console.exe bash tests/blackbox.sh` | **36 passed, 0 failed, 36 total**. B23-B36 console output, including "(showing A)" / "(showing 10)" via the new `upCardText()`, still matches. |
+
+## Changes to the test file
+
+- **Test seam:** `tests/test_table.cpp` now stacks the shoe through `BlackjackTable::shoeForTesting()`.
+  The iteration-1 private-access idiom was removed. T001-T270 keep their IDs and all still pass.
+- **Fuzz extended (T264-T268):**
+  - `dealerStep`, `nextRound` and `playAgain` now get their expected legality from `canDealerStep()`, `canNextRound()` and `canPlayAgain()`. Each query is also cross-checked against the state rule.
+  - Play Again was already among the random actions and is now counted.
+  - **New invariant:** every time the table *enters* Betting (from RoundOver or GameOver), the shoe must not need a reshuffle and must hold more than 78 cards.
+  - Over 5 seeds x 2000 rounds there were 425,153 actions, 352 game overs and 352 Play Agains. **8 of those game overs were reached with an over-dealt shoe, and all 8 Play Agains reshuffled.** There were 0 violations.
+  - **Gap in my iteration-1 fuzz:** it also exercised Play Again 346 times, but it had no Betting-entry invariant, so it did not catch the Evaluator's critical bug. The new invariant closes that gap.
+
+## How the Play Again test catches the bug (T272-T288)
+
+Setup:
+- Starting bankroll 100.
+- 232 cards are "dealt" by moving them draw pile -> discard pile through `shoeForTesting()` (no card is lost, so 312 still holds).
+- A stacked 100-chip losing round (P 10,7 vs D 10,9) brings the total to **236 dealt (> 234)** with bankroll 0.
+- `nextRound()` -> GameOver, then `playAgain()`.
+
+- **Old code (HEAD before iteration 2):** `nextRound()` returned to GameOver before its
+  reshuffle check, and `playAgain()` never checked. Play Again therefore entered Betting with
+  **76 cards** in the draw pile, `reshuffledThisRound() == false`, and `needsReshuffle() == true`.
+  The first round after Play Again was dealt from a 72-card shoe. T278 (notice set), T279 (312 in the draw
+  pile), T281 (no reshuffle needed), T285 (> 78 cards in the first round) and T286 (308 cards) would
+  all fail.
+- **Proof by execution:** a scratch driver ran the same scenario against `git show HEAD` copies of
+  `BlackjackTable.*`/`Dealer.*`. It used the old private-access idiom, because the old header has no
+  `shoeForTesting()`. It lives in the scratchpad, not in the repo.
+  - Old code output: `after playAgain: reshuffled=0 cardsInShoe=76 needsReshuffle=1`, `first round after Play Again: cardsInShoe=72`, **FAIL** (exit 1).
+  - Same driver against the current code: `reshuffled=1 cardsInShoe=312 needsReshuffle=0`, first round 308, **PASS** (exit 0).
+- **New code:** all of T272-T288 pass.
+- **Boundary checks:**
+  - T292: exactly 234 dealt also reshuffles on Play Again.
+  - T289-T291: Play Again from a barely used shoe does *not* reshuffle.
+  - T293: the normal `nextRound()` path still reshuffles.
+
+## New tests (T271-T365)
+
+Groups:
+- T271: fuzz summary for the over-dealt Play Again scenario.
+- T272-T293: Play Again reshuffle.
+- T294-T349: `canDealerStep()` / `canNextRound()` / `canPlayAgain()`. Each query is checked against its action's actual result (run on a copy of the table) and against the state rule, in 9 table states: Betting; PlayerTurn; DealerTurn before and after the flip; RoundOver; RoundOver with bankroll 0; GameOver with starting bankroll 100; GameOver with starting bankroll 5 and with 9. Starting bankroll 10 is also checked.
+- T350-T357: `Dealer::upCardText()` for an Ace, 10, J, Q, K, a 7, and an empty hand; also its use in the console `showHand`.
+- T358-T365: `shoeForTesting()`.
+
+| ID | Description | Setup | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| T271 | fuzz reached GameOver with an over-dealt shoe and Play Again reshuffled it | sum of the 5 fuzz seeds | true | true | PASS |
+| T272 | precondition: GameOver | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | GameOver | GameOver | PASS |
+| T273 | precondition: 236 dealt since shuffle (> 234) | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | 236 | 236 | PASS |
+| T274 | precondition: shoe needs a reshuffle at GameOver | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | true | true | PASS |
+| T275 | GameOver itself does not reshuffle (draw pile 76) | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | 76 | 76 | PASS |
+| T276 | playAgain accepted | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | true | true | PASS |
+| T277 | Play Again -> Betting | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | Betting | Betting | PASS |
+| T278 | Play Again from over-dealt shoe sets the reshuffle notice | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | true | true | PASS |
+| T279 | Play Again reshuffled: 312 cards in the draw pile | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | 312 | 312 | PASS |
+| T280 | Play Again reshuffled: discard pile empty | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | 0 | 0 | PASS |
+| T281 | Play Again: shoe no longer needs a reshuffle | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | true | true | PASS |
+| T282 | Play Again: bankroll reset to starting 100 | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | 100 | 100 | PASS |
+| T283 | Play Again: pending bet 0 | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | 0 | 0 | PASS |
+| T284 | first round after Play Again: deal accepted | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | true | true | PASS |
+| T285 | first round after Play Again: more than 78 cards in the shoe | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | true | true | PASS |
+| T286 | first round after Play Again: 308 cards in the shoe | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | 308 | 308 | PASS |
+| T287 | reshuffle notice cleared by the first deal | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | true | true | PASS |
+| T288 | 312 accounted in the first round after Play Again | bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | 312 | 312 | PASS |
+| T289 | playAgain accepted | bankroll 100; 10 cards simulated dealt; lose 100 -> 14 dealt; nextRound; playAgain | true | true | PASS |
+| T290 | Play Again from a fresh shoe: no reshuffle, no notice | bankroll 100; 10 cards simulated dealt; lose 100 -> 14 dealt; nextRound; playAgain | true | true | PASS |
+| T291 | Play Again from a fresh shoe: draw pile keeps 298 | bankroll 100; 10 cards simulated dealt; lose 100 -> 14 dealt; nextRound; playAgain | 298 | 298 | PASS |
+| T292 | exactly 234 dealt: Play Again reshuffles (>= 75%) | bankroll 100; 230 cards simulated dealt; lose 100 -> 234 dealt (exactly 75%); nextRound; playAgain | true | true | PASS |
+| T293 | normal nextRound path still reshuffles at >= 75% | bankroll 1000 table; 231 simulated dealt; one bet-10 stand round (>= 4 cards -> >= 235 dealt); nextRound | true | true | PASS |
+| T294 | canDealerStep() == dealerStep() result | Betting (fresh) | false | false | PASS |
+| T295 | canNextRound() == nextRound() result | Betting (fresh) | false | false | PASS |
+| T296 | canPlayAgain() == playAgain() result | Betting (fresh) | false | false | PASS |
+| T297 | canDealerStep() true only in DealerTurn | Betting (fresh) | false | false | PASS |
+| T298 | canNextRound() true only in RoundOver | Betting (fresh) | false | false | PASS |
+| T299 | canPlayAgain() true only in GameOver with starting bankroll >= 10 | Betting (fresh) | false | false | PASS |
+| T300 | canDealerStep() == dealerStep() result | PlayerTurn | false | false | PASS |
+| T301 | canNextRound() == nextRound() result | PlayerTurn | false | false | PASS |
+| T302 | canPlayAgain() == playAgain() result | PlayerTurn | false | false | PASS |
+| T303 | canDealerStep() true only in DealerTurn | PlayerTurn | false | false | PASS |
+| T304 | canNextRound() true only in RoundOver | PlayerTurn | false | false | PASS |
+| T305 | canPlayAgain() true only in GameOver with starting bankroll >= 10 | PlayerTurn | false | false | PASS |
+| T306 | canDealerStep() == dealerStep() result | DealerTurn, hole hidden | true | true | PASS |
+| T307 | canNextRound() == nextRound() result | DealerTurn, hole hidden | false | false | PASS |
+| T308 | canPlayAgain() == playAgain() result | DealerTurn, hole hidden | false | false | PASS |
+| T309 | canDealerStep() true only in DealerTurn | DealerTurn, hole hidden | true | true | PASS |
+| T310 | canNextRound() true only in RoundOver | DealerTurn, hole hidden | false | false | PASS |
+| T311 | canPlayAgain() true only in GameOver with starting bankroll >= 10 | DealerTurn, hole hidden | false | false | PASS |
+| T312 | canDealerStep() == dealerStep() result | DealerTurn, hole shown | true | true | PASS |
+| T313 | canNextRound() == nextRound() result | DealerTurn, hole shown | false | false | PASS |
+| T314 | canPlayAgain() == playAgain() result | DealerTurn, hole shown | false | false | PASS |
+| T315 | canDealerStep() true only in DealerTurn | DealerTurn, hole shown | true | true | PASS |
+| T316 | canNextRound() true only in RoundOver | DealerTurn, hole shown | false | false | PASS |
+| T317 | canPlayAgain() true only in GameOver with starting bankroll >= 10 | DealerTurn, hole shown | false | false | PASS |
+| T318 | canDealerStep() == dealerStep() result | RoundOver | false | false | PASS |
+| T319 | canNextRound() == nextRound() result | RoundOver | true | true | PASS |
+| T320 | canPlayAgain() == playAgain() result | RoundOver | false | false | PASS |
+| T321 | canDealerStep() true only in DealerTurn | RoundOver | false | false | PASS |
+| T322 | canNextRound() true only in RoundOver | RoundOver | true | true | PASS |
+| T323 | canPlayAgain() true only in GameOver with starting bankroll >= 10 | RoundOver | false | false | PASS |
+| T324 | canDealerStep() == dealerStep() result | RoundOver, bankroll 0 | false | false | PASS |
+| T325 | canNextRound() == nextRound() result | RoundOver, bankroll 0 | true | true | PASS |
+| T326 | canPlayAgain() == playAgain() result | RoundOver, bankroll 0 | false | false | PASS |
+| T327 | canDealerStep() true only in DealerTurn | RoundOver, bankroll 0 | false | false | PASS |
+| T328 | canNextRound() true only in RoundOver | RoundOver, bankroll 0 | true | true | PASS |
+| T329 | canPlayAgain() true only in GameOver with starting bankroll >= 10 | RoundOver, bankroll 0 | false | false | PASS |
+| T330 | canDealerStep() == dealerStep() result | GameOver, starting bankroll 100 | false | false | PASS |
+| T331 | canNextRound() == nextRound() result | GameOver, starting bankroll 100 | false | false | PASS |
+| T332 | canPlayAgain() == playAgain() result | GameOver, starting bankroll 100 | true | true | PASS |
+| T333 | canDealerStep() true only in DealerTurn | GameOver, starting bankroll 100 | false | false | PASS |
+| T334 | canNextRound() true only in RoundOver | GameOver, starting bankroll 100 | false | false | PASS |
+| T335 | canPlayAgain() true only in GameOver with starting bankroll >= 10 | GameOver, starting bankroll 100 | true | true | PASS |
+| T336 | canDealerStep() == dealerStep() result | GameOver, starting bankroll 5 | false | false | PASS |
+| T337 | canNextRound() == nextRound() result | GameOver, starting bankroll 5 | false | false | PASS |
+| T338 | canPlayAgain() == playAgain() result | GameOver, starting bankroll 5 | false | false | PASS |
+| T339 | canDealerStep() true only in DealerTurn | GameOver, starting bankroll 5 | false | false | PASS |
+| T340 | canNextRound() true only in RoundOver | GameOver, starting bankroll 5 | false | false | PASS |
+| T341 | canPlayAgain() true only in GameOver with starting bankroll >= 10 | GameOver, starting bankroll 5 | false | false | PASS |
+| T342 | canDealerStep() == dealerStep() result | GameOver, starting bankroll 9 | false | false | PASS |
+| T343 | canNextRound() == nextRound() result | GameOver, starting bankroll 9 | false | false | PASS |
+| T344 | canPlayAgain() == playAgain() result | GameOver, starting bankroll 9 | false | false | PASS |
+| T345 | canDealerStep() true only in DealerTurn | GameOver, starting bankroll 9 | false | false | PASS |
+| T346 | canNextRound() true only in RoundOver | GameOver, starting bankroll 9 | false | false | PASS |
+| T347 | canPlayAgain() true only in GameOver with starting bankroll >= 10 | GameOver, starting bankroll 9 | false | false | PASS |
+| T348 | starting bankroll 10 is playable (Betting) | table with starting bankroll 10 | Betting | Betting | PASS |
+| T349 | canPlayAgain false in Betting with starting 10 | table with starting bankroll 10 | true | true | PASS |
+| T350 | upCardText for an Ace | P 10,7 / D A,9 (A up, no blackjack) | showing A | showing A | PASS |
+| T351 | console showHand uses it: '(showing A)' and '[?]' | P 10,7 / D A,9 (A up, no blackjack) | true | true | PASS |
+| T352 | upCardText for a 10 (10-value) | P 9,7 / D 10,8 | showing 10 | showing 10 | PASS |
+| T353 | upCardText for a J (10-value) | P 9,7 / D J,8 | showing 10 | showing 10 | PASS |
+| T354 | upCardText for a Q (10-value) | P 9,7 / D Q,8 | showing 10 | showing 10 | PASS |
+| T355 | upCardText for a K (10-value) | P 9,7 / D K,8 | showing 10 | showing 10 | PASS |
+| T356 | upCardText for a 7 | P 9,7 / D 7,8 | showing 7 | showing 7 | PASS |
+| T357 | upCardText with no cards is empty (no crash) | fresh table, dealer has no cards |  |  | PASS |
+| T358 | shoeForTesting returns the same shoe every call | fresh table seed 41 | true | true | PASS |
+| T359 | shoeForTesting draw pile == cardsInShoe() | fresh table seed 41 | 312 | 312 | PASS |
+| T360 | stackTop through the seam succeeds | fresh table seed 41 | true | true | PASS |
+| T361 | 312 still accounted after stacking | fresh table seed 41 | 312 | 312 | PASS |
+| T362 | stacked cards are dealt: player 8,8 | fresh table seed 41 | true | true | PASS |
+| T363 | stacked cards are dealt: dealer up 3 | fresh table seed 41 | showing 3 | showing 3 | PASS |
+| T364 | stacked pair can be split | fresh table seed 41 | true | true | PASS |
+| T365 | draw+discard via seam keeps 312 accounted | fresh table seed 41 | 312 | 312 | PASS |
+
+## GUI runs (Phase 2, iteration 2)
+
+Run from Git Bash with `PATH=/c/msys64/ucrt64/bin:$PATH`. Each run is wrapped in `timeout 300`; exit 124 would mean
+the run was cut off. The autoplay window was visible on screen during each run.
+
+| ID | Command | Expected | Exit | Wall time | Output line | Result |
+|---|---|---|---|---|---|---|
+| G21 | `blackjack_gui --autoplay 50` | exit 0, PASS | 0 | 49 s | `AUTOPLAY PASS: 50 rounds, 1488 frames checked, 135 illegal actions probed and refused, final bankroll 850, cards 312/312.` | PASS |
+| G22 | `blackjack_gui --autoplay 300 --seed 7` | exit 0, PASS | 0 | 281 s | `AUTOPLAY PASS: 300 rounds, 8731 frames checked, 712 illegal actions probed and refused, final bankroll 540, cards 312/312.` | PASS |
+| G23 | `blackjack_gui --autoplay 300 --seed 2026` | exit 0, PASS | 0 | 257 s | `AUTOPLAY PASS: 300 rounds, 12356 frames checked, 744 illegal actions probed and refused, final bankroll 1995, cards 312/312.` | PASS |
+| G24 | `blackjack_gui --autoplay` | usage, exit 2 | 2 | - | `Usage: blackjack_gui [--autoplay N] [--seed S \| S]` | PASS |
+| G25 | `blackjack_gui --autoplay 0` | usage, exit 2 | 2 | - | usage line | PASS |
+| G26 | `blackjack_gui --bogus` | usage, exit 2 | 2 | - | usage line | PASS |
+| G27 | `blackjack_gui --seed xyz` | usage, exit 2 | 2 | - | usage line | PASS |
+
+These runs include the Developer's new per-frame autoplay check, which fails a run that begins Betting with 78 or fewer cards ("missed reshuffle").
+
+Notes on the GUI runs (not failures):
+1. The PASS line does not report how many game overs and Play Agains happened, so this log
+   cannot show how often those paths ran in G22/G23. The model-level fuzz above counts them:
+   352 Play Agains, 8 of them from an over-dealt shoe. *Suggestion:* add the game-over and
+   Play Again counts to the AUTOPLAY PASS line.
+2. The 300-round runs took 257-281 s, close to the 300 s timeout. Future runs should use a
+   larger timeout (for example `timeout 600`) or fewer rounds, so that a slow machine is not
+   reported as a hang.
+
+## Failures for the Developer (Phase 2, iteration 2)
+
+None. All 677 checks passed. The critical Play Again fix is verified by both the unit tests and execution.
+
+## How to re-run (Phase 2, iteration 2)
+
+```
+export PATH=/c/msys64/ucrt64/bin:$PATH
+g++ -std=c++17 -Wall -Wextra -Isrc -o tests/run_table_tests tests/test_table.cpp src/Card.cpp src/Shoe.cpp src/Hand.cpp src/Participant.cpp src/Bettor.cpp src/Player.cpp src/Dealer.cpp src/Rules.cpp src/BlackjackTable.cpp
+./tests/run_table_tests > tests/table_output.txt      # 365 checks
+./tests/run_tests > tests/unit_output.txt             # 265 checks
+BLACKJACK_EXE=./tests/blackjack_console.exe bash tests/blackbox.sh
+timeout 600 ./blackjack_gui --autoplay 300 --seed 7; echo $?
+```

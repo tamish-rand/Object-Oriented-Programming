@@ -261,13 +261,108 @@
 [PASS] T261 shoe never ran far past 75% (no mid-round reshuffle needed) | setup: seed 11; 300 rounds bet 10 + stand | expected: true | actual: true
 [PASS] T262 75% dealt while still in RoundOver: no reshuffle yet | setup: seed 12; deal until 234 dealt, check flag only at nextRound | expected: true | actual: true
 [PASS] T263 nextRound reshuffles: flag set, 312 in draw pile | setup: seed 12; deal until 234 dealt, check flag only at nextRound | expected: true | actual: true
-[PASS] T264 fuzz seed 101: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 101, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 83324, accepted 12598, refused 70726, splits 30, doubles 518, reshuffles 44, game overs 80
-[PASS] T265 fuzz seed 202: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 202, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 82735, accepted 12465, refused 70270, splits 38, doubles 586, reshuffles 45, game overs 58
-[PASS] T266 fuzz seed 303: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 303, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 88231, accepted 12554, refused 75677, splits 38, doubles 538, reshuffles 45, game overs 74
-[PASS] T267 fuzz seed 404: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 404, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 82555, accepted 12491, refused 70064, splits 31, doubles 508, reshuffles 44, game overs 71
-[PASS] T268 fuzz seed 505: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 505, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 82443, accepted 12516, refused 69927, splits 28, doubles 557, reshuffles 44, game overs 63
+[PASS] T264 fuzz seed 101: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 101, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 83440, accepted 12496, refused 70944, splits 30, doubles 502, reshuffles 41, game overs 64, play agains 64 (3 reshuffled), over-dealt game overs 3, Betting entries checked 1999
+[PASS] T265 fuzz seed 202: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 202, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 86413, accepted 12539, refused 73874, splits 27, doubles 543, reshuffles 41, game overs 79, play agains 79 (3 reshuffled), over-dealt game overs 3, Betting entries checked 1999
+[PASS] T266 fuzz seed 303: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 303, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 89618, accepted 12568, refused 77050, splits 38, doubles 543, reshuffles 44, game overs 74, play agains 74 (1 reshuffled), over-dealt game overs 1, Betting entries checked 1999
+[PASS] T267 fuzz seed 404: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 404, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 83239, accepted 12530, refused 70709, splits 30, doubles 518, reshuffles 43, game overs 72, play agains 72 (1 reshuffled), over-dealt game overs 1, Betting entries checked 1999
+[PASS] T268 fuzz seed 505: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 505, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 82443, accepted 12516, refused 69927, splits 28, doubles 557, reshuffles 44, game overs 63, play agains 63 (0 reshuffled), over-dealt game overs 0, Betting entries checked 1999
 [PASS] T269 fuzz total rounds | setup: sum of the 5 fuzz seeds | expected: 10000 | actual: 10000
 [PASS] T270 fuzz exercised splits, doubles, reshuffles and game overs | setup: sum of the 5 fuzz seeds | expected: true | actual: true
-  fuzz totals: 419288 actions, 356664 refused with no change, 165 splits, 2707 doubles, 222 reshuffles, 346 game overs
+  fuzz totals: 425153 actions, 362504 refused with no change, 153 splits, 2663 doubles, 213 reshuffles, 352 game overs, 352 play agains (8 reshuffled), 8 game overs reached with an over-dealt shoe
+[PASS] T271 fuzz reached GameOver with an over-dealt shoe and Play Again reshuffled it | setup: sum of the 5 fuzz seeds | expected: true | actual: true
+[PASS] T272 precondition: GameOver | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: GameOver | actual: GameOver
+[PASS] T273 precondition: 236 dealt since shuffle (> 234) | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: 236 | actual: 236
+[PASS] T274 precondition: shoe needs a reshuffle at GameOver | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: true | actual: true
+[PASS] T275 GameOver itself does not reshuffle (draw pile 76) | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: 76 | actual: 76
+[PASS] T276 playAgain accepted | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: true | actual: true
+[PASS] T277 Play Again -> Betting | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: Betting | actual: Betting
+[PASS] T278 Play Again from over-dealt shoe sets the reshuffle notice | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: true | actual: true
+[PASS] T279 Play Again reshuffled: 312 cards in the draw pile | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: 312 | actual: 312
+[PASS] T280 Play Again reshuffled: discard pile empty | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: 0 | actual: 0
+[PASS] T281 Play Again: shoe no longer needs a reshuffle | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: true | actual: true
+[PASS] T282 Play Again: bankroll reset to starting 100 | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: 100 | actual: 100
+[PASS] T283 Play Again: pending bet 0 | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: 0 | actual: 0
+[PASS] T284 first round after Play Again: deal accepted | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: true | actual: true
+[PASS] T285 first round after Play Again: more than 78 cards in the shoe | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: true | actual: true
+[PASS] T286 first round after Play Again: 308 cards in the shoe | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: 308 | actual: 308
+[PASS] T287 reshuffle notice cleared by the first deal | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: true | actual: true
+[PASS] T288 312 accounted in the first round after Play Again | setup: bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 lose -> 236 dealt; nextRound | expected: 312 | actual: 312
+[PASS] T289 playAgain accepted | setup: bankroll 100; 10 cards simulated dealt; lose 100 -> 14 dealt; nextRound; playAgain | expected: true | actual: true
+[PASS] T290 Play Again from a fresh shoe: no reshuffle, no notice | setup: bankroll 100; 10 cards simulated dealt; lose 100 -> 14 dealt; nextRound; playAgain | expected: true | actual: true
+[PASS] T291 Play Again from a fresh shoe: draw pile keeps 298 | setup: bankroll 100; 10 cards simulated dealt; lose 100 -> 14 dealt; nextRound; playAgain | expected: 298 | actual: 298
+[PASS] T292 exactly 234 dealt: Play Again reshuffles (>= 75%) | setup: bankroll 100; 230 cards simulated dealt; lose 100 -> 234 dealt (exactly 75%); nextRound; playAgain | expected: true | actual: true
+[PASS] T293 normal nextRound path still reshuffles at >= 75% | setup: bankroll 1000 table; 231 simulated dealt; one bet-10 stand round (>= 4 cards -> >= 235 dealt); nextRound | expected: true | actual: true
+[PASS] T294 canDealerStep() == dealerStep() result | setup: Betting (fresh) | expected: false | actual: false
+[PASS] T295 canNextRound() == nextRound() result | setup: Betting (fresh) | expected: false | actual: false
+[PASS] T296 canPlayAgain() == playAgain() result | setup: Betting (fresh) | expected: false | actual: false
+[PASS] T297 canDealerStep() true only in DealerTurn | setup: Betting (fresh) | expected: false | actual: false
+[PASS] T298 canNextRound() true only in RoundOver | setup: Betting (fresh) | expected: false | actual: false
+[PASS] T299 canPlayAgain() true only in GameOver with starting bankroll >= 10 | setup: Betting (fresh) | expected: false | actual: false
+[PASS] T300 canDealerStep() == dealerStep() result | setup: PlayerTurn | expected: false | actual: false
+[PASS] T301 canNextRound() == nextRound() result | setup: PlayerTurn | expected: false | actual: false
+[PASS] T302 canPlayAgain() == playAgain() result | setup: PlayerTurn | expected: false | actual: false
+[PASS] T303 canDealerStep() true only in DealerTurn | setup: PlayerTurn | expected: false | actual: false
+[PASS] T304 canNextRound() true only in RoundOver | setup: PlayerTurn | expected: false | actual: false
+[PASS] T305 canPlayAgain() true only in GameOver with starting bankroll >= 10 | setup: PlayerTurn | expected: false | actual: false
+[PASS] T306 canDealerStep() == dealerStep() result | setup: DealerTurn, hole hidden | expected: true | actual: true
+[PASS] T307 canNextRound() == nextRound() result | setup: DealerTurn, hole hidden | expected: false | actual: false
+[PASS] T308 canPlayAgain() == playAgain() result | setup: DealerTurn, hole hidden | expected: false | actual: false
+[PASS] T309 canDealerStep() true only in DealerTurn | setup: DealerTurn, hole hidden | expected: true | actual: true
+[PASS] T310 canNextRound() true only in RoundOver | setup: DealerTurn, hole hidden | expected: false | actual: false
+[PASS] T311 canPlayAgain() true only in GameOver with starting bankroll >= 10 | setup: DealerTurn, hole hidden | expected: false | actual: false
+[PASS] T312 canDealerStep() == dealerStep() result | setup: DealerTurn, hole shown | expected: true | actual: true
+[PASS] T313 canNextRound() == nextRound() result | setup: DealerTurn, hole shown | expected: false | actual: false
+[PASS] T314 canPlayAgain() == playAgain() result | setup: DealerTurn, hole shown | expected: false | actual: false
+[PASS] T315 canDealerStep() true only in DealerTurn | setup: DealerTurn, hole shown | expected: true | actual: true
+[PASS] T316 canNextRound() true only in RoundOver | setup: DealerTurn, hole shown | expected: false | actual: false
+[PASS] T317 canPlayAgain() true only in GameOver with starting bankroll >= 10 | setup: DealerTurn, hole shown | expected: false | actual: false
+[PASS] T318 canDealerStep() == dealerStep() result | setup: RoundOver | expected: false | actual: false
+[PASS] T319 canNextRound() == nextRound() result | setup: RoundOver | expected: true | actual: true
+[PASS] T320 canPlayAgain() == playAgain() result | setup: RoundOver | expected: false | actual: false
+[PASS] T321 canDealerStep() true only in DealerTurn | setup: RoundOver | expected: false | actual: false
+[PASS] T322 canNextRound() true only in RoundOver | setup: RoundOver | expected: true | actual: true
+[PASS] T323 canPlayAgain() true only in GameOver with starting bankroll >= 10 | setup: RoundOver | expected: false | actual: false
+[PASS] T324 canDealerStep() == dealerStep() result | setup: RoundOver, bankroll 0 | expected: false | actual: false
+[PASS] T325 canNextRound() == nextRound() result | setup: RoundOver, bankroll 0 | expected: true | actual: true
+[PASS] T326 canPlayAgain() == playAgain() result | setup: RoundOver, bankroll 0 | expected: false | actual: false
+[PASS] T327 canDealerStep() true only in DealerTurn | setup: RoundOver, bankroll 0 | expected: false | actual: false
+[PASS] T328 canNextRound() true only in RoundOver | setup: RoundOver, bankroll 0 | expected: true | actual: true
+[PASS] T329 canPlayAgain() true only in GameOver with starting bankroll >= 10 | setup: RoundOver, bankroll 0 | expected: false | actual: false
+[PASS] T330 canDealerStep() == dealerStep() result | setup: GameOver, starting bankroll 100 | expected: false | actual: false
+[PASS] T331 canNextRound() == nextRound() result | setup: GameOver, starting bankroll 100 | expected: false | actual: false
+[PASS] T332 canPlayAgain() == playAgain() result | setup: GameOver, starting bankroll 100 | expected: true | actual: true
+[PASS] T333 canDealerStep() true only in DealerTurn | setup: GameOver, starting bankroll 100 | expected: false | actual: false
+[PASS] T334 canNextRound() true only in RoundOver | setup: GameOver, starting bankroll 100 | expected: false | actual: false
+[PASS] T335 canPlayAgain() true only in GameOver with starting bankroll >= 10 | setup: GameOver, starting bankroll 100 | expected: true | actual: true
+[PASS] T336 canDealerStep() == dealerStep() result | setup: GameOver, starting bankroll 5 | expected: false | actual: false
+[PASS] T337 canNextRound() == nextRound() result | setup: GameOver, starting bankroll 5 | expected: false | actual: false
+[PASS] T338 canPlayAgain() == playAgain() result | setup: GameOver, starting bankroll 5 | expected: false | actual: false
+[PASS] T339 canDealerStep() true only in DealerTurn | setup: GameOver, starting bankroll 5 | expected: false | actual: false
+[PASS] T340 canNextRound() true only in RoundOver | setup: GameOver, starting bankroll 5 | expected: false | actual: false
+[PASS] T341 canPlayAgain() true only in GameOver with starting bankroll >= 10 | setup: GameOver, starting bankroll 5 | expected: false | actual: false
+[PASS] T342 canDealerStep() == dealerStep() result | setup: GameOver, starting bankroll 9 | expected: false | actual: false
+[PASS] T343 canNextRound() == nextRound() result | setup: GameOver, starting bankroll 9 | expected: false | actual: false
+[PASS] T344 canPlayAgain() == playAgain() result | setup: GameOver, starting bankroll 9 | expected: false | actual: false
+[PASS] T345 canDealerStep() true only in DealerTurn | setup: GameOver, starting bankroll 9 | expected: false | actual: false
+[PASS] T346 canNextRound() true only in RoundOver | setup: GameOver, starting bankroll 9 | expected: false | actual: false
+[PASS] T347 canPlayAgain() true only in GameOver with starting bankroll >= 10 | setup: GameOver, starting bankroll 9 | expected: false | actual: false
+[PASS] T348 starting bankroll 10 is playable (Betting) | setup: table with starting bankroll 10 | expected: Betting | actual: Betting
+[PASS] T349 canPlayAgain false in Betting with starting 10 | setup: table with starting bankroll 10 | expected: true | actual: true
+[PASS] T350 upCardText for an Ace | setup: P 10,7 / D A,9 (A up, no blackjack) | expected: showing A | actual: showing A
+[PASS] T351 console showHand uses it: '(showing A)' and '[?]' | setup: P 10,7 / D A,9 (A up, no blackjack) | expected: true | actual: true
+[PASS] T352 upCardText for a 10 (10-value) | setup: P 9,7 / D 10,8 | expected: showing 10 | actual: showing 10
+[PASS] T353 upCardText for a J (10-value) | setup: P 9,7 / D J,8 | expected: showing 10 | actual: showing 10
+[PASS] T354 upCardText for a Q (10-value) | setup: P 9,7 / D Q,8 | expected: showing 10 | actual: showing 10
+[PASS] T355 upCardText for a K (10-value) | setup: P 9,7 / D K,8 | expected: showing 10 | actual: showing 10
+[PASS] T356 upCardText for a 7 | setup: P 9,7 / D 7,8 | expected: showing 7 | actual: showing 7
+[PASS] T357 upCardText with no cards is empty (no crash) | setup: fresh table, dealer has no cards | expected:  | actual: 
+[PASS] T358 shoeForTesting returns the same shoe every call | setup: fresh table seed 41 | expected: true | actual: true
+[PASS] T359 shoeForTesting draw pile == cardsInShoe() | setup: fresh table seed 41 | expected: 312 | actual: 312
+[PASS] T360 stackTop through the seam succeeds | setup: fresh table seed 41 | expected: true | actual: true
+[PASS] T361 312 still accounted after stacking | setup: fresh table seed 41 | expected: 312 | actual: 312
+[PASS] T362 stacked cards are dealt: player 8,8 | setup: fresh table seed 41 | expected: true | actual: true
+[PASS] T363 stacked cards are dealt: dealer up 3 | setup: fresh table seed 41 | expected: showing 3 | actual: showing 3
+[PASS] T364 stacked pair can be split | setup: fresh table seed 41 | expected: true | actual: true
+[PASS] T365 draw+discard via seam keeps 312 accounted | setup: fresh table seed 41 | expected: 312 | actual: 312
 
-SUMMARY: 270 passed, 0 failed, 270 total
+SUMMARY: 365 passed, 0 failed, 365 total

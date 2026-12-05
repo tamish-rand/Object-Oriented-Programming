@@ -1,35 +1,21 @@
 #include "GuiGame.h"
 
-#include <ctime>
-#include <filesystem>
 #include <iostream>
-#include <system_error>
-#include <vector>
+#include <random>
 
 #include "raylib.h"
-#include "rlgl.h"
 
 namespace {
 using State = BlackjackTable::State;
 
-constexpr float kDealerDelay = 0.6f;        // seconds between dealer steps (flip, then each draw)
-constexpr float kAutoDealerDelay = 0.10f;
-constexpr float kAutoActionDelay = 0.05f;
-constexpr float kAutoRoundOverDelay = 0.25f;
+constexpr float kDealerDelay = 0.6f;   // seconds between dealer steps (flip, then each draw)
 constexpr float kToastSeconds = 2.5f;
-
-// Action indices used by autoplay (random legal moves + illegal-move probes).
-enum Action { A_CHIP10, A_CHIP25, A_CHIP100, A_CHIP500, A_CLEAR, A_DEAL, A_HIT, A_STAND,
-              A_DOUBLE, A_SPLIT, A_DEALER_STEP, A_NEXT_ROUND, A_PLAY_AGAIN, A_COUNT };
-
-const char* kActionNames[A_COUNT] = {"+10", "+25", "+100", "+500", "clear", "deal", "hit", "stand",
-                                     "double", "split", "dealerStep", "nextRound", "playAgain"};
 }  // namespace
 
-GuiGame::GuiGame(const Options& options)
-    : options_(options),
-      table_(options.seed),
-      rng_(options.seed ? *options.seed : std::random_device{}()) {
+GuiGame::GuiGame(const Options& options) : table_(options.seed), screenshots_("images") {
+    if (options.autoplayRounds > 0) {
+        autoPlayer_.emplace(options.autoplayRounds, options.seed ? *options.seed : std::random_device{}());
+    }
     layoutButtons();
 }
 
@@ -57,6 +43,7 @@ void GuiGame::layoutButtons() {
 }
 
 void GuiGame::updateButtonStates() {
+    // Visibility depends on the phase; ENABLED always comes from the model's can...() query.
     const State st = table_.state();
     const bool betting = st == State::Betting;
     const bool acting = st == State::PlayerTurn || st == State::DealerTurn;
@@ -77,13 +64,11 @@ void GuiGame::updateButtonStates() {
     split_.setEnabled(table_.canSplit());
 
     next_.setVisible(st == State::RoundOver);
-    next_.setEnabled(st == State::RoundOver);
+    next_.setEnabled(table_.canNextRound());
     playAgain_.setVisible(st == State::GameOver);
-    playAgain_.setEnabled(st == State::GameOver);
+    playAgain_.setEnabled(table_.canPlayAgain());
     quit_.setVisible(st == State::GameOver);
-    quit_.setEnabled(st == State::GameOver);
-    // In autoplay the buttons still show what is legal, but run() never calls
-    // handleInput(), so human clicks are ignored.
+    quit_.setEnabled(st == State::GameOver);   // quitting is a window action, not a game rule
 }
 
 void GuiGame::handleInput() {
@@ -105,248 +90,72 @@ void GuiGame::handleInput() {
 }
 
 void GuiGame::paceDealer(float dt) {
-    if (table_.state() != State::DealerTurn) {
+    if (!table_.canDealerStep()) {
         dealerTimer_ = 0.0f;
         return;
     }
     dealerTimer_ += dt;
-    const float delay = options_.autoplayRounds > 0 ? kAutoDealerDelay : kDealerDelay;
+    const float delay = autoPlayer_ ? AutoPlayer::kDealerDelay : kDealerDelay;
     if (dealerTimer_ >= delay) {
         dealerTimer_ = 0.0f;
         table_.dealerStep();   // flip the hole card, then one card per step, then settle
     }
 }
 
-GuiGame::Attempt GuiGame::attempt(int action) {
-    Attempt r{false, false};
-    switch (action) {
-        case A_CHIP10:  r.legal = table_.canAddChips(10);  r.accepted = table_.addChips(10); break;
-        case A_CHIP25:  r.legal = table_.canAddChips(25);  r.accepted = table_.addChips(25); break;
-        case A_CHIP100: r.legal = table_.canAddChips(100); r.accepted = table_.addChips(100); break;
-        case A_CHIP500: r.legal = table_.canAddChips(500); r.accepted = table_.addChips(500); break;
-        case A_CLEAR:   r.legal = table_.canClearBet();    r.accepted = table_.clearBet(); break;
-        case A_DEAL:    r.legal = table_.canDeal();        r.accepted = table_.deal(); break;
-        case A_HIT:     r.legal = table_.canHit();         r.accepted = table_.hit(); break;
-        case A_STAND:   r.legal = table_.canStand();       r.accepted = table_.stand(); break;
-        case A_DOUBLE:  r.legal = table_.canDoubleDown();  r.accepted = table_.doubleDown(); break;
-        case A_SPLIT:   r.legal = table_.canSplit();       r.accepted = table_.split(); break;
-        case A_DEALER_STEP:
-            r.legal = table_.state() == State::DealerTurn; r.accepted = table_.dealerStep(); break;
-        case A_NEXT_ROUND:
-            r.legal = table_.state() == State::RoundOver;  r.accepted = table_.nextRound(); break;
-        case A_PLAY_AGAIN:
-            r.legal = table_.state() == State::GameOver;   r.accepted = table_.playAgain(); break;
-        default: break;
+void GuiGame::drawButtons() const {
+    for (const Button* b : {&chip10_, &chip25_, &chip100_, &chip500_, &clear_, &deal_, &hit_, &stand_,
+                            &double_, &split_, &next_, &playAgain_, &quit_}) {
+        b->draw();
     }
-    return r;
-}
-
-namespace {
-// Same legality queries as attempt(), without performing the action.
-bool legalNow(const BlackjackTable& t, int action) {
-    switch (action) {
-        case A_CHIP10:  return t.canAddChips(10);
-        case A_CHIP25:  return t.canAddChips(25);
-        case A_CHIP100: return t.canAddChips(100);
-        case A_CHIP500: return t.canAddChips(500);
-        case A_CLEAR:   return t.canClearBet();
-        case A_DEAL:    return t.canDeal();
-        case A_HIT:     return t.canHit();
-        case A_STAND:   return t.canStand();
-        case A_DOUBLE:  return t.canDoubleDown();
-        case A_SPLIT:   return t.canSplit();
-        case A_DEALER_STEP: return t.state() == State::DealerTurn;
-        case A_NEXT_ROUND:  return t.state() == State::RoundOver;
-        case A_PLAY_AGAIN:  return t.state() == State::GameOver;
-        default: return false;
-    }
-}
-}  // namespace
-
-void GuiGame::autoplayTick(float dt) {
-    autoTimer_ += dt;
-    const State st = table_.state();
-    const float delay = st == State::RoundOver ? kAutoRoundOverDelay : kAutoActionDelay;
-    if (autoTimer_ < delay) return;
-    autoTimer_ = 0.0f;
-
-    std::uniform_real_distribution<float> coin(0.0f, 1.0f);
-
-    // 1) Probe: pick any action; if it is illegal right now the model MUST refuse it.
-    if (coin(rng_) < 0.3f) {
-        std::uniform_int_distribution<int> any(0, A_COUNT - 1);
-        const int a = any(rng_);
-        if (!legalNow(table_, a)) {
-            ++illegalProbes_;
-            if (attempt(a).accepted) {
-                fail(std::string("illegal action '") + kActionNames[a] + "' was accepted");
-            }
-            return;
-        }
-    }
-
-    // 2) A random LEGAL action for the current state.
-    switch (st) {
-        case State::Betting: {
-            if (table_.canDeal() && coin(rng_) < 0.4f) {
-                if (!attempt(A_DEAL).accepted) fail("legal deal was refused");
-                return;
-            }
-            std::vector<int> legal;
-            for (int a : {A_CHIP10, A_CHIP25, A_CHIP100, A_CHIP500, A_CLEAR}) {
-                if (legalNow(table_, a)) legal.push_back(a);
-            }
-            if (legal.empty()) {
-                if (table_.canDeal()) attempt(A_DEAL);
-                return;
-            }
-            std::uniform_int_distribution<std::size_t> pick(0, legal.size() - 1);
-            if (!attempt(legal[pick(rng_)]).accepted) fail("legal betting action was refused");
-            return;
-        }
-        case State::PlayerTurn: {
-            std::vector<int> legal;
-            for (int a : {A_HIT, A_STAND, A_DOUBLE, A_SPLIT}) {
-                if (legalNow(table_, a)) legal.push_back(a);
-            }
-            if (legal.empty()) { fail("player turn with no legal action"); return; }
-            std::uniform_int_distribution<std::size_t> pick(0, legal.size() - 1);
-            const int a = legal[pick(rng_)];
-            if (!attempt(a).accepted) fail(std::string("legal action '") + kActionNames[a] + "' was refused");
-            return;
-        }
-        case State::DealerTurn:
-            return;   // the dealer is paced by paceDealer()
-        case State::RoundOver:
-            ++roundsDone_;
-            if (roundsDone_ >= options_.autoplayRounds) return;   // run() ends the loop
-            table_.nextRound();
-            return;
-        case State::GameOver:
-            table_.playAgain();
-            return;
-    }
-}
-
-void GuiGame::checkInvariants() {
-    ++framesChecked_;
-    if (table_.totalCardsAccounted() != Shoe::kTotalCards) {
-        fail("card count is " + std::to_string(table_.totalCardsAccounted()) + ", expected 312");
-    }
-    if (table_.bankroll() < 0) fail("bankroll went negative: " + std::to_string(table_.bankroll()));
-    const State st = table_.state();
-    if (st == State::Betting || st == State::PlayerTurn) {
-        if (table_.holeCardRevealed() && table_.dealer().cardCount() >= 2) {
-            fail("model revealed the hole card during Betting/PlayerTurn");
-        }
-        if (view_.holeDrawnFaceUp()) fail("hole card was DRAWN face up during Betting/PlayerTurn");
-    }
-    if (view_.holeGuardTriggered()) fail("TableView had to suppress an early hole-card reveal");
-}
-
-void GuiGame::fail(const std::string& message) {
-    if (failed_) return;
-    failed_ = true;
-    failure_ = message;
-}
-
-void GuiGame::showToast(const std::string& text) {
-    toast_ = text;
-    toastTime_ = kToastSeconds;
-}
-
-void GuiGame::saveScreenshot() {
-    // Never throws: every failure becomes a toast message.
-    std::error_code ec;
-    std::filesystem::create_directories("images", ec);
-    if (ec) {
-        showToast("Screenshot failed: cannot create images/ folder");
-        return;
-    }
-    static int counter = 0;
-    char stamp[32] = "screenshot";
-    const std::time_t now = std::time(nullptr);
-    if (const std::tm* lt = std::localtime(&now)) std::strftime(stamp, sizeof stamp, "%Y%m%d_%H%M%S", lt);
-    const std::string path = "images/blackjack_" + std::string(stamp) + "_" + std::to_string(counter++) + ".png";
-
-    rlDrawRenderBatchActive();               // flush pending draws so the capture is complete
-    // Read exactly the framebuffer size. LoadImageFromScreen() multiplies by the DPI
-    // scale, which on a 125% Windows display reads past the 1280x720 framebuffer and
-    // produces an offset image with black bands.
-    const int w = GetRenderWidth();
-    const int h = GetRenderHeight();
-    Image img{};
-    img.data = (w > 0 && h > 0) ? rlReadScreenPixels(w, h) : nullptr;   // already flipped upright
-    img.width = w;
-    img.height = h;
-    img.mipmaps = 1;
-    img.format = PIXELFORMAT_UNCOMPRESSED_R8G8B8A8;
-    const bool ok = img.data != nullptr && ExportImage(img, path.c_str());
-    if (img.data != nullptr) UnloadImage(img);
-    showToast(ok ? "Screenshot saved: " + path : "Screenshot failed: could not write " + path);
 }
 
 int GuiGame::run() {
-    const bool autoplay = options_.autoplayRounds > 0;
     SetTraceLogLevel(LOG_WARNING);
     SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_VSYNC_HINT);
-    InitWindow(TableView::kWidth, TableView::kHeight,
-               autoplay ? "Blackjack - autoplay" : "Blackjack");
+    InitWindow(TableView::kWidth, TableView::kHeight, autoPlayer_ ? "Blackjack - autoplay" : "Blackjack");
     if (!IsWindowReady()) {
         std::cerr << "Could not open a window.\n";
         return 1;
     }
     SetTargetFPS(60);
 
-    while (!WindowShouldClose() && !quitRequested_ && !failed_) {
+    while (!WindowShouldClose() && !quitRequested_) {
+        if (autoPlayer_ && (autoPlayer_->failed() || autoPlayer_->finished())) break;
         const float dt = GetFrameTime();
-        screenshotRequested_ = IsKeyPressed(KEY_F12);
+        const bool screenshotRequested = IsKeyPressed(KEY_F12);
 
         updateButtonStates();
-        if (autoplay) {
-            autoplayTick(dt);
-            if (roundsDone_ >= options_.autoplayRounds) break;
-        } else {
-            handleInput();
-        }
+        if (autoPlayer_) autoPlayer_->tick(table_, dt);   // human clicks are ignored in autoplay
+        else handleInput();
         paceDealer(dt);
         updateButtonStates();   // reflect this frame's action in the drawing
 
         if (toastTime_ > 0.0f) toastTime_ -= dt;
         ViewExtras extras;
-        extras.autoplay = autoplay;
-        extras.autoplayRound = roundsDone_ + 1 > options_.autoplayRounds ? options_.autoplayRounds : roundsDone_ + 1;
-        extras.autoplayTotal = options_.autoplayRounds;
+        if (autoPlayer_) {
+            extras.autoplay = true;
+            extras.autoplayTotal = autoPlayer_->totalRounds();
+            const int current = autoPlayer_->roundsDone() + 1;
+            extras.autoplayRound = current > extras.autoplayTotal ? extras.autoplayTotal : current;
+        }
         extras.toast = toast_;
         extras.toastAlpha = toastTime_;
 
         BeginDrawing();
         ClearBackground(BLACK);
         view_.draw(table_, extras);
-        for (const Button* b : {&chip10_, &chip25_, &chip100_, &chip500_, &clear_, &deal_, &hit_, &stand_,
-                                &double_, &split_, &next_, &playAgain_, &quit_}) {
-            b->draw();
+        drawButtons();
+        if (screenshotRequested) {
+            toast_ = screenshots_.save();   // captures this frame (before the toast appears)
+            toastTime_ = kToastSeconds;
         }
-        if (screenshotRequested_) saveScreenshot();
         EndDrawing();
 
-        if (autoplay) checkInvariants();
+        if (autoPlayer_) autoPlayer_->checkInvariants(table_, view_);
     }
     CloseWindow();
 
-    if (!autoplay) return 0;
-    if (failed_) {
-        std::cout << "AUTOPLAY FAIL after " << roundsDone_ << " rounds: " << failure_ << "\n";
-        return 1;
-    }
-    if (roundsDone_ < options_.autoplayRounds) {
-        std::cout << "AUTOPLAY STOPPED: window closed after " << roundsDone_ << " of "
-                  << options_.autoplayRounds << " rounds; no invariant failed (" << framesChecked_
-                  << " frames checked).\n";
-        return 0;
-    }
-    std::cout << "AUTOPLAY PASS: " << roundsDone_ << " rounds, " << framesChecked_
-              << " frames checked, " << illegalProbes_ << " illegal actions probed and refused, "
-              << "final bankroll " << table_.bankroll() << ", cards " << table_.totalCardsAccounted() << "/312.\n";
-    return 0;
+    if (!autoPlayer_) return 0;
+    std::cout << autoPlayer_->report(table_) << "\n";
+    return autoPlayer_->exitCode();
 }

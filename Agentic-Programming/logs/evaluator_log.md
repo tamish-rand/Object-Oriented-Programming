@@ -454,3 +454,92 @@ This is a well-structured Phase 2.
 - **For the Tester:**
   - Add direct `BlackjackTable` unit tests (V2), including a test for issue 1: reach GameOver with 234 or more cards dealt, then Play Again, and expect a reshuffle.
   - Add tests that every action is refused in every wrong state, with 312 cards and an unchanged bankroll afterwards.
+
+---
+---
+
+# Phase 2, Iteration 2 - verification of the GUI fixes
+
+Method: I read the "Phase 2, Iteration 2" section of `logs/developer_log.md` and the
+uncommitted changes (`git diff` of `src/BlackjackTable.*` and `src/Dealer.*`, plus the full
+`gui/TableView.cpp`, `gui/GuiGame.*`, `gui/AutoPlayer.*` and `gui/ScreenshotSaver.*`).
+I compiled only to confirm, using throwaway files in the scratchpad and nothing in the repo:
+- (a) a `BlackjackTable` driver: 20 seeds x 3000 rounds, starting bankroll 20, so Game Over and Play Again happen often;
+- (b) the console built from HEAD and from the working tree, fed the same 4000-round scripted input with 8 seeds, and the outputs compared byte for byte;
+- (c) `MeasureText` on the new labels;
+- (d) the GUI build command, which gave 0 warnings.
+
+## Updated verdict
+
+**READY. All 6 issues RESOLVED, 0 regressions, 0 new issues.**
+
+| Category | Phase 2 iter 1 | Phase 2 iter 2 |
+|---|---|---|
+| Checklist MET | 38 | 39 (R11 now MET) |
+| PARTIAL | 1 | 0 |
+| NOT MET | 1 (V2, Tester) | 0 (the Developer reports `tests/test_table.cpp` with 270 passing table tests; I did not audit that file) |
+| Critical issues | 1 | 0 |
+| Minor issues open | 5 | 0 |
+
+## Fix-by-fix verification
+
+| # | Issue | Status | Evidence | Reasoning |
+|---|---|---|---|---|
+| 1 | Play Again skipped the 75% reshuffle check | RESOLVED | BlackjackTable.cpp `nextRound` (calls `enterBetting()` after the GameOver branch), `playAgain` (calls `enterBetting()`), `enterBetting()` | Both transitions into Betting now run the same reshuffle check, and both run it after every card is back in the shoe. Driver (a) found **0** Betting phases started past 75% (it was 7 before the fix). Play Again reshuffled 111 times and set `reshuffledThisRound()`, so the notice shows. The 312 count held on every round. |
+| 2 | Total and bet pills overlapped | RESOLVED | TableView.cpp:29-34, 221-231 (player), 175-176 (dealer) | The pills are laid out from their measured widths with a 10 px gap, centred as a pair, so they cannot overlap for any text. |
+| 3 | No `can...()` for dealerStep/nextRound/playAgain | RESOLVED | BlackjackTable.h `canDealerStep`, `canNextRound`, `canPlayAgain`; BlackjackTable.cpp (each action starts with `if (!canX()) return false`); GuiGame.cpp:67, 69, 93; AutoPlayer.cpp:38-40 | `canPlayAgain` now includes `startingBankroll_ >= 10`. The GUI and autoplay no longer work out legality from `state()`. The only exception is `quit_` (GuiGame.cpp:71), which is a window action, not a game rule, and that is correct. |
+| 4 | Display text duplicated in TableView | RESOLVED | Dealer.cpp `upCardText()`, used by `Dealer::showHand` and TableView.cpp:172; TableView.cpp:44-52 `handLabel` = `Hand::totalString()` with bust/blackjack upper-cased | The wording now lives once in the model. The GUI only changes the case. |
+| 5 | GuiGame had three jobs | RESOLVED | GuiGame.h:31-50; AutoPlayer.h/.cpp; ScreenshotSaver.h/.cpp | See the regression checks below. |
+| 6 | Long split hands overlapped | RESOLVED | TableView.cpp:58-67, 158, 205-209 | The fan shrinks so each split row is at most 540 px (centres at x=320 and x=960, so rows fit in 50-590 and 690-1230, a 100 px gap). Single hand: at most 1000 px. Dealer: at most 760 px. |
+
+## Regression checks requested by the coordinator
+
+1. **Does `enterBetting()` cover every path into Betting? Yes, for every transition.**
+   - Betting can be reached in three ways:
+     - (i) construction, where `state_` defaults to Betting (BlackjackTable.h member initialiser);
+     - (ii) `nextRound()`;
+     - (iii) `playAgain()`.
+   - (ii) and (iii) both call `enterBetting()`. No other code assigns `State::Betting` (checked by reading every `state_ =` assignment).
+   - (i) does not call `enterBetting()`. It doesn't need to: a freshly built shoe has 0 cards dealt, `lastBet_` is 0 and `pendingBet_` is 0, which is exactly what `enterBetting()` would produce.
+   - The first round is therefore covered in effect. The comment "the ONLY way into a new Betting phase" is accurate for new phases.
+2. **Do the new `can...()` queries match their actions exactly? Yes.**
+   - `dealerStep()` returns true on every branch inside DealerTurn and false outside it, so `canDealerStep()` == `state_ == DealerTurn` matches exactly.
+   - `nextRound()` returns true on both branches (GameOver and Betting) in RoundOver, so `canNextRound()` matches exactly.
+   - `canPlayAgain()` is exactly the old inline condition.
+   - Driver (a) asserted `canDealerStep()` and `canNextRound()` before every call: **0 mismatches**. A table built with a starting bankroll of 5 gives `canPlayAgain()` == false and `playAgain()` == false.
+3. **Is `Dealer::upCardText()` safe before cards are dealt? Yes.**
+   - It returns `""` when the hand is empty (Dealer.cpp `if (hands_[0].empty()) return "";`). Driver (a) confirmed this on a fresh table.
+   - TableView calls it only after its own `h.empty()` early return (TableView.cpp:149).
+   - The older `upCard()` still uses `card(0)`, which throws on an empty hand. That is unchanged from before, and no GUI code calls it.
+4. **Does the console output stay identical? Yes.**
+   - `showHand` prints `"(" + upCardText() + ")"`, which builds the same string as before. The empty guard can't trigger there, because the branch requires `h.size() >= 2`.
+   - Test (b): 8 seeds x the same scripted 4000-round input, HEAD vs the working tree, **0 differing outputs**. The output includes 28 "(showing X)" lines for seed 42.
+   - `Game.*` did not change in this iteration.
+5. **Does the AutoPlayer / ScreenshotSaver split leave GuiGame with one job? Yes.**
+   - GuiGame is now the interactive controller: the window loop, mapping button and key input to table actions, dealer pacing, and showing the toast.
+   - `AutoPlayer` has no window code. It only calls the table's actions and `can...()` queries, reads the view's hole-card record, and owns all autoplay bookkeeping and the report and exit code.
+   - `ScreenshotSaver` owns the folder, the counter and the capture.
+   - GuiGame only selects AutoPlayer when it exists (GuiGame.cpp:128) and passes the screenshot result to the toast (GuiGame.cpp:148-151). That is coordination, not a second job.
+   - The behaviour is the same as iteration 1: one action per frame, buttons enabled from the model, and the invariants checked after drawing. AutoPlayer adds a new "no Betting phase from an over-dealt shoe" check (AutoPlayer.cpp:142-145). Its threshold `cardsInShoe() <= 312 - 234` matches `Shoe::needsReshuffle()` exactly.
+6. **Can the label layout still overlap? No case found.**
+   - *Total and bet pills:* placed side by side from measured widths, so they cannot overlap. The widest pair, "BUST 26" (123 px) + 10 px + "bet 1000 (x2)" (158 px), is 291 px. At the split centres that gives 174-466 and 814-1106.
+   - *Split rows:* each row is at most 540 px (+16 px of glow each side), with a gap of at least 68 px even with the glow.
+   - *Result banners:* the widest is "WIN  +1000  (dealer bust)" at 349 px. At x=320 and x=960 they span 146-494 and 786-1134.
+   - *Dealer:* the row ends at x≤1020, then a 20 px gap, then a pill of at most 162 px ("BLACKJACK!"). The right edge is at most 1202 px, inside 1280.
+   - *Vertical bands are unchanged:* dealer 70-206, centre message 216-254, felt text 264-318, banner 332-370, cards 378-514, pills 528-562, toast 572-604, controls from 612.
+   - Note, not an issue: past the thresholds (split hand of 13 or more cards, dealer 14 or more, single hand 19 or more) the fan offset drops below its normal spacing. The cards stay inside their area, just more tightly overlapped. These hand sizes are practically unreachable.
+
+## New issues (verified)
+
+None. I found no crash, no illegal action, no early hole card, no payout or bankroll problem, no card-count problem and no layout overlap in the iteration 2 changes.
+
+## Thoughts (Phase 2, iteration 2)
+
+The fixes are targeted and match the developer log one for one.
+- `enterBetting()` is the right shape of fix for issue 1. It turns "remember to check the shoe" into a single entry point, so a future path into Betting can't forget it.
+- Every action now has exactly one legality query, in the model. The GUI and autoplay read it instead of re-deriving it.
+- Measured layout and a capped fan width remove the whole class of label and row overlaps, not just the case I reported.
+- Splitting out AutoPlayer and ScreenshotSaver leaves GuiGame focused, and the autoplay now also checks the reshuffle rule.
+- The test seam `shoeForTesting()` is documented and only moves existing cards.
+
+The GUI meets the Phase 2 document and all earlier rules. No further Developer iteration is needed from the Evaluator's side.

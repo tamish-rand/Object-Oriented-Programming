@@ -4,6 +4,12 @@
 
 const Card& Dealer::upCard() const { return hands_[0].card(0); }
 
+std::string Dealer::upCardText() const {
+    if (hands_[0].empty()) return "";
+    const Card& up = hands_[0].card(0);
+    return "showing " + (up.isAce() ? std::string("A") : std::to_string(up.value()));
+}
+
 bool Dealer::isHoleHidden() const { return holeHidden_; }
 
 void Dealer::revealHole() { holeHidden_ = false; }
@@ -39,9 +45,7 @@ void Dealer::showHand(std::ostream& out) const {
     if (holeHidden_ && h.size() >= 2) {
         // Only the up card is shown; every card after the first is the hidden hole card.
         std::string shown = "[" + h.card(0).toString() + "] [?]";
-        const Card& up = h.card(0);
-        out << std::left << std::setw(28) << shown
-            << "(showing " << (up.isAce() ? std::string("A") : std::to_string(up.value())) << ")\n";
+        out << std::left << std::setw(28) << shown << "(" << upCardText() << ")\n";
     } else {
         out << std::left << std::setw(28) << h.cardsString() << "(" << h.totalString() << ")\n";
     }

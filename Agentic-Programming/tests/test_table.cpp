@@ -7,11 +7,10 @@
 //       src/Card.cpp src/Shoe.cpp src/Hand.cpp src/Participant.cpp src/Bettor.cpp
 //       src/Player.cpp src/Dealer.cpp src/Rules.cpp src/BlackjackTable.cpp
 //
-// Stacked shoes: BlackjackTable owns its Shoe privately and has no test hook for it,
-// so the tests reach the existing Shoe::stackTop() through the standard
-// "explicit instantiation ignores access checks" idiom (ShoeAccess below). This is
-// read/stack access only; no game code is modified. Deal order is
-// player, dealer up, player, dealer hole, then later draws in order.
+// Stacked shoes: since Phase 2 iteration 2 the tests use the documented test seam
+// BlackjackTable::shoeForTesting() and the existing Shoe::stackTop() (which only moves
+// existing cards). Iteration 1 used a private-access idiom instead; it was removed.
+// Deal order is player, dealer up, player, dealer hole, then later draws in order.
 
 #include <exception>
 #include <functional>
@@ -25,18 +24,7 @@
 
 #include "BlackjackTable.h"
 
-// ---------------------------------------------------------------- shoe access for tests
-struct ShoeTag {
-    using type = Shoe BlackjackTable::*;
-    friend type shoeMember(ShoeTag);
-};
-template <typename Tag, typename Tag::type M>
-struct Rob {
-    friend typename Tag::type shoeMember(Tag) { return M; }
-};
-template struct Rob<ShoeTag, &BlackjackTable::shoe_>;
-
-Shoe& shoeOf(BlackjackTable& t) { return t.*shoeMember(ShoeTag{}); }
+Shoe& shoeOf(BlackjackTable& t) { return t.shoeForTesting(); }
 
 namespace {
 
@@ -800,6 +788,7 @@ bool legalEdge(State a, State b) {
 struct FuzzStats {
     long actions = 0, accepted = 0, refusedOk = 0;
     int rounds = 0, gameOvers = 0, splits = 0, doubles = 0, reshuffles = 0;
+    int playAgains = 0, overDealtGameOvers = 0, playAgainReshuffles = 0, bettingEntries = 0;
     std::vector<std::string> errors;
 };
 
@@ -831,9 +820,21 @@ void fuzz(unsigned seed, int targetRounds, FuzzStats& fs) {
             case 5: can = t.canStand(); did = t.stand(); break;
             case 6: can = t.canDoubleDown(); did = t.doubleDown(); break;
             case 7: can = t.canSplit(); did = t.split(); break;
-            case 8: case 9: can = before.st == State::DealerTurn; did = t.dealerStep(); break;
-            case 10: can = before.st == State::RoundOver; did = t.nextRound(); break;
-            case 11: can = before.st == State::GameOver; did = t.playAgain(); break;
+            case 8: case 9:
+                can = t.canDealerStep();
+                if (can != (before.st == State::DealerTurn)) err("canDealerStep disagrees with state");
+                did = t.dealerStep();
+                break;
+            case 10:
+                can = t.canNextRound();
+                if (can != (before.st == State::RoundOver)) err("canNextRound disagrees with state");
+                did = t.nextRound();
+                break;
+            case 11:
+                can = t.canPlayAgain();
+                if (can != (before.st == State::GameOver)) err("canPlayAgain disagrees with state");
+                did = t.playAgain();
+                break;
         }
         ++fs.actions;
         const Snap after = snap(t);
@@ -896,11 +897,22 @@ void fuzz(unsigned seed, int targetRounds, FuzzStats& fs) {
         }
         if (after.st == State::GameOver && before.st != State::GameOver) {
             ++fs.gameOvers;
+            if (shoeOf(t).needsReshuffle()) ++fs.overDealtGameOvers;   // the iteration-2 bug scenario
             if (t.bankroll() >= 10) err("GameOver with bankroll >= 10");
         }
         if (before.st == State::GameOver && after.st == State::Betting) {
+            ++fs.playAgains;
+            if (t.reshuffledThisRound()) ++fs.playAgainReshuffles;
             if (t.bankroll() != 1000) err("Play Again did not reset to 1000");
+            if (t.cardsInShoe() + shoeOf(t).discardPileSize() != 312) err("Play Again: cards not all in shoe");
             roundStartBank = 1000;
+        }
+        // Phase 2 iteration 2 invariant: a Betting phase never begins with a shoe that needs a reshuffle.
+        if (after.st == State::Betting && before.st != State::Betting) {
+            ++fs.bettingEntries;
+            if (shoeOf(t).needsReshuffle() || t.cardsInShoe() <= 312 - Shoe::kReshuffleAt)
+                err("Betting entered (from " + str(before.st) + ") with an over-dealt shoe: " +
+                    std::to_string(t.cardsInShoe()) + " cards left");
         }
         if (before.st == State::RoundOver && after.st == State::Betting && t.bankroll() < 10)
             err("Betting with bankroll < 10");
@@ -921,7 +933,13 @@ void testFuzz() {
                    (fs.errors.empty() ? "" : " first: " + fs.errors[0]) + "; actions " + std::to_string(fs.actions) +
                    ", accepted " + std::to_string(fs.accepted) + ", refused " + std::to_string(fs.refusedOk) +
                    ", splits " + std::to_string(fs.splits) + ", doubles " + std::to_string(fs.doubles) +
-                   ", reshuffles " + std::to_string(fs.reshuffles) + ", game overs " + std::to_string(fs.gameOvers));
+                   ", reshuffles " + std::to_string(fs.reshuffles) + ", game overs " + std::to_string(fs.gameOvers) +
+                   ", play agains " + std::to_string(fs.playAgains) + " (" + std::to_string(fs.playAgainReshuffles) +
+                   " reshuffled), over-dealt game overs " + std::to_string(fs.overDealtGameOvers) +
+                   ", Betting entries checked " + std::to_string(fs.bettingEntries));
+        total.playAgains += fs.playAgains;
+        total.overDealtGameOvers += fs.overDealtGameOvers;
+        total.playAgainReshuffles += fs.playAgainReshuffles;
         total.rounds += fs.rounds;
         total.actions += fs.actions;
         total.refusedOk += fs.refusedOk;
@@ -937,7 +955,167 @@ void testFuzz() {
           total.splits > 0 && total.doubles > 0 && total.reshuffles > 0 && total.gameOvers > 0);
     std::cout << "  fuzz totals: " << total.actions << " actions, " << total.refusedOk << " refused with no change, "
               << total.splits << " splits, " << total.doubles << " doubles, " << total.reshuffles << " reshuffles, "
-              << total.gameOvers << " game overs\n";
+              << total.gameOvers << " game overs, " << total.playAgains << " play agains ("
+              << total.playAgainReshuffles << " reshuffled), " << total.overDealtGameOvers
+              << " game overs reached with an over-dealt shoe\n";
+    CHECK("fuzz reached GameOver with an over-dealt shoe and Play Again reshuffled it",
+          total.overDealtGameOvers > 0 && total.playAgainReshuffles > 0);
+}
+
+// =============================================================== Phase 2, iteration 2
+// Simulates `n` dealt cards without losing any: draw from the draw pile into the discard pile.
+void simulateDealt(BlackjackTable& t, int n) {
+    Shoe& s = t.shoeForTesting();
+    for (int i = 0; i < n; ++i) s.discard({s.draw()});
+}
+
+// Table with starting bankroll 100 that is in GameOver after a 100-chip loss, with
+// `dealtBefore` cards simulated as dealt before that round (the round deals 4 more).
+BlackjackTable gameOverAfterDealt(int dealtBefore) {
+    BlackjackTable t(21u, 100);
+    simulateDealt(t, dealtBefore);
+    t.shoeForTesting().stackTop({T, T, N7, N9});   // P 10,7 vs D 10,9: lose
+    t.placeBet(100);
+    t.stand();
+    finishDealer(t);
+    t.nextRound();
+    return t;
+}
+
+void testPlayAgainReshuffle() {
+    g_setup = "bankroll 100; 232 cards simulated dealt (draw->discard via shoeForTesting); P 10,7 / D 10,9 bet 100 "
+              "lose -> 236 dealt; nextRound";
+    BlackjackTable t = gameOverAfterDealt(232);
+    CHECK_EQ("precondition: GameOver", t.state(), State::GameOver);
+    CHECK_EQ("precondition: 236 dealt since shuffle (> 234)", t.shoeForTesting().cardsDealtSinceShuffle(), 236);
+    CHECK("precondition: shoe needs a reshuffle at GameOver", t.shoeForTesting().needsReshuffle());
+    CHECK_EQ("GameOver itself does not reshuffle (draw pile 76)", t.cardsInShoe(), 76);
+    CHECK("playAgain accepted", t.playAgain());
+    CHECK_EQ("Play Again -> Betting", t.state(), State::Betting);
+    CHECK("Play Again from over-dealt shoe sets the reshuffle notice", t.reshuffledThisRound());
+    CHECK_EQ("Play Again reshuffled: 312 cards in the draw pile", t.cardsInShoe(), 312);
+    CHECK_EQ("Play Again reshuffled: discard pile empty", t.shoeForTesting().discardPileSize(), 0);
+    CHECK("Play Again: shoe no longer needs a reshuffle", !t.shoeForTesting().needsReshuffle());
+    CHECK_EQ("Play Again: bankroll reset to starting 100", t.bankroll(), 100);
+    CHECK_EQ("Play Again: pending bet 0", t.pendingBet(), 0);
+    CHECK("first round after Play Again: deal accepted", t.placeBet(10));
+    CHECK("first round after Play Again: more than 78 cards in the shoe", t.cardsInShoe() > 78);
+    CHECK_EQ("first round after Play Again: 308 cards in the shoe", t.cardsInShoe(), 308);
+    CHECK("reshuffle notice cleared by the first deal", !t.reshuffledThisRound());
+    CHECK_EQ("312 accounted in the first round after Play Again", t.totalCardsAccounted(), 312);
+
+    g_setup = "bankroll 100; 10 cards simulated dealt; lose 100 -> 14 dealt; nextRound; playAgain";
+    BlackjackTable u = gameOverAfterDealt(10);
+    CHECK("playAgain accepted", u.playAgain());
+    CHECK("Play Again from a fresh shoe: no reshuffle, no notice", !u.reshuffledThisRound());
+    CHECK_EQ("Play Again from a fresh shoe: draw pile keeps 298", u.cardsInShoe(), 298);
+
+    g_setup = "bankroll 100; 230 cards simulated dealt; lose 100 -> 234 dealt (exactly 75%); nextRound; playAgain";
+    BlackjackTable e = gameOverAfterDealt(230);
+    CHECK("exactly 234 dealt: Play Again reshuffles (>= 75%)", e.playAgain() && e.reshuffledThisRound() &&
+                                                                    e.cardsInShoe() == 312);
+
+    g_setup = "bankroll 1000 table; 231 simulated dealt; one bet-10 stand round (>= 4 cards -> >= 235 dealt); nextRound";
+    BlackjackTable n(22u);
+    simulateDealt(n, 231);
+    n.placeBet(10);
+    while (n.state() == State::PlayerTurn) n.stand();
+    finishDealer(n);
+    n.nextRound();
+    CHECK("normal nextRound path still reshuffles at >= 75%", n.reshuffledThisRound() && n.cardsInShoe() == 312);
+}
+
+void testCanQueries() {
+    // One table per state; each check runs the action on a COPY so every action sees the same state.
+    struct Case { std::string name; BlackjackTable t; };
+    std::vector<Case> cases;
+    cases.push_back({"Betting (fresh)", BlackjackTable(31u)});
+    {
+        BlackjackTable p = table({T, N9, N6, N7});
+        p.placeBet(100);
+        cases.push_back({"PlayerTurn", p});
+        p.stand();
+        cases.push_back({"DealerTurn, hole hidden", p});
+        p.dealerStep();
+        cases.push_back({"DealerTurn, hole shown", p});
+        finishDealer(p);
+        cases.push_back({"RoundOver", p});
+    }
+    {
+        BlackjackTable g = table({T, T, N7, N9}, 100);
+        g.placeBet(100);
+        g.stand();
+        finishDealer(g);
+        cases.push_back({"RoundOver, bankroll 0", g});
+        g.nextRound();
+        cases.push_back({"GameOver, starting bankroll 100", g});
+    }
+    cases.push_back({"GameOver, starting bankroll 5", BlackjackTable(31u, 5)});
+    cases.push_back({"GameOver, starting bankroll 9", BlackjackTable(31u, 9)});
+
+    for (Case& c : cases) {
+        g_setup = c.name;
+        const State s = c.t.state();
+        BlackjackTable a = c.t, b = c.t, d = c.t;
+        const bool cd = c.t.canDealerStep(), cn = c.t.canNextRound(), cp = c.t.canPlayAgain();
+        const bool dd = a.dealerStep(), dn = b.nextRound(), dp = d.playAgain();
+        report("canDealerStep() == dealerStep() result", cd == dd, str(dd), str(cd));
+        report("canNextRound() == nextRound() result", cn == dn, str(dn), str(cn));
+        report("canPlayAgain() == playAgain() result", cp == dp, str(dp), str(cp));
+        const bool wantPA = s == State::GameOver && c.name.find("starting bankroll 100") != std::string::npos;
+        report("canDealerStep() true only in DealerTurn", cd == (s == State::DealerTurn), str(s == State::DealerTurn),
+               str(cd));
+        report("canNextRound() true only in RoundOver", cn == (s == State::RoundOver), str(s == State::RoundOver),
+               str(cn));
+        report("canPlayAgain() true only in GameOver with starting bankroll >= 10", cp == wantPA, str(wantPA), str(cp));
+    }
+
+    g_setup = "table with starting bankroll 10";
+    BlackjackTable ten(31u, 10);
+    CHECK_EQ("starting bankroll 10 is playable (Betting)", ten.state(), State::Betting);
+    CHECK("canPlayAgain false in Betting with starting 10", !ten.canPlayAgain());
+}
+
+void testUpCardText() {
+    g_setup = "P 10,7 / D A,9 (A up, no blackjack)";
+    BlackjackTable a = table({T, A, N7, N9});
+    a.placeBet(100);
+    CHECK_EQ("upCardText for an Ace", a.dealer().upCardText(), std::string("showing A"));
+    std::ostringstream o;
+    a.dealer().showHand(o);
+    CHECK("console showHand uses it: '(showing A)' and '[?]'",
+          o.str().find("(showing A)") != std::string::npos && o.str().find("[?]") != std::string::npos);
+
+    const std::vector<std::pair<Rank, std::string>> tens = {{T, "10"}, {J, "J"}, {Q, "Q"}, {K, "K"}};
+    for (const auto& r : tens) {
+        g_setup = "P 9,7 / D " + r.second + ",8";
+        BlackjackTable t = table({N9, r.first, N7, N8});
+        t.placeBet(100);
+        CHECK_EQ("upCardText for a " + r.second + " (10-value)", t.dealer().upCardText(), std::string("showing 10"));
+    }
+    g_setup = "P 9,7 / D 7,8";
+    BlackjackTable s = table({N9, N7, N7, N8});
+    s.placeBet(100);
+    CHECK_EQ("upCardText for a 7", s.dealer().upCardText(), std::string("showing 7"));
+    g_setup = "fresh table, dealer has no cards";
+    BlackjackTable e(1u);
+    CHECK_EQ("upCardText with no cards is empty (no crash)", e.dealer().upCardText(), std::string(""));
+}
+
+void testShoeSeam() {
+    g_setup = "fresh table seed 41";
+    BlackjackTable t(41u);
+    CHECK("shoeForTesting returns the same shoe every call", &t.shoeForTesting() == &t.shoeForTesting());
+    CHECK_EQ("shoeForTesting draw pile == cardsInShoe()", t.shoeForTesting().drawPileSize(), t.cardsInShoe());
+    CHECK("stackTop through the seam succeeds", t.shoeForTesting().stackTop({N8, N3, N8, N4}));
+    CHECK_EQ("312 still accounted after stacking", t.totalCardsAccounted(), 312);
+    t.placeBet(50);
+    CHECK("stacked cards are dealt: player 8,8",
+          t.player().hand(0).card(0).rank() == N8 && t.player().hand(0).card(1).rank() == N8);
+    CHECK_EQ("stacked cards are dealt: dealer up 3", t.dealer().upCardText(), std::string("showing 3"));
+    CHECK("stacked pair can be split", t.canSplit());
+    simulateDealt(t, 5);
+    CHECK_EQ("draw+discard via seam keeps 312 accounted", t.totalCardsAccounted(), 312);
 }
 
 }  // namespace
@@ -954,6 +1132,11 @@ int main() {
     guarded("game over", testGameOver);
     guarded("reshuffle", testReshuffle);
     guarded("fuzz", testFuzz);
+    // Phase 2, iteration 2 (appended so T001-T270 keep their IDs)
+    guarded("play again reshuffle", testPlayAgainReshuffle);
+    guarded("can queries", testCanQueries);
+    guarded("upCardText", testUpCardText);
+    guarded("shoeForTesting", testShoeSeam);
     std::cout << "\nSUMMARY: " << g_pass << " passed, " << g_fail << " failed, " << (g_pass + g_fail) << " total\n";
     return g_fail == 0 ? 0 : 1;
 }

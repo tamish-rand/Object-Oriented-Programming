@@ -8,23 +8,23 @@
 Bankroll: 1000 chips
 Place your bet (10-500): 
   Dealer : [4S] [?]                    (showing 4)
-  You    : [7H] [AS]                   (soft 18)   bet 25
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 50, one card only.
+  You    : [7H] [AS]                   (soft 18)   bet 41
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 82, one card only.
 
   Dealer : [4S] [?]                    (showing 4)
-  You    : [7H] [AS] [10S]             (18)   bet 50 (doubled)
+  You    : [7H] [AS] [10S]             (18)   bet 82 (doubled)
 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
 Dealer stands.
 
   Dealer : [4S] [2S] [7C] [2C] [5C]    (20)
-  You    : [7H] [AS] [10S]             (18)   bet 50 (doubled)
+  You    : [7H] [AS] [10S]             (18)   bet 82 (doubled)
 
 Results:
-  Dealer wins (-50 chips)
-Bankroll: 950 chips
+  Dealer wins (-82 chips)
+Bankroll: 918 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -37,18 +37,18 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 950 chips
+Bankroll: 918 chips
 Place your bet (10-500): 
   Dealer : [5C] [?]                    (showing 5)
-  You    : [AC] [KD]                   (Blackjack!)   bet 16
+  You    : [AC] [KD]                   (Blackjack!)   bet 58
 You have BLACKJACK!
 
   Dealer : [5C] [6H]                   (11)
-  You    : [AC] [KD]                   (Blackjack!)   bet 16
+  You    : [AC] [KD]                   (Blackjack!)   bet 58
 
 Results:
-  Blackjack! You win 3:2 (+24 chips)
-Bankroll: 974 chips
+  Blackjack! You win 3:2 (+87 chips)
+Bankroll: 1005 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -63,18 +63,18 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 974 chips
+Bankroll: 1005 chips
 Place your bet (10-500): 
   Dealer : [AH] [?]                    (showing A)
-  You    : [10D] [10D]                 (20)   bet 21
+  You    : [10D] [10D]                 (20)   bet 29
 Dealer checks the hole card... Dealer has BLACKJACK!
 
   Dealer : [AH] [JD]                   (Blackjack!)
-  You    : [10D] [10D]                 (20)   bet 21
+  You    : [10D] [10D]                 (20)   bet 29
 
 Results:
-  Dealer wins (-21 chips)
-Bankroll: 953 chips
+  Dealer wins (-29 chips)
+Bankroll: 976 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -89,27 +89,154 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 953 chips
+Bankroll: 976 chips
 Place your bet (10-500): 
   Dealer : [5D] [?]                    (showing 5)
-  You    : [4D] [8H]                   (12)   bet 10
-Your move: [H]it  [S]tand  [D]ouble > 
+  You    : [4D] [8H]                   (12)   bet 31
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 62, one card only.
+
   Dealer : [5D] [?]                    (showing 5)
-  You    : [4D] [8H] [3S]              (15)   bet 10
-Your move: [H]it  [S]tand > 
-  Dealer : [5D] [?]                    (showing 5)
-  You    : [4D] [8H] [3S] [10S]        (bust 25)   bet 10
+  You    : [4D] [8H] [3S]              (15)   bet 62 (doubled)
+
+Dealer reveals the hole card.
+Dealer draws 1 card.
+Dealer stands.
+
+  Dealer : [5D] [5C] [10S]             (20)
+  You    : [4D] [8H] [3S]              (15)   bet 62 (doubled)
+
+Results:
+  Dealer wins (-62 chips)
+Bankroll: 914 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 914 chips
+Place your bet (10-500): 
+  Dealer : [4H] [?]                    (showing 4)
+  You    : [3C] [6D]                   (9)   bet 30
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 60, one card only.
+
+  Dealer : [4H] [?]                    (showing 4)
+  You    : [3C] [6D] [4C]              (13)   bet 60 (doubled)
+
+Dealer reveals the hole card.
+Dealer draws 1 card.
+Dealer stands.
+
+  Dealer : [4H] [3D] [10D]             (17)
+  You    : [3C] [6D] [4C]              (13)   bet 60 (doubled)
+
+Results:
+  Dealer wins (-60 chips)
+Bankroll: 854 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 854 chips
+Place your bet (10-500): 
+  Dealer : [3C] [?]                    (showing 3)
+  You    : [4C] [9S]                   (13)   bet 17
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 34, one card only.
+
+  Dealer : [3C] [?]                    (showing 3)
+  You    : [4C] [9S] [6D]              (19)   bet 34 (doubled)
+
+Dealer reveals the hole card.
+Dealer draws 3 cards.
+Dealer stands.
+
+  Dealer : [3C] [2H] [6C] [5S] [KD]    (bust 26)
+  You    : [4C] [9S] [6D]              (19)   bet 34 (doubled)
+
+Results:
+  Dealer busts - you win (+34 chips)
+Bankroll: 888 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 888 chips
+Place your bet (10-500): 
+  Dealer : [9C] [?]                    (showing 9)
+  You    : [KC] [8H]                   (18)   bet 31
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 62, one card only.
+
+  Dealer : [9C] [?]                    (showing 9)
+  You    : [KC] [8H] [10S]             (bust 28)   bet 62 (doubled)
+Bust with 28.
+
+Dealer reveals the hole card.
+All your hands busted - dealer does not draw.
+
+  Dealer : [9C] [2S]                   (11)
+  You    : [KC] [8H] [10S]             (bust 28)   bet 62 (doubled)
+
+Results:
+  Bust - you lose (-62 chips)
+Bankroll: 826 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 826 chips
+Place your bet (10-500): 
+  Dealer : [3H] [?]                    (showing 3)
+  You    : [5C] [10C]                  (15)   bet 58
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 116, one card only.
+
+  Dealer : [3H] [?]                    (showing 3)
+  You    : [5C] [10C] [QS]             (bust 25)   bet 116 (doubled)
 Bust with 25.
 
 Dealer reveals the hole card.
 All your hands busted - dealer does not draw.
 
-  Dealer : [5D] [5C]                   (10)
-  You    : [4D] [8H] [3S] [10S]        (bust 25)   bet 10
+  Dealer : [3H] [7H]                   (10)
+  You    : [5C] [10C] [QS]             (bust 25)   bet 116 (doubled)
 
 Results:
-  Bust - you lose (-10 chips)
-Bankroll: 943 chips
+  Bust - you lose (-116 chips)
+Bankroll: 710 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -122,118 +249,21 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 943 chips
+Bankroll: 710 chips
 Place your bet (10-500): 
-  Dealer : [4H] [?]                    (showing 4)
-  You    : [3C] [6D]                   (9)   bet 26
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand  [D]ouble > 
-  Dealer : [4H] [?]                    (showing 4)
-  You    : [3C] [6D] [4C]              (13)   bet 26
-Your move: [H]it  [S]tand > 
-  Dealer : [4H] [?]                    (showing 4)
-  You    : [3C] [6D] [4C] [10D]        (bust 23)   bet 26
-Bust with 23.
-
-Dealer reveals the hole card.
-All your hands busted - dealer does not draw.
-
-  Dealer : [4H] [3D]                   (7)
-  You    : [3C] [6D] [4C] [10D]        (bust 23)   bet 26
-
-Results:
-  Bust - you lose (-26 chips)
-Bankroll: 917 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 917 chips
-Place your bet (10-500): 
-  Dealer : [3C] [?]                    (showing 3)
-  You    : [4C] [9S]                   (13)   bet 57
-Your move: [H]it  [S]tand  [D]ouble >   'x' is not a valid move. Choose from: HSD.
-Your move: [H]it  [S]tand  [D]ouble > 
-  Dealer : [3C] [?]                    (showing 3)
-  You    : [4C] [9S] [6D]              (19)   bet 57
-Your move: [H]it  [S]tand >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand > 
-  Dealer : [3C] [?]                    (showing 3)
-  You    : [4C] [9S] [6D] [6C]         (bust 25)   bet 57
-Bust with 25.
-
-Dealer reveals the hole card.
-All your hands busted - dealer does not draw.
-
-  Dealer : [3C] [2H]                   (5)
-  You    : [4C] [9S] [6D] [6C]         (bust 25)   bet 57
-
-Results:
-  Bust - you lose (-57 chips)
-Bankroll: 860 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 860 chips
-Place your bet (10-500): 
-  Dealer : [KD] [?]                    (showing 10)
-  You    : [5S] [KC]                   (15)   bet 32
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand  [D]ouble > 
-  Dealer : [KD] [?]                    (showing 10)
-  You    : [5S] [KC] [8H]              (bust 23)   bet 32
-Bust with 23.
-
-Dealer reveals the hole card.
-All your hands busted - dealer does not draw.
-
-  Dealer : [KD] [9C]                   (19)
-  You    : [5S] [KC] [8H]              (bust 23)   bet 32
-
-Results:
-  Bust - you lose (-32 chips)
-Bankroll: 828 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 828 chips
-Place your bet (10-500): 
-  Dealer : [10S] [?]                   (showing 10)
-  You    : [2S] [5C]                   (7)   bet 32
+  Dealer : [8D] [?]                    (showing 8)
+  You    : [5C] [9D]                   (14)   bet 41
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
 Dealer stands.
 
-  Dealer : [10S] [3H] [10C]            (bust 23)
-  You    : [2S] [5C]                   (7)   bet 32
+  Dealer : [8D] [7S] [JH]              (bust 25)
+  You    : [5C] [9D]                   (14)   bet 41
 
 Results:
-  Dealer busts - you win (+32 chips)
-Bankroll: 860 chips
+  Dealer busts - you win (+41 chips)
+Bankroll: 751 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -247,21 +277,26 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 860 chips
+Bankroll: 751 chips
 Place your bet (10-500): 
-  Dealer : [QS] [?]                    (showing 10)
-  You    : [7H] [5C]                   (12)   bet 14
-Your move: [H]it  [S]tand  [D]ouble >   'x' is not a valid move. Choose from: HSD.
-Your move: [H]it  [S]tand  [D]ouble > 
+  Dealer : [3D] [?]                    (showing 3)
+  You    : [5S] [AD]                   (soft 16)   bet 38
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 76, one card only.
+
+  Dealer : [3D] [?]                    (showing 3)
+  You    : [5S] [AD] [QD]              (16)   bet 76 (doubled)
+
 Dealer reveals the hole card.
+Dealer draws 1 card.
 Dealer stands.
 
-  Dealer : [QS] [8D]                   (18)
-  You    : [7H] [5C]                   (12)   bet 14
+  Dealer : [3D] [7S] [9H]              (19)
+  You    : [5S] [AD] [QD]              (16)   bet 76 (doubled)
 
 Results:
-  Dealer wins (-14 chips)
-Bankroll: 846 chips
+  Dealer wins (-76 chips)
+Bankroll: 675 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -274,82 +309,24 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 846 chips
+Bankroll: 675 chips
 Place your bet (10-500): 
-  Dealer : [7S] [?]                    (showing 7)
-  You    : [9D] [JH]                   (19)   bet 52
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+  Dealer : [JD] [?]                    (showing 10)
+  You    : [QS] [8C]                   (18)   bet 44
 Your move: [H]it  [S]tand  [D]ouble > 
-  Dealer : [7S] [?]                    (showing 7)
-  You    : [9D] [JH] [3D]              (bust 22)   bet 52
-Bust with 22.
-
-Dealer reveals the hole card.
-All your hands busted - dealer does not draw.
-
-  Dealer : [7S] [5S]                   (12)
-  You    : [9D] [JH] [3D]              (bust 22)   bet 52
-
-Results:
-  Bust - you lose (-52 chips)
-Bankroll: 794 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 794 chips
-Place your bet (10-500): 
-  Dealer : [7S] [?]                    (showing 7)
-  You    : [AD] [QD]                   (Blackjack!)   bet 11
-You have BLACKJACK!
-
-  Dealer : [7S] [9H]                   (16)
-  You    : [AD] [QD]                   (Blackjack!)   bet 11
-
-Results:
-  Blackjack! You win 3:2 (+16 chips)
-Bankroll: 810 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 810 chips
-Place your bet (10-500): 
   Dealer : [JD] [?]                    (showing 10)
-  You    : [QS] [8C]                   (18)   bet 28
-Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 56, one card only.
-
-  Dealer : [JD] [?]                    (showing 10)
-  You    : [QS] [8C] [8S]              (bust 26)   bet 56 (doubled)
+  You    : [QS] [8C] [8S]              (bust 26)   bet 44
 Bust with 26.
 
 Dealer reveals the hole card.
 All your hands busted - dealer does not draw.
 
   Dealer : [JD] [7C]                   (17)
-  You    : [QS] [8C] [8S]              (bust 26)   bet 56 (doubled)
+  You    : [QS] [8C] [8S]              (bust 26)   bet 44
 
 Results:
-  Bust - you lose (-56 chips)
-Bankroll: 754 chips
+  Bust - you lose (-44 chips)
+Bankroll: 631 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -363,28 +340,25 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 754 chips
+Bankroll: 631 chips
 Place your bet (10-500): 
   Dealer : [4D] [?]                    (showing 4)
-  You    : [6S] [5H]                   (11)   bet 53
+  You    : [6S] [5H]                   (11)   bet 21
 Your move: [H]it  [S]tand  [D]ouble > 
   Dealer : [4D] [?]                    (showing 4)
-  You    : [6S] [5H] [2C]              (13)   bet 53
-Your move: [H]it  [S]tand >   You can't double down right now (only on your first two cards, with enough chips).
+  You    : [6S] [5H] [2C]              (13)   bet 21
 Your move: [H]it  [S]tand > 
-  Dealer : [4D] [?]                    (showing 4)
-  You    : [6S] [5H] [2C] [QH]         (bust 23)   bet 53
-Bust with 23.
-
 Dealer reveals the hole card.
-All your hands busted - dealer does not draw.
+Dealer draws 1 card.
+Dealer stands.
 
-  Dealer : [4D] [3C]                   (7)
-  You    : [6S] [5H] [2C] [QH]         (bust 23)   bet 53
+  Dealer : [4D] [3C] [QH]              (17)
+  You    : [6S] [5H] [2C]              (13)   bet 21
 
 Results:
-  Bust - you lose (-53 chips)
-Bankroll: 701 chips
+  Dealer wins (-21 chips)
+Bankroll: 610 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -396,20 +370,20 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 701 chips
+Bankroll: 610 chips
 Place your bet (10-500): 
   Dealer : [8H] [?]                    (showing 8)
-  You    : [4S] [3S]                   (7)   bet 37
+  You    : [4S] [3S]                   (7)   bet 49
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
 
   Dealer : [8H] [KD]                   (18)
-  You    : [4S] [3S]                   (7)   bet 37
+  You    : [4S] [3S]                   (7)   bet 49
 
 Results:
-  Dealer wins (-37 chips)
-Bankroll: 664 chips
+  Dealer wins (-49 chips)
+Bankroll: 561 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -423,86 +397,26 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 664 chips
+Bankroll: 561 chips
 Place your bet (10-500): 
   Dealer : [QS] [?]                    (showing 10)
-  You    : [KS] [5S]                   (15)   bet 25
+  You    : [KS] [5S]                   (15)   bet 44
 Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand  [D]ouble > 
-Dealer reveals the hole card.
-Dealer draws 1 card.
-Dealer stands.
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 88, one card only.
 
-  Dealer : [QS] [4H] [JH]              (bust 24)
-  You    : [KS] [5S]                   (15)   bet 25
-
-Results:
-  Dealer busts - you win (+25 chips)
-Bankroll: 689 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 689 chips
-Place your bet (10-500): 
-  Dealer : [10C] [?]                   (showing 10)
-  You    : [3D] [3H]                   (6)   bet 60
-Your move: [H]it  [S]tand  [D]ouble  s[P]lit > Doubled down: bet is now 120, one card only.
-
-  Dealer : [10C] [?]                   (showing 10)
-  You    : [3D] [3H] [7D]              (13)   bet 120 (doubled)
-
-Dealer reveals the hole card.
-Dealer draws 1 card.
-Dealer stands.
-
-  Dealer : [10C] [5D] [2D]             (17)
-  You    : [3D] [3H] [7D]              (13)   bet 120 (doubled)
-
-Results:
-  Dealer wins (-120 chips)
-Bankroll: 569 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 569 chips
-Place your bet (10-500): 
-  Dealer : [6D] [?]                    (showing 6)
-  You    : [6C] [9S]                   (15)   bet 23
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 46, one card only.
-
-  Dealer : [6D] [?]                    (showing 6)
-  You    : [6C] [9S] [10H]             (bust 25)   bet 46 (doubled)
+  Dealer : [QS] [?]                    (showing 10)
+  You    : [KS] [5S] [JH]              (bust 25)   bet 88 (doubled)
 Bust with 25.
 
 Dealer reveals the hole card.
 All your hands busted - dealer does not draw.
 
-  Dealer : [6D] [AC]                   (soft 17)
-  You    : [6C] [9S] [10H]             (bust 25)   bet 46 (doubled)
+  Dealer : [QS] [4H]                   (14)
+  You    : [KS] [5S] [JH]              (bust 25)   bet 88 (doubled)
 
 Results:
-  Bust - you lose (-46 chips)
-Bankroll: 523 chips
+  Bust - you lose (-88 chips)
+Bankroll: 473 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -515,25 +429,83 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 523 chips
+Bankroll: 473 chips
+Place your bet (10-473): 
+  Dealer : [10C] [?]                   (showing 10)
+  You    : [3D] [3H]                   (6)   bet 56
+Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
+Dealer reveals the hole card.
+Dealer draws 1 card.
+Dealer stands.
+
+  Dealer : [10C] [5D] [7D]             (bust 22)
+  You    : [3D] [3H]                   (6)   bet 56
+
+Results:
+  Dealer busts - you win (+56 chips)
+Bankroll: 529 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 529 chips
+Place your bet (10-500): 
+  Dealer : [6C] [?]                    (showing 6)
+  You    : [2D] [6D]                   (8)   bet 15
+Your move: [H]it  [S]tand  [D]ouble > 
+  Dealer : [6C] [?]                    (showing 6)
+  You    : [2D] [6D] [AC]              (soft 19)   bet 15
+Your move: [H]it  [S]tand > 
+Dealer reveals the hole card.
+Dealer draws 1 card.
+Dealer stands.
+
+  Dealer : [6C] [9S] [10H]             (bust 25)
+  You    : [2D] [6D] [AC]              (soft 19)   bet 15
+
+Results:
+  Dealer busts - you win (+15 chips)
+Bankroll: 544 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 544 chips
 Place your bet (10-500): 
   Dealer : [KH] [?]                    (showing 10)
-  You    : [QC] [2H]                   (12)   bet 18
-Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 36, one card only.
+  You    : [QC] [2H]                   (12)   bet 27
+Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 54, one card only.
 
   Dealer : [KH] [?]                    (showing 10)
-  You    : [QC] [2H] [4S]              (16)   bet 36 (doubled)
+  You    : [QC] [2H] [4S]              (16)   bet 54 (doubled)
 
 Dealer reveals the hole card.
 Dealer stands.
 
   Dealer : [KH] [JS]                   (20)
-  You    : [QC] [2H] [4S]              (16)   bet 36 (doubled)
+  You    : [QC] [2H] [4S]              (16)   bet 54 (doubled)
 
 Results:
-  Dealer wins (-36 chips)
-Bankroll: 487 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+  Dealer wins (-54 chips)
+Bankroll: 490 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -546,21 +518,55 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 487 chips
-Place your bet (10-487): 
+Bankroll: 490 chips
+Place your bet (10-490): 
   Dealer : [6H] [?]                    (showing 6)
-  You    : [4D] [2D]                   (6)   bet 51
+  You    : [4D] [2D]                   (6)   bet 34
 Your move: [H]it  [S]tand  [D]ouble > 
+  Dealer : [6H] [?]                    (showing 6)
+  You    : [4D] [2D] [5D]              (11)   bet 34
+Your move: [H]it  [S]tand >   You can't double down right now (only on your first two cards, with enough chips).
+Your move: [H]it  [S]tand >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+Your move: [H]it  [S]tand > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
 Dealer stands.
 
-  Dealer : [6H] [7S] [5D]              (18)
-  You    : [4D] [2D]                   (6)   bet 51
+  Dealer : [6H] [7S] [7D]              (20)
+  You    : [4D] [2D] [5D]              (11)   bet 34
 
 Results:
-  Dealer wins (-51 chips)
-Bankroll: 436 chips
+  Dealer wins (-34 chips)
+Bankroll: 456 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 456 chips
+Place your bet (10-456): 
+  Dealer : [JD] [?]                    (showing 10)
+  You    : [QC] [QD]                   (20)   bet 30
+Your move: [H]it  [S]tand  [D]ouble  s[P]lit > Doubled down: bet is now 60, one card only.
+
+  Dealer : [JD] [?]                    (showing 10)
+  You    : [QC] [QD] [QH]              (bust 30)   bet 60 (doubled)
+Bust with 30.
+
+Dealer reveals the hole card.
+All your hands busted - dealer does not draw.
+
+  Dealer : [JD] [5C]                   (15)
+  You    : [QC] [QD] [QH]              (bust 30)   bet 60 (doubled)
+
+Results:
+  Bust - you lose (-60 chips)
+Bankroll: 396 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -574,79 +580,85 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 436 chips
-Place your bet (10-436): 
-  Dealer : [QC] [?]                    (showing 10)
-  You    : [7D] [JD]                   (17)   bet 60
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+Bankroll: 396 chips
+Place your bet (10-396): 
+  Dealer : [AD] [?]                    (showing A)
+  You    : [4D] [KD]                   (14)   bet 19
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 38, one card only.
+
+  Dealer : [AD] [?]                    (showing A)
+  You    : [4D] [KD] [5S]              (19)   bet 38 (doubled)
+
+Dealer reveals the hole card.
+Dealer draws 1 card.
+Dealer stands.
+
+  Dealer : [AD] [2D] [6D]              (soft 19)
+  You    : [4D] [KD] [5S]              (19)   bet 38 (doubled)
+
+Results:
+  Push - bet returned (+0 chips)
+Bankroll: 396 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 396 chips
+Place your bet (10-396): 
+  Dealer : [8S] [?]                    (showing 8)
+  You    : [KC] [8D]                   (18)   bet 23
 Your move: [H]it  [S]tand  [D]ouble >   'x' is not a valid move. Choose from: HSD.
 Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 120, one card only.
-
-  Dealer : [QC] [?]                    (showing 10)
-  You    : [7D] [JD] [5C]              (bust 22)   bet 120 (doubled)
-Bust with 22.
-
-Dealer reveals the hole card.
-All your hands busted - dealer does not draw.
-
-  Dealer : [QC] [QD]                   (20)
-  You    : [7D] [JD] [5C]              (bust 22)   bet 120 (doubled)
-
-Results:
-  Bust - you lose (-120 chips)
-Bankroll: 316 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 316 chips
-Place your bet (10-316): 
-  Dealer : [4D] [?]                    (showing 4)
-  You    : [QH] [AD]                   (Blackjack!)   bet 26
-You have BLACKJACK!
-
-  Dealer : [4D] [KD]                   (14)
-  You    : [QH] [AD]                   (Blackjack!)   bet 26
-
-Results:
-  Blackjack! You win 3:2 (+39 chips)
-Bankroll: 355 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 355 chips
-Place your bet (10-355): 
-  Dealer : [5S] [?]                    (showing 5)
-  You    : [2D] [6D]                   (8)   bet 34
 Your move: [H]it  [S]tand  [D]ouble > 
+Dealer reveals the hole card.
+Dealer draws 2 cards.
+Dealer stands.
+
+  Dealer : [8S] [2H] [6S] [2C]         (18)
+  You    : [KC] [8D]                   (18)   bet 23
+
+Results:
+  Push - bet returned (+0 chips)
+Bankroll: 396 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 396 chips
+Place your bet (10-396): 
+  Dealer : [3C] [?]                    (showing 3)
+  You    : [8S] [5H]                   (13)   bet 28
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 56, one card only.
+
+  Dealer : [3C] [?]                    (showing 3)
+  You    : [8S] [5H] [4H]              (17)   bet 56 (doubled)
+
 Dealer reveals the hole card.
 Dealer draws 1 card.
 Dealer stands.
 
-  Dealer : [5S] [KC] [8S]              (bust 23)
-  You    : [2D] [6D]                   (8)   bet 34
+  Dealer : [3C] [10C] [KD]             (bust 23)
+  You    : [8S] [5H] [4H]              (17)   bet 56 (doubled)
 
 Results:
-  Dealer busts - you win (+34 chips)
-Bankroll: 389 chips
+  Dealer busts - you win (+56 chips)
+Bankroll: 452 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -660,84 +672,21 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 389 chips
-Place your bet (10-389): 
-  Dealer : [2H] [?]                    (showing 2)
-  You    : [8D] [6S]                   (14)   bet 33
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 66, one card only.
-
-  Dealer : [2H] [?]                    (showing 2)
-  You    : [8D] [6S] [8S]              (bust 22)   bet 66 (doubled)
-Bust with 22.
-
-Dealer reveals the hole card.
-All your hands busted - dealer does not draw.
-
-  Dealer : [2H] [2C]                   (4)
-  You    : [8D] [6S] [8S]              (bust 22)   bet 66 (doubled)
-
-Results:
-  Bust - you lose (-66 chips)
-Bankroll: 323 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 323 chips
-Place your bet (10-323): 
-  Dealer : [5H] [?]                    (showing 5)
-  You    : [3C] [10C]                  (13)   bet 19
-Your move: [H]it  [S]tand  [D]ouble > 
-  Dealer : [5H] [?]                    (showing 5)
-  You    : [3C] [10C] [KD]             (bust 23)   bet 19
-Bust with 23.
-
-Dealer reveals the hole card.
-All your hands busted - dealer does not draw.
-
-  Dealer : [5H] [4H]                   (9)
-  You    : [3C] [10C] [KD]             (bust 23)   bet 19
-
-Results:
-  Bust - you lose (-19 chips)
-Bankroll: 304 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit: 
-----------------------------------------------------------
-Bankroll: 304 chips
-Place your bet (10-304): 
+Bankroll: 452 chips
+Place your bet (10-452): 
   Dealer : [3C] [?]                    (showing 3)
-  You    : [3S] [4S]                   (7)   bet 18
+  You    : [3S] [4S]                   (7)   bet 16
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
 Dealer stands.
 
   Dealer : [3C] [9H] [AD] [2C] [8D]    (bust 23)
-  You    : [3S] [4S]                   (7)   bet 18
+  You    : [3S] [4S]                   (7)   bet 16
 
 Results:
-  Dealer busts - you win (+18 chips)
-Bankroll: 322 chips
+  Dealer busts - you win (+16 chips)
+Bankroll: 468 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -751,24 +700,24 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 322 chips
-Place your bet (10-322): 
+Bankroll: 468 chips
+Place your bet (10-468): 
   Dealer : [8C] [?]                    (showing 8)
-  You    : [4H] [10C]                  (14)   bet 59
+  You    : [4H] [10C]                  (14)   bet 34
+Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
 Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
 Your move: [H]it  [S]tand  [D]ouble >   'x' is not a valid move. Choose from: HSD.
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
 
   Dealer : [8C] [AD]                   (soft 19)
-  You    : [4H] [10C]                  (14)   bet 59
+  You    : [4H] [10C]                  (14)   bet 34
 
 Results:
-  Dealer wins (-59 chips)
-Bankroll: 263 chips
+  Dealer wins (-34 chips)
+Bankroll: 434 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -778,26 +727,26 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 263 chips
-Place your bet (10-263): 
+Bankroll: 434 chips
+Place your bet (10-434): 
   Dealer : [4C] [?]                    (showing 4)
-  You    : [9C] [3S]                   (12)   bet 36
-Your move: [H]it  [S]tand  [D]ouble >   'x' is not a valid move. Choose from: HSD.
-Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 72, one card only.
+  You    : [9C] [3S]                   (12)   bet 24
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 48, one card only.
 
   Dealer : [4C] [?]                    (showing 4)
-  You    : [9C] [3S] [QD]              (bust 22)   bet 72 (doubled)
+  You    : [9C] [3S] [QD]              (bust 22)   bet 48 (doubled)
 Bust with 22.
 
 Dealer reveals the hole card.
 All your hands busted - dealer does not draw.
 
   Dealer : [4C] [AC]                   (soft 15)
-  You    : [9C] [3S] [QD]              (bust 22)   bet 72 (doubled)
+  You    : [9C] [3S] [QD]              (bust 22)   bet 48 (doubled)
 
 Results:
-  Bust - you lose (-72 chips)
-Bankroll: 191 chips
+  Bust - you lose (-48 chips)
+Bankroll: 386 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -810,24 +759,24 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 191 chips
-Place your bet (10-191): 
+Bankroll: 386 chips
+Place your bet (10-386): 
   Dealer : [JH] [?]                    (showing 10)
-  You    : [5H] [2S]                   (7)   bet 10
-Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 20, one card only.
+  You    : [5H] [2S]                   (7)   bet 44
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 88, one card only.
 
   Dealer : [JH] [?]                    (showing 10)
-  You    : [5H] [2S] [4C]              (11)   bet 20 (doubled)
+  You    : [5H] [2S] [4C]              (11)   bet 88 (doubled)
 
 Dealer reveals the hole card.
 Dealer stands.
 
   Dealer : [JH] [10C]                  (20)
-  You    : [5H] [2S] [4C]              (11)   bet 20 (doubled)
+  You    : [5H] [2S] [4C]              (11)   bet 88 (doubled)
 
 Results:
-  Dealer wins (-20 chips)
-Bankroll: 171 chips
+  Dealer wins (-88 chips)
+Bankroll: 298 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -841,29 +790,29 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 171 chips
-Place your bet (10-171): 
+Bankroll: 298 chips
+Place your bet (10-298): 
   Dealer : [3H] [?]                    (showing 3)
-  You    : [9D] [5S]                   (14)   bet 53
-Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand  [D]ouble >   'x' is not a valid move. Choose from: HSD.
+  You    : [9D] [5S]                   (14)   bet 57
 Your move: [H]it  [S]tand  [D]ouble > 
   Dealer : [3H] [?]                    (showing 3)
-  You    : [9D] [5S] [5D]              (19)   bet 53
+  You    : [9D] [5S] [5D]              (19)   bet 57
+Your move: [H]it  [S]tand >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
 Your move: [H]it  [S]tand > 
   Dealer : [3H] [?]                    (showing 3)
-  You    : [9D] [5S] [5D] [JS]         (bust 29)   bet 53
+  You    : [9D] [5S] [5D] [JS]         (bust 29)   bet 57
 Bust with 29.
 
 Dealer reveals the hole card.
 All your hands busted - dealer does not draw.
 
   Dealer : [3H] [5H]                   (8)
-  You    : [9D] [5S] [5D] [JS]         (bust 29)   bet 53
+  You    : [9D] [5S] [5D] [JS]         (bust 29)   bet 57
 
 Results:
-  Bust - you lose (-53 chips)
-Bankroll: 118 chips
+  Bust - you lose (-57 chips)
+Bankroll: 241 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -874,24 +823,25 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 118 chips
-Place your bet (10-118): 
+Bankroll: 241 chips
+Place your bet (10-241): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [QH] [QH]                   (20)   bet 28
-Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
+Your move: [H]it  [S]tand  [D]ouble  s[P]lit > Doubled down: bet is now 56, one card only.
+
   Dealer : [KS] [?]                    (showing 10)
-  You    : [QH] [QH] [QC]              (bust 30)   bet 28
+  You    : [QH] [QH] [QC]              (bust 30)   bet 56 (doubled)
 Bust with 30.
 
 Dealer reveals the hole card.
 All your hands busted - dealer does not draw.
 
   Dealer : [KS] [5H]                   (15)
-  You    : [QH] [QH] [QC]              (bust 30)   bet 28
+  You    : [QH] [QH] [QC]              (bust 30)   bet 56 (doubled)
 
 Results:
-  Bust - you lose (-28 chips)
-Bankroll: 90 chips
+  Bust - you lose (-56 chips)
+Bankroll: 185 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -905,26 +855,26 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 90 chips
-Place your bet (10-90): 
+Bankroll: 185 chips
+Place your bet (10-185): 
   Dealer : [9S] [?]                    (showing 9)
-  You    : [JS] [10S]                  (20)   bet 32
+  You    : [JS] [10S]                  (20)   bet 26
+Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+Your move: [H]it  [S]tand  [D]ouble >   'x' is not a valid move. Choose from: HSD.
 Your move: [H]it  [S]tand  [D]ouble > 
   Dealer : [9S] [?]                    (showing 9)
-  You    : [JS] [10S] [8S]             (bust 28)   bet 32
+  You    : [JS] [10S] [8S]             (bust 28)   bet 26
 Bust with 28.
 
 Dealer reveals the hole card.
 All your hands busted - dealer does not draw.
 
   Dealer : [9S] [7C]                   (16)
-  You    : [JS] [10S] [8S]             (bust 28)   bet 32
+  You    : [JS] [10S] [8S]             (bust 28)   bet 26
 
 Results:
-  Bust - you lose (-32 chips)
-Bankroll: 58 chips
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
-Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+  Bust - you lose (-26 chips)
+Bankroll: 159 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -936,18 +886,18 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 58 chips
-Place your bet (10-58): 
+Bankroll: 159 chips
+Place your bet (10-159): 
   Dealer : [6S] [?]                    (showing 6)
-  You    : [AH] [QC]                   (Blackjack!)   bet 26
+  You    : [AH] [QC]                   (Blackjack!)   bet 13
 You have BLACKJACK!
 
   Dealer : [6S] [8S]                   (14)
-  You    : [AH] [QC]                   (Blackjack!)   bet 26
+  You    : [AH] [QC]                   (Blackjack!)   bet 13
 
 Results:
-  Blackjack! You win 3:2 (+39 chips)
-Bankroll: 97 chips
+  Blackjack! You win 3:2 (+19 chips)
+Bankroll: 178 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -962,20 +912,25 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 97 chips
-Place your bet (10-97): 
+Bankroll: 178 chips
+Place your bet (10-178): 
   Dealer : [QD] [?]                    (showing 10)
-  You    : [7D] [10H]                  (17)   bet 57
-Your move: [H]it  [S]tand > 
+  You    : [7D] [10H]                  (17)   bet 46
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 92, one card only.
+
+  Dealer : [QD] [?]                    (showing 10)
+  You    : [7D] [10H] [JD]             (bust 27)   bet 92 (doubled)
+Bust with 27.
+
 Dealer reveals the hole card.
-Dealer stands.
+All your hands busted - dealer does not draw.
 
   Dealer : [QD] [QS]                   (20)
-  You    : [7D] [10H]                  (17)   bet 57
+  You    : [7D] [10H] [JD]             (bust 27)   bet 92 (doubled)
 
 Results:
-  Dealer wins (-57 chips)
-Bankroll: 40 chips
+  Bust - you lose (-92 chips)
+Bankroll: 86 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -989,21 +944,87 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 40 chips
-Place your bet (10-40): 
-  Dealer : [9H] [?]                    (showing 9)
-  You    : [JD] [7H]                   (17)   bet 27
-Your move: [H]it  [S]tand >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+Bankroll: 86 chips
+Place your bet (10-86): 
+  Dealer : [7H] [?]                    (showing 7)
+  You    : [9H] [KD]                   (19)   bet 31
+Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+Your move: [H]it  [S]tand  [D]ouble >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 62, one card only.
+
+  Dealer : [7H] [?]                    (showing 7)
+  You    : [9H] [KD] [9H]              (bust 28)   bet 62 (doubled)
+Bust with 28.
+
+Dealer reveals the hole card.
+All your hands busted - dealer does not draw.
+
+  Dealer : [7H] [4C]                   (11)
+  You    : [9H] [KD] [9H]              (bust 28)   bet 62 (doubled)
+
+Results:
+  Bust - you lose (-62 chips)
+Bankroll: 24 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 24 chips
+Place your bet (10-24):   Bet must be between 10 and 24.
+Place your bet (10-24):   'D' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'P' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   's' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'd' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'P' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'Y' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   Bet must be between 10 and 24.
+Place your bet (10-24):   'H' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   's' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   's' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'H' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'h' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'D' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-24):   'Y' is not a valid whole number. Please enter digits only.
+Place your bet (10-24): 
+  Dealer : [AS] [?]                    (showing A)
+  You    : [2S] [7H]                   (9)   bet 24
 Your move: [H]it  [S]tand > 
+  Dealer : [AS] [?]                    (showing A)
+  You    : [2S] [7H] [8D]              (17)   bet 24
+Your move: [H]it  [S]tand > 
+  Dealer : [AS] [?]                    (showing A)
+  You    : [2S] [7H] [8D] [4D]         (21)   bet 24
+21 - standing automatically.
+
 Dealer reveals the hole card.
 Dealer stands.
 
-  Dealer : [9H] [KD]                   (19)
-  You    : [JD] [7H]                   (17)   bet 27
+  Dealer : [AS] [9C]                   (soft 20)
+  You    : [2S] [7H] [8D] [4D]         (21)   bet 24
 
 Results:
-  Dealer wins (-27 chips)
-Bankroll: 13 chips
+  You win (+24 chips)
+Bankroll: 48 chips
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
@@ -1016,50 +1037,110 @@ Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
 Play another round? [Y]es / [Q]uit: 
 ----------------------------------------------------------
-Bankroll: 13 chips
-Place your bet (10-13):   Bet must be between 10 and 13.
-Place your bet (10-13):   'H' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'p' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   's' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'p' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'p' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'Y' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   Bet must be between 10 and 13.
-Place your bet (10-13):   'x' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'd' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'H' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'x' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'x' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   's' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'S' is not a valid whole number. Please enter digits only.
-Place your bet (10-13):   'Y' is not a valid whole number. Please enter digits only.
-Place your bet (10-13): 
-  Dealer : [9H] [?]                    (showing 9)
-  You    : [4C] [2S]                   (6)   bet 12
-Your move: [H]it  [S]tand >   You can't double down right now (only on your first two cards, with enough chips).
-Your move: [H]it  [S]tand >   'x' is not a valid move. Choose from: HS.
-Your move: [H]it  [S]tand >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
-Your move: [H]it  [S]tand > 
-Dealer reveals the hole card.
-Dealer stands.
+Bankroll: 48 chips
+Place your bet (10-48): 
+  Dealer : [QH] [?]                    (showing 10)
+  You    : [AD] [7C]                   (soft 18)   bet 12
+Dealer checks the hole card... Dealer has BLACKJACK!
 
-  Dealer : [9H] [AS]                   (soft 20)
-  You    : [4C] [2S]                   (6)   bet 12
+  Dealer : [QH] [AC]                   (Blackjack!)
+  You    : [AD] [7C]                   (soft 18)   bet 12
 
 Results:
   Dealer wins (-12 chips)
+Bankroll: 36 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 36 chips
+Place your bet (10-36): 
+  Dealer : [3S] [?]                    (showing 3)
+  You    : [JS] [6S]                   (16)   bet 10
+Your move: [H]it  [S]tand  [D]ouble > Doubled down: bet is now 20, one card only.
+
+  Dealer : [3S] [?]                    (showing 3)
+  You    : [JS] [6S] [7D]              (bust 23)   bet 20 (doubled)
+Bust with 23.
+
+Dealer reveals the hole card.
+All your hands busted - dealer does not draw.
+
+  Dealer : [3S] [10S]                  (13)
+  You    : [JS] [6S] [7D]              (bust 23)   bet 20 (doubled)
+
+Results:
+  Bust - you lose (-20 chips)
+Bankroll: 16 chips
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit:   Please enter Y to play again or Q to quit.
+Play another round? [Y]es / [Q]uit: 
+----------------------------------------------------------
+Bankroll: 16 chips
+Place your bet (10-16):   Bet must be between 10 and 16.
+Place your bet (10-16):   'x' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'D' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'h' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'Y' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   Bet must be between 10 and 16.
+Place your bet (10-16):   'x' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'P' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'H' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'H' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'x' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'S' is not a valid whole number. Please enter digits only.
+Place your bet (10-16):   'Y' is not a valid whole number. Please enter digits only.
+Place your bet (10-16): 
+  Dealer : [AS] [?]                    (showing A)
+  You    : [JD] [10D]                  (20)   bet 15
+Your move: [H]it  [S]tand >   You can't split right now (needs a pair of the same rank, once per round, with enough chips).
+Your move: [H]it  [S]tand > 
+  Dealer : [AS] [?]                    (showing A)
+  You    : [JD] [10D] [7S]             (bust 27)   bet 15
+Bust with 27.
+
+Dealer reveals the hole card.
+All your hands busted - dealer does not draw.
+
+  Dealer : [AS] [5D]                   (soft 16)
+  You    : [JD] [10D] [7S]             (bust 27)   bet 15
+
+Results:
+  Bust - you lose (-15 chips)
 Bankroll: 1 chips
 
 You have fewer than 10 chips. GAME OVER.

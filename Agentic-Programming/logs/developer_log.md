@@ -402,8 +402,8 @@ game-over screen. F12 saves a screenshot to `images/`. Esc or the window close b
   `Betting -> PlayerTurn -> DealerTurn -> RoundOver -> (Betting | GameOver)`. It has no raylib
   and no I/O, so it can be unit tested without a window.
 - **Actions return whether they were legal**: `addChips`, `clearBet`, `deal`/`placeBet`,
-  `hit`, `stand`, `doubleDown`, `split`, `dealerStep`, `nextRound`, `playAgain`. Each has a
-  matching `can...()` query, and each action re-checks its own query, so calling an illegal
+  `hit`, `stand`, `doubleDown`, `split`, `dealerStep`, `nextRound`, `playAgain`. In iteration 1 only the
+  betting and player actions had a matching `can...()` query (corrected in Phase 2 iteration 2: `canDealerStep`, `canNextRound`, `canPlayAgain` were added, so now every action has one). Each action re-checks its own query, so calling an illegal
   action changes nothing. Where `Player` already checks legality (double, split, bet), the
   table also requires the model call to succeed.
 - **Betting:** the pending bet is built from chips. `canAddChips(c)` requires
@@ -531,3 +531,54 @@ game-over screen. F12 saves a screenshot to `images/`. Esc or the window close b
    uses exit 1 only for invariant failures.
 7. **Play Again keeps the shoe:** it resets the bankroll and hands, not the shoe. The 312-card
    invariant holds because all cards were returned in `nextRound()`.
+
+---
+
+# Phase 2, Iteration 2: GUI fixes from the Evaluator and Tester
+
+Input: the "Phase 2: GUI" sections of `logs/evaluator_log.md` (1 critical, 5 minor) and
+`logs/tester_log.md` (588/588 passed, with notes). The only rule change is fix 1, which puts
+the existing 75% reshuffle rule back on the Play Again path. Payouts did not change, and every
+existing test hook is kept.
+
+| # | Files | Change | Why |
+|---|---|---|---|
+| 1 (CRITICAL) | `src/BlackjackTable.h/.cpp` | New private `enterBetting()`: runs the reshuffle check (and sets the reshuffle notice), offers the rebet, and sets `Betting`. `nextRound()` and `playAgain()` now both enter Betting **only** through it. | `nextRound()` went to GameOver before the `needsReshuffle()` check, and `playAgain()` never checked it, so a round could be dealt from a shoe more than 75% dealt. With a single entry point into Betting the check cannot be skipped on any path. The reshuffle still happens only when every card is back in the shoe. |
+| 2 | `gui/TableView.cpp` | The total and bet pills under each hand are now placed from their **measured** widths (`MeasureText` + padding), side by side with a 10 px gap, centred on the hand. The dealer's pill is placed the same way. | Fixed offsets (cx-70 / cx+70) let a wide "BUST 26" pill overlap a wide "bet 1000 (x2)" pill. Measured placement cannot overlap, whatever the text. |
+| 3 | `src/BlackjackTable.h/.cpp`, `gui/GuiGame.cpp`, `gui/AutoPlayer.cpp` | Added `canDealerStep()`, `canNextRound()`, and `canPlayAgain()` (GameOver **and** startingBankroll >= 10). The actions use them, the GUI buttons and dealer pacing use them, and autoplay's legality table uses them. | GuiGame and autoplay were working out these three from `state()` themselves, a second copy of a legality rule that also missed the starting-bankroll condition. Now every action has exactly one legality query, in the model. I corrected the iteration-1 log sentence that claimed this was already true. |
+| 4 | `src/Dealer.h/.cpp`, `gui/TableView.cpp` | New `Dealer::upCardText()` ("showing 10" / "showing A"), used by both the console `showHand` and the GUI. The GUI hand label is now `Hand::totalString()` (upper-cased only for bust/blackjack, giving "BUST 23" / "BLACKJACK!"). | Removes the two copies of display text in TableView, so the wording lives in the model once. Console output is byte-for-byte unchanged (spot-checked: "(showing A)", "(showing 10)", "(soft 17)", "(Blackjack!)"). |
+| 5 | `gui/AutoPlayer.h/.cpp` (new), `gui/ScreenshotSaver.h/.cpp` (new), `gui/GuiGame.h/.cpp` | The autoplay driver (random legal actions, illegal-move probes, per-frame invariant checks, PASS/FAIL report, exit code) moved into `AutoPlayer`. The F12 capture moved into `ScreenshotSaver`. GuiGame keeps only the window loop, buttons/input, dealer pacing and the toast. | SRP: GuiGame had three jobs. `AutoPlayer` has no window code; it only calls the table's actions and `can...()` queries, and reads the view's hole-card record. `ScreenshotSaver` keeps the never-throw folder creation and DPI-safe capture from iteration 1. |
+| 6 | `gui/TableView.cpp` | New `fitOffset(n, normal, maxRowWidth)`. The card fan shrinks so a row never exceeds its area: 540 px per split hand (hands now centred at 25% / 75% of the width), 1000 px for a single hand, 760 px for the dealer (room for its pill). | Split hands with 11 or more cards (12 or more for the cards themselves) overlapped the other hand. Short hands keep the normal spacing. |
+| 7 | `src/BlackjackTable.h/.cpp` | Added the test seam `Shoe& shoeForTesting()`. The private member is still named `shoe_` with the same type, so the Tester's existing private-access trick in `tests/test_table.cpp` keeps compiling. | Tests can stack the shoe through a documented hook. `Shoe::stackTop` only moves existing cards, so the 312 invariant still holds. |
+
+Extra autoplay invariant (added with fix 1): on every frame in `Betting`, the draw pile must
+hold more than 78 cards (`312 - 234`). A Betting phase that starts from an over-dealt shoe
+now fails the run with "missed reshuffle".
+
+## Build and test results (Phase 2, iteration 2)
+
+All with `PATH=/c/msys64/ucrt64/bin:$PATH`:
+
+| Build | Command | Result |
+|---|---|---|
+| GUI | `g++ -std=c++17 -Wall -Wextra -Isrc -o blackjack_gui gui/*.cpp src/Card.cpp src/Shoe.cpp src/Hand.cpp src/Participant.cpp src/Bettor.cpp src/Player.cpp src/Dealer.cpp src/Rules.cpp src/BlackjackTable.cpp -lraylib -lopengl32 -lgdi32 -lwinmm` | exit 0, **0 warnings** (gui/*.cpp now includes AutoPlayer.cpp and ScreenshotSaver.cpp) |
+| Console | `g++ -std=c++17 -Wall -Wextra -o tests/blackjack_console src/*.cpp` | exit 0, **0 warnings** (`blackjack.exe` is still locked by the user's running process and was not touched) |
+| Unit | `tests/test_blackjack.cpp` + `src/*.cpp` except main.cpp | exit 0, 0 warnings; **265 passed, 0 failed** |
+| Table | `tests/test_table.cpp` + the model files above (no raylib) | exit 0, 0 warnings; **270 passed, 0 failed** |
+
+- `blackjack_gui --autoplay 50`: `AUTOPLAY PASS: 50 rounds, 2290 frames checked, 127 illegal
+  actions probed and refused, final bankroll 185, cards 312/312.` (exit 0)
+- `blackjack_gui --autoplay 200 --seed 7`: `AUTOPLAY PASS: 200 rounds, 9583 frames checked, 484
+  illegal actions probed and refused, final bankroll 307, cards 312/312.` (exit 0). This includes
+  the new "no Betting phase from an over-dealt shoe" check.
+- No existing test broke. None needs updating. The Tester may want to add tests for the new
+  behaviour:
+  - Play Again from an over-dealt shoe reshuffles and sets `reshuffledThisRound()`.
+  - `canPlayAgain()` is false when the table was built with a starting bankroll below 10.
+  - `canDealerStep()` and `canNextRound()` match their actions.
+  - `shoeForTesting()` can replace the private-access trick.
+- **Runtime note:** `blackjack_gui.exe` links raylib, glfw and libstdc++ as DLLs from
+  `C:\msys64\ucrt64\bin`. Run it from a shell with that folder on PATH (MSYS2 shell, or Git
+  Bash after `export PATH=/c/msys64/ucrt64/bin:$PATH`). Without it the exe cannot start.
+  Git Bash reports exit 127 with no message. PowerShell on this machine already has the
+  folder on PATH.

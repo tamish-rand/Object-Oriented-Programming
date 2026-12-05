@@ -1,6 +1,8 @@
 #ifndef BLACKJACK_DEALER_H
 #define BLACKJACK_DEALER_H
 
+#include <string>
+
 #include "Participant.h"
 
 // Dealer: automated participant. Keeps the hole card (second card) hidden
@@ -13,6 +15,9 @@ public:
     Dealer() = default;
 
     const Card& upCard() const;     // first card dealt to the dealer (face up)
+    // Text shown while the hole card is hidden, e.g. "showing 10" / "showing A".
+    // Shared by the console showHand() and the GUI so the wording lives in one place.
+    std::string upCardText() const;
     bool isHoleHidden() const;
     void revealHole();
 

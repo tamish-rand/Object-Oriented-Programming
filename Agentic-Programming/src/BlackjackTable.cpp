@@ -146,8 +146,10 @@ void BlackjackTable::advanceTurn() {
 
 // ------------------------------------------------------------------ dealer turn
 
+bool BlackjackTable::canDealerStep() const { return state_ == State::DealerTurn; }
+
 bool BlackjackTable::dealerStep() {
-    if (state_ != State::DealerTurn) return false;
+    if (!canDealerStep()) return false;
     if (dealer_.isHoleHidden()) {
         dealer_.revealHole();
         return true;
@@ -173,8 +175,10 @@ void BlackjackTable::settle() {
 
 // ------------------------------------------------------------------ between rounds
 
+bool BlackjackTable::canNextRound() const { return state_ == State::RoundOver; }
+
 bool BlackjackTable::nextRound() {
-    if (state_ != State::RoundOver) return false;
+    if (!canNextRound()) return false;
     player_.returnCards(shoe_);
     dealer_.returnCards(shoe_);
     results_.clear();
@@ -183,33 +187,43 @@ bool BlackjackTable::nextRound() {
 
     if (player_.bankroll() < Rules::kMinBet) {
         pendingBet_ = 0;
-        state_ = State::GameOver;
+        state_ = State::GameOver;   // playAgain() will run the reshuffle check via enterBetting()
         return true;
     }
-    // Between rounds every card is back in the shoe: the only place a reshuffle happens.
-    if (shoe_.needsReshuffle()) {
-        shoe_.reshuffle();
-        reshuffled_ = true;
-    }
-    // Offer the previous bet again, limited to what is affordable now.
-    const int rebet = std::min(lastBet_, maxBet());
-    pendingBet_ = rebet >= Rules::kMinBet ? rebet : 0;
-    state_ = State::Betting;
+    enterBetting();
     return true;
 }
 
+bool BlackjackTable::canPlayAgain() const {
+    return state_ == State::GameOver && startingBankroll_ >= Rules::kMinBet;
+}
+
 bool BlackjackTable::playAgain() {
-    if (state_ != State::GameOver || startingBankroll_ < Rules::kMinBet) return false;
+    if (!canPlayAgain()) return false;
     // Cards were already returned by nextRound(); a fresh Player resets bankroll and hands.
     player_.returnCards(shoe_);
     dealer_.returnCards(shoe_);
     player_ = Player(startingBankroll_);
-    pendingBet_ = 0;
     lastBet_ = 0;
     results_.clear();
-    state_ = State::Betting;
+    enterBetting();
     return true;
 }
+
+void BlackjackTable::enterBetting() {
+    // The ONLY way into a new Betting phase (nextRound and playAgain both use it), so the
+    // 75% reshuffle check can never be skipped. Every card is back in the shoe here.
+    if (shoe_.needsReshuffle()) {
+        shoe_.reshuffle();
+        reshuffled_ = true;   // shown as the reshuffle notice until the next deal
+    }
+    // Offer the previous bet again, limited to what is affordable now (0 after Play Again).
+    const int rebet = std::min(lastBet_, maxBet());
+    pendingBet_ = rebet >= Rules::kMinBet ? rebet : 0;
+    state_ = State::Betting;
+}
+
+Shoe& BlackjackTable::shoeForTesting() { return shoe_; }
 
 // ------------------------------------------------------------------ queries
 

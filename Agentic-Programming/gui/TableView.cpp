@@ -1,5 +1,6 @@
 #include "TableView.h"
 
+#include <cctype>
 #include <string>
 
 namespace {
@@ -25,24 +26,45 @@ void centeredText(const std::string& s, float cx, float y, int size, Color c) {
     DrawText(s.c_str(), static_cast<int>(cx) - w / 2, static_cast<int>(y), size, c);
 }
 
+constexpr float kPillPad = 28.0f;   // horizontal padding inside a pill
+constexpr float kPillGap = 10.0f;   // space between two pills on the same row
+
+float pillWidth(const std::string& s, int size) {
+    return static_cast<float>(MeasureText(s.c_str(), size)) + kPillPad;
+}
+
 // Rounded "pill" label centred at (cx, y-top).
 void pill(const std::string& s, float cx, float y, int size, Color bg, Color fg) {
     const int w = MeasureText(s.c_str(), size);
-    const float pw = static_cast<float>(w) + 28.0f, ph = static_cast<float>(size) + 12.0f;
+    const float pw = static_cast<float>(w) + kPillPad, ph = static_cast<float>(size) + 12.0f;
     DrawRectangleRounded(Rectangle{cx - pw / 2, y, pw, ph}, 0.5f, 8, bg);
     DrawText(s.c_str(), static_cast<int>(cx) - w / 2, static_cast<int>(y + 6), size, fg);
 }
 
+// Hand total label: the model's own Hand::totalString() ("soft 17", "bust 23",
+// "Blackjack!", "17"); bust and blackjack are upper-cased so they stand out as labels.
 std::string handLabel(const Hand& h) {
-    if (h.isBlackjack()) return "BLACKJACK";
-    if (h.isBust()) return "BUST  " + std::to_string(h.total());
-    if (h.isSoft()) return "soft " + std::to_string(h.total());
-    return std::to_string(h.total());
+    std::string s = h.totalString();
+    if (h.isBust() || h.isBlackjack()) {
+        for (char& c : s) c = static_cast<char>(std::toupper(static_cast<unsigned char>(c)));
+    }
+    return s;
 }
 
 float rowWidth(std::size_t n, float offset) {
     return n == 0 ? 0.0f : CardRenderer::kWidth + static_cast<float>(n - 1) * offset;
 }
+
+// Fan offset that keeps a row of n cards within maxRowWidth: the normal offset for
+// short hands, shrinking for long ones so rows never overlap each other or the screen edge.
+float fitOffset(std::size_t n, float normal, float maxRowWidth) {
+    if (n <= 1) return normal;
+    const float fit = (maxRowWidth - CardRenderer::kWidth) / static_cast<float>(n - 1);
+    return fit < normal ? fit : normal;
+}
+
+constexpr float kSingleRowMax = 1000.0f;   // one player hand, or the dealer
+constexpr float kSplitRowMax = 540.0f;     // each split hand gets half the table minus margins
 
 std::string outcomeText(const BlackjackTable::HandResult& r) {
     const std::string chips = (r.net > 0 ? "+" : "") + std::to_string(r.net);
@@ -133,10 +155,11 @@ void TableView::drawDealer(const BlackjackTable& t) {
     if (modelRevealed && playerPhase) holeGuard_ = true;   // model bug: refuse to show it
     const bool showHole = modelRevealed && !playerPhase;
 
-    const float w = rowWidth(h.size(), kCardOffset);
+    const float offset = fitOffset(h.size(), kCardOffset, kSingleRowMax - 240.0f);   // room for the pill
+    const float w = rowWidth(h.size(), offset);
     const float x0 = kWidth / 2.0f - w / 2.0f;
     for (std::size_t i = 0; i < h.size(); ++i) {
-        const Vector2 p{x0 + static_cast<float>(i) * kCardOffset, kDealerY};
+        const Vector2 p{x0 + static_cast<float>(i) * offset, kDealerY};
         if (i == 1 && !showHole) {
             cards_.drawFaceDown(p);
         } else {
@@ -145,15 +168,12 @@ void TableView::drawDealer(const BlackjackTable& t) {
         }
     }
 
-    std::string label;
-    if (!showHole) {
-        const Card& up = h.card(0);
-        label = "showing " + (up.isAce() ? std::string("A") : std::to_string(up.value()));
-    } else {
-        label = handLabel(h);
-    }
-    const Color bg = h.isBust() ? kLose : (h.isBlackjack() && showHole ? kBlackjack : Color{0, 0, 0, 150});
-    pill(label, kWidth / 2.0f + w / 2.0f + 70.0f, kDealerY + 50.0f, 22, bg, RAYWHITE);
+    // While hidden only the model's up-card text ("showing 10") is shown, never the total.
+    const std::string label = showHole ? handLabel(h) : t.dealer().upCardText();
+    const Color bg = showHole && h.isBust() ? kLose
+                   : (showHole && h.isBlackjack() ? kBlackjack : Color{0, 0, 0, 150});
+    const float pw = pillWidth(label, 22);
+    pill(label, kWidth / 2.0f + w / 2.0f + kPillGap * 2 + pw / 2.0f, kDealerY + 50.0f, 22, bg, RAYWHITE);
 }
 
 void TableView::drawPlayer(const BlackjackTable& t) const {
@@ -179,10 +199,12 @@ void TableView::drawPlayer(const BlackjackTable& t) const {
     if (st == State::GameOver) return;
 
     const std::size_t n = p.handCount();
-    const float offset = n > 1 ? kSplitCardOffset : kCardOffset;
     for (std::size_t hi = 0; hi < n; ++hi) {
         const Hand& h = p.hand(hi);
-        const float cx = n > 1 ? (hi == 0 ? kWidth * 0.30f : kWidth * 0.70f) : kWidth / 2.0f;
+        // Split hands each own one half of the table; the fan shrinks to stay inside it.
+        const float cx = n > 1 ? (hi == 0 ? kWidth * 0.25f : kWidth * 0.75f) : kWidth / 2.0f;
+        const float offset = n > 1 ? fitOffset(h.size(), kSplitCardOffset, kSplitRowMax)
+                                   : fitOffset(h.size(), kCardOffset, kSingleRowMax);
         const float w = rowWidth(h.size(), offset);
         const float x0 = cx - w / 2.0f;
 
@@ -196,12 +218,17 @@ void TableView::drawPlayer(const BlackjackTable& t) const {
             cards_.drawFaceUp(h.card(i), Vector2{x0 + static_cast<float>(i) * offset, kPlayerY});
         }
 
-        // Total + bet under the hand.
+        // Total + bet under the hand, laid out from their MEASURED widths so they can
+        // never overlap (e.g. "BUST 26" next to "bet 1000 (x2)").
         const Color bg = h.isBust() ? kLose : (h.isBlackjack() ? kBlackjack : Color{0, 0, 0, 150});
-        pill(handLabel(h), cx - 70.0f, kPlayerY + CardRenderer::kHeight + 14.0f, 22, bg, RAYWHITE);
+        const std::string total = handLabel(h);
         std::string bet = "bet " + std::to_string(h.bet());
         if (h.isDoubled()) bet += " (x2)";
-        pill(bet, cx + 70.0f, kPlayerY + CardRenderer::kHeight + 14.0f, 20, Color{0, 0, 0, 110}, kGold);
+        const float tw = pillWidth(total, 22), bw = pillWidth(bet, 20);
+        const float left = cx - (tw + kPillGap + bw) / 2.0f;
+        const float pillY = kPlayerY + CardRenderer::kHeight + 14.0f;
+        pill(total, left + tw / 2.0f, pillY, 22, bg, RAYWHITE);
+        pill(bet, left + tw + kPillGap + bw / 2.0f, pillY + 1.0f, 20, Color{0, 0, 0, 110}, kGold);
         if (n > 1 && st != State::RoundOver) {
             centeredText("HAND " + std::to_string(hi + 1), cx, kPlayerY - 42, 20,
                          active ? kGold : kFaintGold);

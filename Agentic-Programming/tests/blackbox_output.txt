@@ -33,6 +33,6 @@
 [PASS] B27 300 KB printable garbage (exit=0)
 [PASS] B28 single 1,000,000-digit line, no newline (exit=0)
 [PASS] B29 long session: 767 bet prompts, 15 reshuffles, no negative bankroll (exit=0)
-[PASS] B30 random-action session (35 rounds, 0 splits, 9 doubles) (exit=0)
+[PASS] B30 random-action session (36 rounds, 0 splits, 18 doubles) (exit=0)
 
 BLACKBOX SUMMARY: 36 passed, 0 failed, 36 total

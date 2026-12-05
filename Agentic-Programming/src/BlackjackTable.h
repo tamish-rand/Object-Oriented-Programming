@@ -62,15 +62,24 @@ public:
     // First step flips the hole card; each later step draws one card while the
     // dealer must hit; the final step settles and moves to RoundOver.
     // Returns false (no change) outside DealerTurn.
+    bool canDealerStep() const;
     bool dealerStep();
 
     // ---- RoundOver ----
     // Returns all cards to the discard pile, then GameOver if bankroll < kMinBet,
     // otherwise reshuffles if 75% was dealt and goes to Betting.
+    bool canNextRound() const;
     bool nextRound();
 
     // ---- GameOver ----
-    bool playAgain();   // resets the bankroll to the starting amount and goes to Betting
+    // Legal in GameOver when the starting bankroll is at least kMinBet. Resets the
+    // bankroll, runs the same reshuffle check as nextRound(), and goes to Betting.
+    bool canPlayAgain() const;
+    bool playAgain();
+
+    // TEST SEAM: lets tests stack the shoe (Shoe::stackTop moves existing cards only,
+    // so the 312 invariant still holds). Not used by the GUI.
+    Shoe& shoeForTesting();
 
     // ---- read-only queries ----
     const Player& player() const;
@@ -89,6 +98,7 @@ private:
     void dealInitialCards();
     void advanceTurn();          // finishes bust/21 hands, moves to next hand or DealerTurn
     void settle();
+    void enterBetting();         // single entry into Betting: reshuffle check + rebet
 
     Shoe shoe_;
     Player player_;
