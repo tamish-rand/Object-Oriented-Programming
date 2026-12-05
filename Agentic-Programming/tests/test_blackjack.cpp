@@ -556,7 +556,9 @@ void testRounds() {
         r.stack({R::Ten, R::Ace, R::Eight, R::Six});
         r.g.playRound();
         const std::string t = r.text();
-        CHECK("Dealer A-up no BJ: 'no blackjack', player acts", has(t, "no blackjack") && has(t, "Your move"));
+        // Iteration 2: Rule 1 says the peek is silent, so the "no blackjack" message was removed.
+        CHECK("Dealer A-up no BJ: silent peek (no 'no blackjack' text), player is prompted",
+              !has(t, "no blackjack") && has(t, "Your move"));
         CHECK("Dealer A-up no BJ: hole card not revealed by peek",
               holeCardDisciplineViolation(t).empty());
         CHECK("Dealer soft 17 in game: shows 'soft 17' and does not draw", has(t, "soft 17") && !has(t, "Dealer draws"));
@@ -852,6 +854,141 @@ void testLongSessions() {
 
 }  // namespace
 
+// Iteration 2: tests for the Developer's fixes (appended so iteration 1 IDs stay stable).
+void testIteration2() {
+    using R = Rank;
+    // Fix 6: leading zeros
+    CHECK("it2 parseWholeNumber '0000000050' = 50", InputHandler::parseWholeNumber("0000000050") == 50LL);
+    CHECK("it2 parseWholeNumber '000' = 0", InputHandler::parseWholeNumber("000") == 0LL);
+    CHECK("it2 parseWholeNumber '0' = 0", InputHandler::parseWholeNumber("0") == 0LL);
+    CHECK("it2 parseWholeNumber 30-digit zero-padded 50 = 50",
+          InputHandler::parseWholeNumber(std::string(28, '0') + "50") == 50LL);
+    CHECK("it2 parseWholeNumber '000999999999' = 999999999 (9 significant digits)",
+          InputHandler::parseWholeNumber("000999999999") == 999999999LL);
+    CHECK("it2 parseWholeNumber '1000000000' (10 significant digits) = none",
+          !InputHandler::parseWholeNumber("1000000000"));
+    CHECK("it2 parseWholeNumber '1' + 20 zeros = none", !InputHandler::parseWholeNumber("1" + std::string(20, '0')));
+    CHECK("it2 parseWholeNumber 99999999999999999999 still none",
+          !InputHandler::parseWholeNumber("99999999999999999999"));
+    CHECK("it2 parseWholeNumber '-050' still none", !InputHandler::parseWholeNumber("-050"));
+    CHECK("it2 parseWholeNumber '0050abc' still none", !InputHandler::parseWholeNumber("0050abc"));
+    {
+        std::istringstream in("000\n0000000005\n0000000050\n");
+        std::ostringstream out;
+        InputHandler ih(in, out);
+        auto b = ih.readBet(10, 500);
+        CHECK("it2 readBet rejects 000 and 0000000005 (range), accepts 0000000050 -> 50",
+              b && *b == 50 && count(out.str(), "Bet must be between") == 2);
+    }
+    // Fix 2: hit() refuses finished / doubled / split-ace / bust hands without moving a card
+    {
+        Shoe s(1);
+        Player p(1000);
+        p.placeBet(100);
+        s.stackTop({R::Five, R::Six, R::Ten, R::King});
+        p.hit(s); p.hit(s);
+        p.doubleDown(s, 0);
+        const int before = s.totalCards() + p.cardCount();
+        const bool r = p.hit(s, 0);
+        CHECK("it2 hit() refused on a doubled hand", !r);
+        CHECK_EQ("it2 doubled hand still 3 cards", static_cast<int>(p.hand(0).size()), 3);
+        CHECK_EQ("it2 312 cards unchanged after refused hit (doubled)", s.totalCards() + p.cardCount(), before);
+        CHECK_EQ("it2 312 total (doubled)", before, 312);
+    }
+    {
+        Shoe s(1);
+        Player p(1000);
+        p.placeBet(100);
+        s.stackTop({R::Ace, R::Ace, R::King, R::Five});
+        p.hit(s); p.hit(s);
+        p.split(s, 0);
+        const int drawBefore = s.drawPileSize();
+        const bool r0 = p.hit(s, 0), r1 = p.hit(s, 1);
+        CHECK("it2 hit() refused on both split-ace hands", !r0 && !r1);
+        CHECK("it2 split-ace hands still 2 cards each", p.hand(0).size() == 2 && p.hand(1).size() == 2);
+        CHECK_EQ("it2 draw pile unchanged after refused hits (split aces)", s.drawPileSize(), drawBefore);
+        CHECK_EQ("it2 312 total (split aces)", s.totalCards() + p.cardCount(), 312);
+    }
+    {
+        Shoe s(1);
+        Player p(1000);
+        p.placeBet(100);
+        s.stackTop({R::Ten, R::King, R::Five});
+        p.hit(s); p.hit(s); p.hit(s);   // 25, bust (hand not marked finished)
+        const int drawBefore = s.drawPileSize();
+        const bool r = p.hit(s, 0);
+        CHECK("it2 hit() refused on a bust hand", !r && p.hand(0).size() == 3);
+        CHECK_EQ("it2 draw pile unchanged after refused hit (bust)", s.drawPileSize(), drawBefore);
+        CHECK_EQ("it2 312 total (bust)", s.totalCards() + p.cardCount(), 312);
+    }
+    {
+        Shoe s(1);
+        Player p(1000);
+        p.placeBet(100);
+        s.stackTop({R::Ten, R::Two});
+        p.hit(s); p.hit(s);
+        p.stand(0);
+        CHECK("it2 hit() refused on a stood hand", !p.hit(s, 0) && p.hand(0).size() == 2);
+        bool threw = false, r = true;
+        try { r = p.hit(s, 5); } catch (...) { threw = true; }
+        CHECK("it2 hit() with invalid hand index returns false (no throw)", !threw && !r);
+        CHECK_EQ("it2 312 total (stood / invalid index)", s.totalCards() + p.cardCount(), 312);
+    }
+    {
+        Shoe s(1);
+        Player p(1000);
+        p.placeBet(100);
+        s.stackTop({R::Two, R::Three});
+        p.hit(s);
+        CHECK("it2 hit() still allowed on a normal hand", p.hit(s, 0) && p.hand(0).size() == 2);
+    }
+    // Fix 1: playRound() with fewer than 10 chips
+    {
+        Rig r("500\nS\n495\nS\n100\n");
+        r.stack({R::Ten, R::Ten, R::Seven, R::Nine});
+        r.g.playRound();
+        r.stack({R::Ten, R::Ten, R::Seven, R::Nine});
+        r.g.playRound();
+        CHECK_EQ("it2 setup: bankroll 5", r.g.player().bankroll(), 5);
+        const std::size_t before = r.text().size();
+        const int drawBefore = r.g.shoe().drawPileSize();
+        const bool cont = r.g.playRound();
+        const std::string t = r.text().substr(before);
+        CHECK("it2 playRound() with 5 chips returns false", !cont);
+        CHECK("it2 playRound() with 5 chips prints no bet prompt", !has(t, "Place your bet"));
+        CHECK("it2 playRound() with 5 chips deals nothing",
+              r.g.shoe().drawPileSize() == drawBefore && r.g.totalCardsAccounted() == 312);
+        CHECK_EQ("it2 playRound() with 5 chips: bankroll unchanged", r.g.player().bankroll(), 5);
+        std::string rest;
+        std::getline(r.in, rest);
+        CHECK_EQ("it2 playRound() with 5 chips consumed no input", rest, std::string("100"));
+    }
+    // Fix 4: single doubled hand label
+    {
+        Rig r("100\nD\n");
+        r.stack({R::Five, R::Ten, R::Six, R::Seven, R::Ten});
+        r.g.playRound();
+        CHECK("it2 single doubled hand shows 'bet 200 (doubled)'", has(r.text(), "bet 200 (doubled)"));
+    }
+    {
+        Rig r("100\nS\n");
+        r.stack({R::Ten, R::Ten, R::Nine, R::Seven});
+        r.g.playRound();
+        CHECK("it2 non-doubled hand has no '(doubled)' label", !has(r.text(), "(doubled)"));
+    }
+    // Fix 3: silent peek with 10-up as well
+    {
+        Rig r("100\nS\n");
+        r.stack({R::Ten, R::King, R::Eight, R::Seven});
+        r.g.playRound();
+        const std::string t = r.text();
+        CHECK("it2 dealer 10-up no BJ: silent peek, player prompted, hole hidden",
+              !has(t, "no blackjack") && !has(t, "checks the hole") && has(t, "Your move") &&
+              holeCardDisciplineViolation(t).empty());
+        CHECK_EQ("it2 dealer 10-up 17 vs 18: bankroll 1100", r.g.player().bankroll(), 1100);
+    }
+}
+
 int main() {
     guarded("cards", testCards);
     guarded("hands", testHands);
@@ -863,6 +1000,7 @@ int main() {
     guarded("rounds", testRounds);
     guarded("eof/gameover", testEofAndGameOver);
     guarded("long sessions", testLongSessions);
+    guarded("iteration 2", testIteration2);
     std::cout << "\nSUMMARY: " << g_pass << " passed, " << g_fail << " failed, " << (g_pass + g_fail) << " total\n";
     return g_fail == 0 ? 0 : 1;
 }

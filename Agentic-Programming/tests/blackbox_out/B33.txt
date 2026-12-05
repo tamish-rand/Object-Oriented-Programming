@@ -1,0 +1,24 @@
+==========================================================
+                      BLACKJACK
+  6-deck shoe | Blackjack pays 3:2 | Dealer stands on 17
+  Bets 10-500 | You start with 1000 chips
+==========================================================
+
+----------------------------------------------------------
+Bankroll: 1000 chips
+Place your bet (10-500):   Bet must be between 10 and 500.
+Place your bet (10-500): 
+  Dealer : [4H] [?]                    (showing 4)
+  You    : [JD] [KC]                   (20)   bet 50
+Your move: [H]it  [S]tand  [D]ouble > 
+Dealer reveals the hole card.
+Dealer draws 1 card.
+Dealer stands.
+
+  Dealer : [4H] [8C] [KH]              (bust 22)
+  You    : [JD] [KC]                   (20)   bet 50
+
+Results:
+  Dealer busts - you win (+50 chips)
+Bankroll: 1050 chips
+Play another round? [Y]es / [Q]uit: Final bankroll: 1050 chips. Thanks for playing!

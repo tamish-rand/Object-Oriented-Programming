@@ -9,7 +9,6 @@ Bankroll: 1000 chips
 Place your bet (10-500): 
   Dealer : [AC] [?]                    (showing A)
   You    : [3H] [QC]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -78,7 +77,6 @@ Bankroll: 960 chips
 Place your bet (10-500): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [4C] [3S]                   (7)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -96,7 +94,6 @@ Bankroll: 970 chips
 Place your bet (10-500): 
   Dealer : [AS] [?]                    (showing A)
   You    : [QD] [AD]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [AS] [4S]                   (soft 15)
@@ -129,7 +126,6 @@ Bankroll: 995 chips
 Place your bet (10-500): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [10D] [QH]                  (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -249,7 +245,6 @@ Bankroll: 985 chips
 Place your bet (10-500): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [QS] [4H]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -331,7 +326,6 @@ Bankroll: 935 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [JC] [10H]                  (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -381,7 +375,6 @@ Bankroll: 915 chips
 Place your bet (10-500): 
   Dealer : [QD] [?]                    (showing 10)
   You    : [5S] [6S]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -465,7 +458,6 @@ Bankroll: 950 chips
 Place your bet (10-500): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [9S] [6C]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -516,7 +508,6 @@ Bankroll: 960 chips
 Place your bet (10-500): 
   Dealer : [AH] [?]                    (showing A)
   You    : [JC] [7H]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
@@ -534,7 +525,6 @@ Bankroll: 970 chips
 Place your bet (10-500): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [8H] [8D]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -585,7 +575,6 @@ Bankroll: 940 chips
 Place your bet (10-500): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [10H] [6S]                  (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -637,7 +626,6 @@ Bankroll: 910 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [AH] [AD]                   (soft 12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -687,7 +675,6 @@ Bankroll: 925 chips
 Place your bet (10-500): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [KC] [9H]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -755,7 +742,6 @@ Bankroll: 905 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [6S] [3H]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -840,7 +826,6 @@ Bankroll: 895 chips
 Place your bet (10-500): 
   Dealer : [QD] [?]                    (showing 10)
   You    : [7H] [5C]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -857,7 +842,6 @@ Bankroll: 885 chips
 Place your bet (10-500): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [5C] [7C]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -874,7 +858,6 @@ Bankroll: 875 chips
 Place your bet (10-500): 
   Dealer : [AC] [?]                    (showing A)
   You    : [AS] [AD]                   (soft 12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
@@ -940,7 +923,6 @@ Bankroll: 865 chips
 Place your bet (10-500): 
   Dealer : [QD] [?]                    (showing 10)
   You    : [9H] [7C]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -974,7 +956,6 @@ Bankroll: 865 chips
 Place your bet (10-500): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [8C] [KH]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -1024,7 +1005,6 @@ Bankroll: 855 chips
 Place your bet (10-500): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [8H] [KD]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -1092,7 +1072,6 @@ Bankroll: 875 chips
 Place your bet (10-500): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [6C] [5H]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -1127,7 +1106,6 @@ Bankroll: 885 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [8H] [10C]                  (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -1276,7 +1254,6 @@ Bankroll: 820 chips
 Place your bet (10-500): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [7C] [3D]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -1310,7 +1287,6 @@ Bankroll: 800 chips
 Place your bet (10-500): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [KS] [JH]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -1342,7 +1318,6 @@ Bankroll: 825 chips
 Place your bet (10-500): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [10S] [7S]                  (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -1360,7 +1335,6 @@ Bankroll: 835 chips
 Place your bet (10-500): 
   Dealer : [AS] [?]                    (showing A)
   You    : [3H] [8D]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -1395,7 +1369,6 @@ Bankroll: 815 chips
 Place your bet (10-500): 
   Dealer : [AC] [?]                    (showing A)
   You    : [7C] [AD]                   (soft 18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -1412,7 +1385,6 @@ Bankroll: 805 chips
 Place your bet (10-500): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [6D] [2D]                   (8)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -1430,7 +1402,6 @@ Bankroll: 815 chips
 Place your bet (10-500): 
   Dealer : [QD] [?]                    (showing 10)
   You    : [AC] [KS]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [QD] [2S]                   (12)
@@ -1530,7 +1501,6 @@ Bankroll: 840 chips
 Place your bet (10-500): 
   Dealer : [AH] [?]                    (showing A)
   You    : [QS] [QC]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -1629,7 +1599,6 @@ Bankroll: 810 chips
 Place your bet (10-500): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [2C] [10D]                  (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -1682,7 +1651,6 @@ Bankroll: 820 chips
 Place your bet (10-500): 
   Dealer : [AD] [?]                    (showing A)
   You    : [3C] [9H]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
@@ -1732,7 +1700,6 @@ Bankroll: 830 chips
 Place your bet (10-500): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [10D] [4S]                  (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -1817,7 +1784,6 @@ Bankroll: 880 chips
 Place your bet (10-500): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [JS] [2H]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -1968,7 +1934,6 @@ Bankroll: 850 chips
 Place your bet (10-500): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [6S] [2C]                   (8)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -2002,7 +1967,6 @@ Bankroll: 830 chips
 Place your bet (10-500): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [8D] [4C]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2052,7 +2016,6 @@ Bankroll: 800 chips
 Place your bet (10-500): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [9S] [9S]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2086,7 +2049,6 @@ Bankroll: 780 chips
 Place your bet (10-500): 
   Dealer : [QD] [?]                    (showing 10)
   You    : [KH] [10H]                  (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -2155,7 +2117,6 @@ Bankroll: 780 chips
 Place your bet (10-500): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [3H] [8C]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2189,7 +2150,6 @@ Bankroll: 760 chips
 Place your bet (10-500): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [2S] [KC]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2222,7 +2182,6 @@ Bankroll: 740 chips
 Place your bet (10-500): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [QC] [AD]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [10C] [2C]                  (12)
@@ -2238,7 +2197,6 @@ Bankroll: 755 chips
 Place your bet (10-500): 
   Dealer : [AC] [?]                    (showing A)
   You    : [4H] [QD]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -2307,7 +2265,6 @@ Bankroll: 775 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [3D] [4C]                   (7)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -2342,7 +2299,6 @@ Bankroll: 795 chips
 Place your bet (10-500): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [AS] [2S]                   (soft 13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2376,7 +2332,6 @@ Bankroll: 795 chips
 Place your bet (10-500): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [8C] [JH]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -2394,7 +2349,6 @@ Bankroll: 785 chips
 Place your bet (10-500): 
   Dealer : [AS] [?]                    (showing A)
   You    : [KS] [2D]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -2429,7 +2383,6 @@ Bankroll: 795 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [8H] [JS]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2499,7 +2452,6 @@ Bankroll: 755 chips
 Place your bet (10-500): 
   Dealer : [QC] [?]                    (showing 10)
   You    : [2S] [KH]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -2517,7 +2469,6 @@ Bankroll: 765 chips
 Place your bet (10-500): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [2C] [AD]                   (soft 13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2534,7 +2485,6 @@ Bankroll: 755 chips
 Place your bet (10-500): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [2H] [8D]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -2552,7 +2502,6 @@ Bankroll: 745 chips
 Place your bet (10-500): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [3H] [JC]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -2570,7 +2519,6 @@ Bankroll: 735 chips
 Place your bet (10-500): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [6C] [5S]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -2636,7 +2584,6 @@ Bankroll: 760 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [AD] [AH]                   (soft 12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2653,7 +2600,6 @@ Bankroll: 750 chips
 Place your bet (10-500): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [AH] [AS]                   (soft 12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2702,7 +2648,6 @@ Bankroll: 720 chips
 Place your bet (10-500): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [KC] [JC]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2719,7 +2664,6 @@ Bankroll: 720 chips
 Place your bet (10-500): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [JH] [KH]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2753,7 +2697,6 @@ Bankroll: 720 chips
 Place your bet (10-500): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [7C] [8C]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -2770,7 +2713,6 @@ Bankroll: 710 chips
 Place your bet (10-500): 
   Dealer : [AC] [?]                    (showing A)
   You    : [4D] [JC]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -2822,7 +2764,6 @@ Bankroll: 700 chips
 Place your bet (10-500): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [2S] [4S]                   (6)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -2941,7 +2882,6 @@ Bankroll: 670 chips
 Place your bet (10-500): 
   Dealer : [AD] [?]                    (showing A)
   You    : [9S] [5S]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -2976,7 +2916,6 @@ Bankroll: 650 chips
 Place your bet (10-500): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [5S] [6H]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3043,7 +2982,6 @@ Bankroll: 650 chips
 Place your bet (10-500): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [JH] [QD]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3092,7 +3030,6 @@ Bankroll: 640 chips
 Place your bet (10-500): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [10D] [7H]                  (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3158,7 +3095,6 @@ Bankroll: 620 chips
 Place your bet (10-500): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [9H] [9C]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3175,7 +3111,6 @@ Bankroll: 620 chips
 Place your bet (10-500): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [AD] [5D]                   (soft 16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3242,7 +3177,6 @@ Bankroll: 600 chips
 Place your bet (10-500): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [AS] [9C]                   (soft 20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3260,7 +3194,6 @@ Bankroll: 610 chips
 Place your bet (10-500): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [6S] [2H]                   (8)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3296,7 +3229,6 @@ Bankroll: 610 chips
 Place your bet (10-500): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [QH] [5S]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3313,7 +3245,6 @@ Bankroll: 600 chips
 Place your bet (10-500): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [9C] [JC]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3380,7 +3311,6 @@ Bankroll: 600 chips
 Place your bet (10-500): 
   Dealer : [AS] [?]                    (showing A)
   You    : [10D] [7H]                  (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3447,7 +3377,6 @@ Bankroll: 580 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [6C] [7D]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3516,7 +3445,6 @@ Bankroll: 560 chips
 Place your bet (10-500): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [AC] [4S]                   (soft 15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3534,7 +3462,6 @@ Bankroll: 550 chips
 Place your bet (10-500): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [3C] [7D]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3569,7 +3496,6 @@ Bankroll: 530 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [JD] [9C]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3587,7 +3513,6 @@ Bankroll: 540 chips
 Place your bet (10-500): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [10C] [8D]                  (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -3622,7 +3547,6 @@ Bankroll: 560 chips
 Place your bet (10-500): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [3C] [2S]                   (5)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3639,7 +3563,6 @@ Bankroll: 550 chips
 Place your bet (10-500): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [2D] [AH]                   (soft 13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -3674,7 +3597,6 @@ Bankroll: 530 chips
 Place your bet (10-500): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [2S] [JD]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3743,7 +3665,6 @@ Bankroll: 490 chips
 Place your bet (10-490): 
   Dealer : [QC] [?]                    (showing 10)
   You    : [10H] [10H]                 (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3760,7 +3681,6 @@ Bankroll: 490 chips
 Place your bet (10-490): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [AD] [8S]                   (soft 19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3828,7 +3748,6 @@ Bankroll: 520 chips
 Place your bet (10-500): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [JS] [6S]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3878,7 +3797,6 @@ Bankroll: 540 chips
 Place your bet (10-500): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [6H] [4D]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3895,7 +3813,6 @@ Bankroll: 530 chips
 Place your bet (10-500): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [9C] [AS]                   (soft 20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -3930,7 +3847,6 @@ Bankroll: 530 chips
 Place your bet (10-500): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [KH] [7C]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3947,7 +3863,6 @@ Bankroll: 520 chips
 Place your bet (10-500): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [KS] [2C]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -3981,7 +3896,6 @@ Bankroll: 500 chips
 Place your bet (10-500): 
   Dealer : [AH] [?]                    (showing A)
   You    : [QS] [QH]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4049,7 +3963,6 @@ Bankroll: 490 chips
 Place your bet (10-490): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [AS] [JC]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [10S] [8H]                  (18)
@@ -4082,7 +3995,6 @@ Bankroll: 515 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [5C] [5D]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4169,7 +4081,6 @@ Bankroll: 525 chips
 Place your bet (10-500): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [10D] [7D]                  (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -4219,7 +4130,6 @@ Bankroll: 515 chips
 Place your bet (10-500): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [AS] [3S]                   (soft 14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4286,7 +4196,6 @@ Bankroll: 475 chips
 Place your bet (10-475): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [3C] [8S]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4337,7 +4246,6 @@ Bankroll: 445 chips
 Place your bet (10-445): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [KD] [JS]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4354,7 +4262,6 @@ Bankroll: 445 chips
 Place your bet (10-445): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [7D] [3D]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -4440,7 +4347,6 @@ Bankroll: 415 chips
 Place your bet (10-415): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [5D] [7S]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4472,7 +4378,6 @@ Bankroll: 395 chips
 Place your bet (10-395): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [10H] [JD]                  (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4523,7 +4428,6 @@ Bankroll: 405 chips
 Place your bet (10-405): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [5C] [AC]                   (soft 16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4573,7 +4477,6 @@ Bankroll: 375 chips
 Place your bet (10-375): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [6S] [AS]                   (soft 17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -4607,7 +4510,6 @@ Bankroll: 375 chips
 Place your bet (10-375): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [3H] [5C]                   (8)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -4641,7 +4543,6 @@ Bankroll: 395 chips
 Place your bet (10-395): 
   Dealer : [AC] [?]                    (showing A)
   You    : [3S] [6C]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -4693,7 +4594,6 @@ Bankroll: 385 chips
 Place your bet (10-385): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [9S] [8H]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -4711,7 +4611,6 @@ Bankroll: 385 chips
 Place your bet (10-385): 
   Dealer : [AD] [?]                    (showing A)
   You    : [8D] [9S]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4779,7 +4678,6 @@ Bankroll: 365 chips
 Place your bet (10-365): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [JD] [5D]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -4813,7 +4711,6 @@ Bankroll: 365 chips
 Place your bet (10-365): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [KC] [10H]                  (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -4882,7 +4779,6 @@ Bankroll: 385 chips
 Place your bet (10-385): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [AH] [6H]                   (soft 17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -4917,7 +4813,6 @@ Bankroll: 385 chips
 Place your bet (10-385): 
   Dealer : [AS] [?]                    (showing A)
   You    : [9D] [7D]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 4 cards.
@@ -4971,7 +4866,6 @@ Bankroll: 395 chips
 Place your bet (10-395): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [5C] [5S]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5086,7 +4980,6 @@ Bankroll: 390 chips
 Place your bet (10-390): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [4H] [10S]                  (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -5104,7 +4997,6 @@ Bankroll: 380 chips
 Place your bet (10-380): 
   Dealer : [QC] [?]                    (showing 10)
   You    : [9D] [KH]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -5122,7 +5014,6 @@ Bankroll: 390 chips
 Place your bet (10-390): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [10S] [KD]                  (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5171,7 +5062,6 @@ Bankroll: 380 chips
 Place your bet (10-380): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [9S] [5C]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5188,7 +5078,6 @@ Bankroll: 370 chips
 Place your bet (10-370): 
   Dealer : [AH] [?]                    (showing A)
   You    : [QS] [8H]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5205,7 +5094,6 @@ Bankroll: 360 chips
 Place your bet (10-360): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [7C] [3C]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -5254,7 +5142,6 @@ Bankroll: 395 chips
 Place your bet (10-395): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [2C] [3C]                   (5)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5338,7 +5225,6 @@ Bankroll: 365 chips
 Place your bet (10-365): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [2H] [7D]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -5373,7 +5259,6 @@ Bankroll: 365 chips
 Place your bet (10-365): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [5C] [8H]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5407,7 +5292,6 @@ Bankroll: 345 chips
 Place your bet (10-345): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [JC] [JC]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5458,7 +5342,6 @@ Bankroll: 365 chips
 Place your bet (10-365): 
   Dealer : [AH] [?]                    (showing A)
   You    : [6H] [4D]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
@@ -5492,7 +5375,6 @@ Bankroll: 365 chips
 Place your bet (10-365): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [AS] [JD]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [10D] [9C]                  (19)
@@ -5591,7 +5473,6 @@ Bankroll: 370 chips
 Place your bet (10-370): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [2D] [5S]                   (7)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -5609,7 +5490,6 @@ Bankroll: 360 chips
 Place your bet (10-360): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [8S] [2H]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5626,7 +5506,6 @@ Bankroll: 350 chips
 Place your bet (10-350): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [KD] [QS]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -5644,7 +5523,6 @@ Bankroll: 360 chips
 Place your bet (10-360): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [8S] [9D]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5661,7 +5539,6 @@ Bankroll: 350 chips
 Place your bet (10-350): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [5D] [7D]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -5679,7 +5556,6 @@ Bankroll: 340 chips
 Place your bet (10-340): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [2S] [QD]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5713,7 +5589,6 @@ Bankroll: 320 chips
 Place your bet (10-320): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [4C] [10S]                  (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -5782,7 +5657,6 @@ Bankroll: 320 chips
 Place your bet (10-320): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [5S] [3C]                   (8)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -5900,7 +5774,6 @@ Bankroll: 270 chips
 Place your bet (10-270): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [JH] [5C]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -5981,7 +5854,6 @@ Bankroll: 245 chips
 Place your bet (10-245): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [7C] [6C]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -6114,7 +5986,6 @@ Bankroll: 230 chips
 Place your bet (10-230): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [AS] [QS]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [QH] [JS]                   (20)
@@ -6163,7 +6034,6 @@ Bankroll: 245 chips
 Place your bet (10-245): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [8S] [KS]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -6232,7 +6102,6 @@ Bankroll: 245 chips
 Place your bet (10-245): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [9S] [3D]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -6298,7 +6167,6 @@ Bankroll: 245 chips
 Place your bet (10-245): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [JH] [8S]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -6384,7 +6252,6 @@ Bankroll: 255 chips
 Place your bet (10-255): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [7D] [7H]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -6435,7 +6302,6 @@ Bankroll: 265 chips
 Place your bet (10-265): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [8C] [QD]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -6452,7 +6318,6 @@ Bankroll: 255 chips
 Place your bet (10-255): 
   Dealer : [AH] [?]                    (showing A)
   You    : [10S] [8H]                  (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -6534,7 +6399,6 @@ Bankroll: 250 chips
 Place your bet (10-250): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [QC] [JC]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -6552,7 +6416,6 @@ Bankroll: 260 chips
 Place your bet (10-260): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [QS] [AC]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [10H] [5H]                  (15)
@@ -6706,7 +6569,6 @@ Bankroll: 315 chips
 Place your bet (10-315): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [9D] [6D]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -6788,7 +6650,6 @@ Bankroll: 305 chips
 Place your bet (10-305): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [JD] [7S]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -6839,7 +6700,6 @@ Bankroll: 275 chips
 Place your bet (10-275): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [7C] [10H]                  (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -6856,7 +6716,6 @@ Bankroll: 265 chips
 Place your bet (10-265): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [4H] [4H]                   (8)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -6906,7 +6765,6 @@ Bankroll: 255 chips
 Place your bet (10-255): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [2H] [6H]                   (8)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -6923,7 +6781,6 @@ Bankroll: 245 chips
 Place your bet (10-245): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [5S] [4C]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -6941,7 +6798,6 @@ Bankroll: 255 chips
 Place your bet (10-255): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [4D] [AS]                   (soft 15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -6959,7 +6815,6 @@ Bankroll: 265 chips
 Place your bet (10-265): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [2C] [KC]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -6994,7 +6849,6 @@ Bankroll: 245 chips
 Place your bet (10-245): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [9S] [7S]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -7012,7 +6866,6 @@ Bankroll: 255 chips
 Place your bet (10-255): 
   Dealer : [QD] [?]                    (showing 10)
   You    : [6H] [3S]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -7045,7 +6898,6 @@ Bankroll: 280 chips
 Place your bet (10-280): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [QH] [JS]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7110,7 +6962,6 @@ Bankroll: 270 chips
 Place your bet (10-270): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [3S] [5S]                   (8)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7144,7 +6995,6 @@ Bankroll: 250 chips
 Place your bet (10-250): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [9D] [7D]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7178,7 +7028,6 @@ Bankroll: 250 chips
 Place your bet (10-250): 
   Dealer : [AH] [?]                    (showing A)
   You    : [8C] [3D]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7245,7 +7094,6 @@ Bankroll: 210 chips
 Place your bet (10-210): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [3D] [3C]                   (6)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7312,7 +7160,6 @@ Bankroll: 190 chips
 Place your bet (10-190): 
   Dealer : [AD] [?]                    (showing A)
   You    : [KD] [2S]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
@@ -7463,7 +7310,6 @@ Bankroll: 140 chips
 Place your bet (10-140): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [7S] [JS]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7531,7 +7377,6 @@ Bankroll: 110 chips
 Place your bet (10-110): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [AD] [6C]                   (soft 17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7563,7 +7408,6 @@ Bankroll: 115 chips
 Place your bet (10-115): 
   Dealer : [AC] [?]                    (showing A)
   You    : [KC] [AD]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [AC] [8D]                   (soft 19)
@@ -7712,7 +7556,6 @@ Bankroll: 155 chips
 Place your bet (10-155): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [6S] [10D]                  (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7729,7 +7572,6 @@ Bankroll: 145 chips
 Place your bet (10-145): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [9H] [JH]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7763,7 +7605,6 @@ Bankroll: 145 chips
 Place your bet (10-145): 
   Dealer : [AD] [?]                    (showing A)
   You    : [2H] [2D]                   (4)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -7780,7 +7621,6 @@ Bankroll: 135 chips
 Place your bet (10-135): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [10S] [2H]                  (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -7832,7 +7672,6 @@ Bankroll: 155 chips
 Place your bet (10-155): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [AS] [JS]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [JC] [10S]                  (20)
@@ -7948,7 +7787,6 @@ Bankroll: 175 chips
 Place your bet (10-175): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [AD] [QC]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [QS] [2C]                   (12)
@@ -7964,7 +7802,6 @@ Bankroll: 190 chips
 Place your bet (10-190): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [5D] [2S]                   (7)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8015,7 +7852,6 @@ Bankroll: 180 chips
 Place your bet (10-180): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [JH] [5H]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8032,7 +7868,6 @@ Bankroll: 170 chips
 Place your bet (10-170): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [8C] [3H]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8066,7 +7901,6 @@ Bankroll: 170 chips
 Place your bet (10-170): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [9H] [KH]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8117,7 +7951,6 @@ Bankroll: 160 chips
 Place your bet (10-160): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [2D] [2C]                   (4)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8151,7 +7984,6 @@ Bankroll: 160 chips
 Place your bet (10-160): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [5H] [2C]                   (7)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -8169,7 +8001,6 @@ Bankroll: 170 chips
 Place your bet (10-170): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [5S] [8D]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -8223,7 +8054,6 @@ Bankroll: 180 chips
 Place your bet (10-180): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [JD] [8S]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -8241,7 +8071,6 @@ Bankroll: 170 chips
 Place your bet (10-170): 
   Dealer : [AS] [?]                    (showing A)
   You    : [9C] [8C]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -8342,7 +8171,6 @@ Bankroll: 170 chips
 Place your bet (10-170): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [7C] [4C]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8461,7 +8289,6 @@ Bankroll: 180 chips
 Place your bet (10-180): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [8S] [3D]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -8513,7 +8340,6 @@ Bankroll: 170 chips
 Place your bet (10-170): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [4S] [9D]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8530,7 +8356,6 @@ Bankroll: 160 chips
 Place your bet (10-160): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [10C] [4D]                  (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -8647,7 +8472,6 @@ Bankroll: 130 chips
 Place your bet (10-130): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [JH] [AS]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [JC] [10H]                  (20)
@@ -8663,7 +8487,6 @@ Bankroll: 145 chips
 Place your bet (10-145): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [5C] [3D]                   (8)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -8681,7 +8504,6 @@ Bankroll: 135 chips
 Place your bet (10-135): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [KS] [7H]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8698,7 +8520,6 @@ Bankroll: 125 chips
 Place your bet (10-125): 
   Dealer : [AC] [?]                    (showing A)
   You    : [KC] [KH]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8732,7 +8553,6 @@ Bankroll: 145 chips
 Place your bet (10-145): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [3C] [7C]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -8750,7 +8570,6 @@ Bankroll: 155 chips
 Place your bet (10-155): 
   Dealer : [AH] [?]                    (showing A)
   You    : [9H] [9C]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -8816,7 +8635,6 @@ Bankroll: 145 chips
 Place your bet (10-145): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [7S] [QD]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -8834,7 +8652,6 @@ Bankroll: 155 chips
 Place your bet (10-155): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [AS] [AC]                   (soft 12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -8949,7 +8766,6 @@ Bankroll: 180 chips
 Place your bet (10-180): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [2H] [QD]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9018,7 +8834,6 @@ Bankroll: 160 chips
 Place your bet (10-160): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [JC] [JS]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9068,7 +8883,6 @@ Bankroll: 150 chips
 Place your bet (10-150): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [5C] [6S]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -9103,7 +8917,6 @@ Bankroll: 170 chips
 Place your bet (10-170): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [JS] [AS]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [10S] [9S]                  (19)
@@ -9134,7 +8947,6 @@ Bankroll: 175 chips
 Place your bet (10-175): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [JD] [3S]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -9203,7 +9015,6 @@ Bankroll: 175 chips
 Place your bet (10-175): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [AH] [8S]                   (soft 19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9220,7 +9031,6 @@ Bankroll: 165 chips
 Place your bet (10-165): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [AD] [QC]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [10S] [JD]                  (20)
@@ -9270,7 +9080,6 @@ Bankroll: 200 chips
 Place your bet (10-200): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [9S] [QH]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9287,7 +9096,6 @@ Bankroll: 200 chips
 Place your bet (10-200): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [KD] [2D]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9401,7 +9209,6 @@ Bankroll: 165 chips
 Place your bet (10-165): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [3H] [3H]                   (6)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9449,7 +9256,6 @@ Bankroll: 155 chips
 Place your bet (10-155): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [2S] [10S]                  (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -9517,7 +9323,6 @@ Bankroll: 135 chips
 Place your bet (10-135): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [2D] [7D]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -9535,7 +9340,6 @@ Bankroll: 145 chips
 Place your bet (10-145): 
   Dealer : [AC] [?]                    (showing A)
   You    : [QC] [4S]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -9553,7 +9357,6 @@ Bankroll: 135 chips
 Place your bet (10-135): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [AH] [JC]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [10C] [4C]                  (14)
@@ -9603,7 +9406,6 @@ Bankroll: 150 chips
 Place your bet (10-150): 
   Dealer : [AD] [?]                    (showing A)
   You    : [4C] [KH]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9637,7 +9439,6 @@ Bankroll: 140 chips
 Place your bet (10-140): 
   Dealer : [QC] [?]                    (showing 10)
   You    : [QD] [9D]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9654,7 +9455,6 @@ Bankroll: 150 chips
 Place your bet (10-150): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [7S] [4C]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9720,7 +9520,6 @@ Bankroll: 120 chips
 Place your bet (10-120): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [7H] [7S]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -9806,7 +9605,6 @@ Bankroll: 130 chips
 Place your bet (10-130): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [QS] [5S]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -9824,7 +9622,6 @@ Bankroll: 140 chips
 Place your bet (10-140): 
   Dealer : [QD] [?]                    (showing 10)
   You    : [JH] [AC]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [QD] [4C]                   (14)
@@ -9840,7 +9637,6 @@ Bankroll: 155 chips
 Place your bet (10-155): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [3D] [KH]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -9910,7 +9706,6 @@ Bankroll: 155 chips
 Place your bet (10-155): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [KS] [5S]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -9928,7 +9723,6 @@ Bankroll: 145 chips
 Place your bet (10-145): 
   Dealer : [AD] [?]                    (showing A)
   You    : [9D] [2H]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -9979,7 +9773,6 @@ Bankroll: 115 chips
 Place your bet (10-115): 
   Dealer : [QH] [?]                    (showing 10)
   You    : [7C] [9D]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10013,7 +9806,6 @@ Bankroll: 115 chips
 Place your bet (10-115): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [8H] [9H]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10098,7 +9890,6 @@ Bankroll: 125 chips
 Place your bet (10-125): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [3H] [KC]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10132,7 +9923,6 @@ Bankroll: 105 chips
 Place your bet (10-105): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [6H] [3C]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10149,7 +9939,6 @@ Bankroll: 95 chips
 Place your bet (10-95): 
   Dealer : [AH] [?]                    (showing A)
   You    : [9S] [JD]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10166,7 +9955,6 @@ Bankroll: 105 chips
 Place your bet (10-105): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [KH] [JS]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10215,7 +10003,6 @@ Bankroll: 105 chips
 Place your bet (10-105): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [JS] [KH]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10249,7 +10036,6 @@ Bankroll: 115 chips
 Place your bet (10-115): 
   Dealer : [AH] [?]                    (showing A)
   You    : [5S] [5C]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10266,7 +10052,6 @@ Bankroll: 105 chips
 Place your bet (10-105): 
   Dealer : [AC] [?]                    (showing A)
   You    : [3S] [6C]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10332,7 +10117,6 @@ Bankroll: 85 chips
 Place your bet (10-85): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [6S] [7S]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -10367,7 +10151,6 @@ Bankroll: 85 chips
 Place your bet (10-85): 
   Dealer : [AS] [?]                    (showing A)
   You    : [9H] [3H]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
@@ -10655,7 +10438,6 @@ Bankroll: 75 chips
 Place your bet (10-75): 
   Dealer : [AS] [?]                    (showing A)
   You    : [2C] [QC]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
@@ -10690,7 +10472,6 @@ Bankroll: 75 chips
 Place your bet (10-75): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [4D] [6H]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -10708,7 +10489,6 @@ Bankroll: 85 chips
 Place your bet (10-85): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [2D] [AH]                   (soft 13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10789,7 +10569,6 @@ Bankroll: 80 chips
 Place your bet (10-80): 
   Dealer : [QD] [?]                    (showing 10)
   You    : [9D] [QS]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -10807,7 +10586,6 @@ Bankroll: 70 chips
 Place your bet (10-70): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [2H] [JH]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -10839,7 +10617,6 @@ Bankroll: 50 chips
 Place your bet (10-50): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [7S] [4S]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -10857,7 +10634,6 @@ Bankroll: 60 chips
 Place your bet (10-60): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [10S] [9S]                  (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -10958,7 +10734,6 @@ Bankroll: 50 chips
 Place your bet (10-50): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [8D] [2H]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -11040,7 +10815,6 @@ Bankroll: 90 chips
 Place your bet (10-90): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [JS] [8H]                   (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -11158,7 +10932,6 @@ Bankroll: 105 chips
 Place your bet (10-105): 
   Dealer : [AH] [?]                    (showing A)
   You    : [AS] [AC]                   (soft 12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -11176,7 +10949,6 @@ Bankroll: 95 chips
 Place your bet (10-95): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [6S] [6H]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11193,7 +10965,6 @@ Bankroll: 85 chips
 Place your bet (10-85): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [7C] [5C]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -11262,7 +11033,6 @@ Bankroll: 105 chips
 Place your bet (10-105): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [10H] [KD]                  (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11279,7 +11049,6 @@ Bankroll: 105 chips
 Place your bet (10-105): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [2D] [4H]                   (6)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11329,7 +11098,6 @@ Bankroll: 75 chips
 Place your bet (10-75): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [3C] [8S]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -11347,7 +11115,6 @@ Bankroll: 85 chips
 Place your bet (10-85): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [6H] [10D]                  (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11364,7 +11131,6 @@ Bankroll: 75 chips
 Place your bet (10-75): 
   Dealer : [QC] [?]                    (showing 10)
   You    : [3S] [KH]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11432,7 +11198,6 @@ Bankroll: 75 chips
 Place your bet (10-75): 
   Dealer : [AD] [?]                    (showing A)
   You    : [4C] [10H]                  (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11468,7 +11233,6 @@ Bankroll: 75 chips
 Place your bet (10-75): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [QC] [7S]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11485,7 +11249,6 @@ Bankroll: 65 chips
 Place your bet (10-65): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [8C] [5C]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11519,7 +11282,6 @@ Bankroll: 65 chips
 Place your bet (10-65): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [10S] [JC]                  (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -11537,7 +11299,6 @@ Bankroll: 65 chips
 Place your bet (10-65): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [QS] [3C]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -11555,7 +11316,6 @@ Bankroll: 55 chips
 Place your bet (10-55): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [7C] [JS]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11605,7 +11365,6 @@ Bankroll: 65 chips
 Place your bet (10-65): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [5C] [4H]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11622,7 +11381,6 @@ Bankroll: 55 chips
 Place your bet (10-55): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [7S] [2C]                   (9)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -11640,7 +11398,6 @@ Bankroll: 65 chips
 Place your bet (10-65): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [8S] [4D]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -11825,7 +11582,6 @@ Bankroll: 95 chips
 Place your bet (10-95): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [3S] [KD]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11842,7 +11598,6 @@ Bankroll: 85 chips
 Place your bet (10-85): 
   Dealer : [QS] [?]                    (showing 10)
   You    : [7H] [QD]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -11877,7 +11632,6 @@ Bankroll: 105 chips
 Place your bet (10-105): 
   Dealer : [10H] [?]                   (showing 10)
   You    : [9C] [QC]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -11945,7 +11699,6 @@ Bankroll: 125 chips
 Place your bet (10-125): 
   Dealer : [AC] [?]                    (showing A)
   You    : [6D] [KH]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -12012,7 +11765,6 @@ Bankroll: 145 chips
 Place your bet (10-145): 
   Dealer : [AC] [?]                    (showing A)
   You    : [6C] [KC]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 3 cards.
@@ -12064,7 +11816,6 @@ Bankroll: 175 chips
 Place your bet (10-175): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [6C] [5C]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12081,7 +11832,6 @@ Bankroll: 165 chips
 Place your bet (10-165): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [5H] [2S]                   (7)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -12099,7 +11849,6 @@ Bankroll: 175 chips
 Place your bet (10-175): 
   Dealer : [QC] [?]                    (showing 10)
   You    : [7D] [3H]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -12117,7 +11866,6 @@ Bankroll: 185 chips
 Place your bet (10-185): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [6H] [7D]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12134,7 +11882,6 @@ Bankroll: 175 chips
 Place your bet (10-175): 
   Dealer : [10C] [?]                   (showing 10)
   You    : [KD] [9C]                   (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -12152,7 +11899,6 @@ Bankroll: 185 chips
 Place your bet (10-185): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [2C] [3C]                   (5)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -12186,7 +11932,6 @@ Bankroll: 185 chips
 Place your bet (10-185): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [6H] [QS]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12203,7 +11948,6 @@ Bankroll: 175 chips
 Place your bet (10-175): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [7S] [10D]                  (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -12221,7 +11965,6 @@ Bankroll: 165 chips
 Place your bet (10-165): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [4D] [8D]                   (12)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12255,7 +11998,6 @@ Bankroll: 145 chips
 Place your bet (10-145): 
   Dealer : [AS] [?]                    (showing A)
   You    : [8H] [10D]                  (18)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -12341,7 +12083,6 @@ Bankroll: 115 chips
 Place your bet (10-115): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [9H] [2C]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12375,7 +12116,6 @@ Bankroll: 115 chips
 Place your bet (10-115): 
   Dealer : [JD] [?]                    (showing 10)
   You    : [AH] [9D]                   (soft 20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12392,7 +12132,6 @@ Bankroll: 115 chips
 Place your bet (10-115): 
   Dealer : [AD] [?]                    (showing A)
   You    : [8D] [9S]                   (17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12426,7 +12165,6 @@ Bankroll: 95 chips
 Place your bet (10-95): 
   Dealer : [KS] [?]                    (showing 10)
   You    : [4D] [QS]                   (14)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12459,7 +12197,6 @@ Bankroll: 75 chips
 Place your bet (10-75): 
   Dealer : [KD] [?]                    (showing 10)
   You    : [AD] [6C]                   (soft 17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -12477,7 +12214,6 @@ Bankroll: 75 chips
 Place your bet (10-75): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [5S] [JS]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12562,7 +12298,6 @@ Bankroll: 45 chips
 Place your bet (10-45): 
   Dealer : [10S] [?]                   (showing 10)
   You    : [4D] [7C]                   (11)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12579,7 +12314,6 @@ Bankroll: 35 chips
 Place your bet (10-35): 
   Dealer : [AH] [?]                    (showing A)
   You    : [AH] [6H]                   (soft 17)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -12630,7 +12364,6 @@ Bankroll: 65 chips
 Place your bet (10-65): 
   Dealer : [QD] [?]                    (showing 10)
   You    : [QS] [3H]                   (13)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12681,7 +12414,6 @@ Bankroll: 55 chips
 Place your bet (10-55): 
   Dealer : [KH] [?]                    (showing 10)
   You    : [AS] [KD]                   (Blackjack!)   bet 10
-Dealer checks the hole card... no blackjack.
 You have BLACKJACK!
 
   Dealer : [KH] [2H]                   (12)
@@ -12781,7 +12513,6 @@ Bankroll: 20 chips
 Place your bet (10-20): 
   Dealer : [JS] [?]                    (showing 10)
   You    : [9D] [10C]                  (19)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 1 card.
@@ -12848,7 +12579,6 @@ Bankroll: 65 chips
 Place your bet (10-65): 
   Dealer : [KC] [?]                    (showing 10)
   You    : [JC] [KC]                   (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer draws 2 cards.
@@ -12883,7 +12613,6 @@ Bankroll: 45 chips
 Place your bet (10-45): 
   Dealer : [10D] [?]                   (showing 10)
   You    : [8H] [2S]                   (10)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12950,7 +12679,6 @@ Bankroll: 25 chips
 Place your bet (10-25): 
   Dealer : [JC] [?]                    (showing 10)
   You    : [JH] [6H]                   (16)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12967,7 +12695,6 @@ Bankroll: 15 chips
 Place your bet (10-15): 
   Dealer : [JH] [?]                    (showing 10)
   You    : [10D] [QC]                  (20)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand > 
 Dealer reveals the hole card.
 Dealer stands.
@@ -12984,7 +12711,6 @@ Bankroll: 15 chips
 Place your bet (10-15): 
   Dealer : [AS] [?]                    (showing A)
   You    : [9H] [6S]                   (15)   bet 10
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand > 
 Dealer reveals the hole card.
 Dealer stands.

@@ -164,7 +164,7 @@
 [PASS] U164 Dealer peek A-up BJ: announces dealer blackjack | expected: true | actual: true
 [PASS] U165 Dealer peek: hole-card discipline | expected: "" | actual: ""
 [PASS] U166 Dealer peek 10-up + A hole BJ: bankroll 900, no action | expected: 9000 | actual: 9000
-[PASS] U167 Dealer A-up no BJ: 'no blackjack', player acts | expected: true | actual: true
+[PASS] U167 Dealer A-up no BJ: silent peek (no 'no blackjack' text), player is prompted | expected: true | actual: true
 [PASS] U168 Dealer A-up no BJ: hole card not revealed by peek | expected: true | actual: true
 [PASS] U169 Dealer soft 17 in game: shows 'soft 17' and does not draw | expected: true | actual: true
 [PASS] U170 Dealer soft 17 vs player 18: bankroll 1100 | expected: 1100 | actual: 1100
@@ -227,5 +227,41 @@
 [PASS] U227 Long sessions: reshuffle only at round start and only when >=234 dealt | expected: true | actual: true
 [PASS] U228 Long sessions: hole card hidden until reveal in every round | expected: true | actual: true
 [PASS] U229 Long sessions: splits, doubles and reshuffles all exercised | expected: all > 0 | actual: 1226 rounds, 19 splits, 352 doubles, 15 reshuffles
+[PASS] U230 it2 parseWholeNumber '0000000050' = 50 | expected: true | actual: true
+[PASS] U231 it2 parseWholeNumber '000' = 0 | expected: true | actual: true
+[PASS] U232 it2 parseWholeNumber '0' = 0 | expected: true | actual: true
+[PASS] U233 it2 parseWholeNumber 30-digit zero-padded 50 = 50 | expected: true | actual: true
+[PASS] U234 it2 parseWholeNumber '000999999999' = 999999999 (9 significant digits) | expected: true | actual: true
+[PASS] U235 it2 parseWholeNumber '1000000000' (10 significant digits) = none | expected: true | actual: true
+[PASS] U236 it2 parseWholeNumber '1' + 20 zeros = none | expected: true | actual: true
+[PASS] U237 it2 parseWholeNumber 99999999999999999999 still none | expected: true | actual: true
+[PASS] U238 it2 parseWholeNumber '-050' still none | expected: true | actual: true
+[PASS] U239 it2 parseWholeNumber '0050abc' still none | expected: true | actual: true
+[PASS] U240 it2 readBet rejects 000 and 0000000005 (range), accepts 0000000050 -> 50 | expected: true | actual: true
+[PASS] U241 it2 hit() refused on a doubled hand | expected: true | actual: true
+[PASS] U242 it2 doubled hand still 3 cards | expected: 3 | actual: 3
+[PASS] U243 it2 312 cards unchanged after refused hit (doubled) | expected: 312 | actual: 312
+[PASS] U244 it2 312 total (doubled) | expected: 312 | actual: 312
+[PASS] U245 it2 hit() refused on both split-ace hands | expected: true | actual: true
+[PASS] U246 it2 split-ace hands still 2 cards each | expected: true | actual: true
+[PASS] U247 it2 draw pile unchanged after refused hits (split aces) | expected: 308 | actual: 308
+[PASS] U248 it2 312 total (split aces) | expected: 312 | actual: 312
+[PASS] U249 it2 hit() refused on a bust hand | expected: true | actual: true
+[PASS] U250 it2 draw pile unchanged after refused hit (bust) | expected: 309 | actual: 309
+[PASS] U251 it2 312 total (bust) | expected: 312 | actual: 312
+[PASS] U252 it2 hit() refused on a stood hand | expected: true | actual: true
+[PASS] U253 it2 hit() with invalid hand index returns false (no throw) | expected: true | actual: true
+[PASS] U254 it2 312 total (stood / invalid index) | expected: 312 | actual: 312
+[PASS] U255 it2 hit() still allowed on a normal hand | expected: true | actual: true
+[PASS] U256 it2 setup: bankroll 5 | expected: 5 | actual: 5
+[PASS] U257 it2 playRound() with 5 chips returns false | expected: true | actual: true
+[PASS] U258 it2 playRound() with 5 chips prints no bet prompt | expected: true | actual: true
+[PASS] U259 it2 playRound() with 5 chips deals nothing | expected: true | actual: true
+[PASS] U260 it2 playRound() with 5 chips: bankroll unchanged | expected: 5 | actual: 5
+[PASS] U261 it2 playRound() with 5 chips consumed no input | expected: "100" | actual: "100"
+[PASS] U262 it2 single doubled hand shows 'bet 200 (doubled)' | expected: true | actual: true
+[PASS] U263 it2 non-doubled hand has no '(doubled)' label | expected: true | actual: true
+[PASS] U264 it2 dealer 10-up no BJ: silent peek, player prompted, hole hidden | expected: true | actual: true
+[PASS] U265 it2 dealer 10-up 17 vs 18: bankroll 1100 | expected: 1100 | actual: 1100
 
-SUMMARY: 229 passed, 0 failed, 229 total
+SUMMARY: 265 passed, 0 failed, 265 total

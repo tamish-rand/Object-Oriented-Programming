@@ -53,6 +53,13 @@ run_case B22 "Whitespace around bet accepted"     1 '   100   \nS\nQ\n'  "Bankro
 run_case B23 "Invalid seed argument ignored"      abc '100\nQ\n'         "Ignoring invalid seed" ""
 run_case B24 "Dealer peek blackjack ends round"   2 '100\nQ\n'           "Dealer has BLACKJACK;Dealer wins \\(-100 chips\\)" "Your move"
 run_case B25 "Hole card shown as [?] before player acts" 1 '100\nS\nQ\n' "Dealer : \\[4H\\] \\[\\?\\]" ""
+# Iteration 2 (leading zeros accepted, silent peek)
+run_case B31 "Leading zeros: 0000000050 accepted as 50" 1 '0000000050\nS\nQ\n' "bet 50;Bankroll: 1050" "Bet must be;not a valid"
+run_case B32 "Leading zeros: 000 rejected as 0 (range)" 1 '000\n100\nS\nQ\n' "Bet must be between 10 and 500;Bankroll: 1100" ""
+run_case B33 "1+20 zeros rejected; 32-digit zero-padded 50 accepted" 1 '100000000000000000000\n00000000000000000000000000000050\nS\nQ\n' "Bet must be between 10 and 500;bet 50;Bankroll: 1050" ""
+run_case B34 "Silent peek: dealer A-up without BJ, no peek message" 6 '100\nS\nQ\n' "Dealer : \[AC\] \[\?\];Your move" "no blackjack;checks the hole"
+run_case B35 "Silent peek: dealer K-up without BJ, no peek message" 10 '100\nS\nQ\n' "Dealer : \[KS\] \[\?\];Your move" "no blackjack;checks the hole"
+run_case B36 "Single doubled hand shows (doubled)" 7 '100\nD\nQ\n' "bet 200 \(doubled\)" ""
 
 # B26: long random garbage (binary) on stdin
 head -c 300000 /dev/urandom > "$OUTDIR/garbage.bin"

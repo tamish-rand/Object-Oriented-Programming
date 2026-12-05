@@ -445,3 +445,132 @@ g++ -std=c++17 -Wall -Wextra -Isrc -o tests/run_tests tests/test_blackjack.cpp $
 ./tests/run_tests          # 229 checks
 bash tests/blackbox.sh     # 30 scripted runs
 ```
+
+---
+
+# Iteration 2 - retest after the Developer's six fixes
+
+Input: "Iteration 2" section of `logs/developer_log.md` (silent peek, `hit()` returns bool and
+refuses finished/doubled/split-ace/bust hands, `playRound()` guard under 10 chips + `placeBet`
+check, "(doubled)" on a single hand, `std::move` in `split()`, leading zeros in bets).
+`src/` not edited; nothing committed. Iteration 1 content above is kept unchanged except
+that the unit/black-box output files in `tests/` were overwritten by this rerun.
+
+## Summary (iteration 2)
+
+| Suite | Passed | Failed | Total |
+|---|---|---|---|
+| Build (game, `-Wall -Wextra`) | 1 | 0 | 1 |
+| Unit / integration tests (229 existing incl. updated U167, + 36 new U230-U265) | 265 | 0 | 265 |
+| Black-box runs (30 existing + 6 new B31-B36) | 36 | 0 | 36 |
+| **Total** | **302** | **0** | **302** |
+
+**No failures.** No regressions in any iteration 1 test.
+
+## Build (iteration 2)
+
+| ID | Command | Result |
+|---|---|---|
+| BLD2 | `g++ -std=c++17 -Wall -Wextra -o blackjack src/*.cpp` (old exe deleted first) | PASS - exit 0, zero warnings, zero errors |
+| BLD2-T | `g++ -std=c++17 -Wall -Wextra -Isrc -o tests/run_tests tests/test_blackjack.cpp <src/*.cpp except main.cpp>` | PASS - exit 0, zero warnings |
+
+Application Control did not block either executable during this rerun (the Developer
+reported a block on their build; the fresh rebuild here ran first time). Nothing was bypassed.
+So unlike the Developer, I could run piped `blackjack.exe` sessions this iteration, and fixes 3, 4 and 6 are
+now verified by execution, not only code reading.
+
+## Changed test
+
+| ID | Change | Old expectation | New expectation | Actual | Result |
+|---|---|---|---|---|---|
+| U167 | **Changed (intentional, spec-driven - NOT a regression)** | output contains "no blackjack" and the player is prompted | output does NOT contain "no blackjack" and the player IS prompted (stack 10,A,8,6, `100 S`) | silent peek, prompt shown | PASS |
+
+Reason: Rule Clarification 1 says the peek is silent and "nothing is revealed" when the
+dealer has no blackjack; the Developer removed the message in fix 3 to match the spec.
+The iteration 1 test encoded the old (spec-deviating) message. The Developer's own run of
+the old suite reported U167 failing for exactly this reason (228/229); after the update it passes.
+
+## New unit tests (U230-U265, function `testIteration2()`, appended so iteration 1 IDs are stable)
+
+| ID | Type | Description | Input / setup | Expected | Actual | Result |
+|---|---|---|---|---|---|---|
+| U230 | New | parseWholeNumber '0000000050' = 50 | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U231 | New | parseWholeNumber '000' = 0 | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U232 | New | parseWholeNumber '0' = 0 | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U233 | New | parseWholeNumber 30-digit zero-padded 50 = 50 | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U234 | New | parseWholeNumber '000999999999' = 999999999 (9 significant digits) | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U235 | New | parseWholeNumber '1000000000' (10 significant digits) = none | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U236 | New | parseWholeNumber '1' + 20 zeros = none | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U237 | New | parseWholeNumber 99999999999999999999 still none | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U238 | New | parseWholeNumber '-050' still none | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U239 | New | parseWholeNumber '0050abc' still none | static InputHandler::parseWholeNumber (fix 6) | true | true | PASS |
+| U240 | New | readBet rejects 000 and 0000000005 (range), accepts 0000000050 -> 50 | readBet on `000`,`0000000005`,`0000000050` (fix 6) | true | true | PASS |
+| U241 | New | hit() refused on a doubled hand | Player(1000) bet 100, stack 5,6,10 + double; then hit(0) (fix 2) | true | true | PASS |
+| U242 | New | doubled hand still 3 cards | Player(1000) bet 100, stack 5,6,10 + double; then hit(0) (fix 2) | 3 | 3 | PASS |
+| U243 | New | 312 cards unchanged after refused hit (doubled) | Player(1000) bet 100, stack 5,6,10 + double; then hit(0) (fix 2) | 312 | 312 | PASS |
+| U244 | New | 312 total (doubled) | Player(1000) bet 100, stack 5,6,10 + double; then hit(0) (fix 2) | 312 | 312 | PASS |
+| U245 | New | hit() refused on both split-ace hands | Player bet 100, stack A,A,K,5, split; then hit(0), hit(1) (fix 2) | true | true | PASS |
+| U246 | New | split-ace hands still 2 cards each | Player bet 100, stack A,A,K,5, split; then hit(0), hit(1) (fix 2) | true | true | PASS |
+| U247 | New | draw pile unchanged after refused hits (split aces) | Player bet 100, stack A,A,K,5, split; then hit(0), hit(1) (fix 2) | 308 | 308 | PASS |
+| U248 | New | 312 total (split aces) | Player bet 100, stack A,A,K,5, split; then hit(0), hit(1) (fix 2) | 312 | 312 | PASS |
+| U249 | New | hit() refused on a bust hand | Player bet 100, stack 10,K,5 (bust 25); then hit(0) (fix 2) | true | true | PASS |
+| U250 | New | draw pile unchanged after refused hit (bust) | Player bet 100, stack 10,K,5 (bust 25); then hit(0) (fix 2) | 309 | 309 | PASS |
+| U251 | New | 312 total (bust) | Player bet 100, stack 10,K,5 (bust 25); then hit(0) (fix 2) | 312 | 312 | PASS |
+| U252 | New | hit() refused on a stood hand | Player stack 10,2, stand(0); hit(0); hit(5) (fix 2) | true | true | PASS |
+| U253 | New | hit() with invalid hand index returns false (no throw) | Player stack 10,2, stand(0); hit(0); hit(5) (fix 2) | true | true | PASS |
+| U254 | New | 312 total (stood / invalid index) | Player stack 10,2, stand(0); hit(0); hit(5) (fix 2) | 312 | 312 | PASS |
+| U255 | New | hit() still allowed on a normal hand | Player stack 2,3: second hit on live hand (fix 2 regression) | true | true | PASS |
+| U256 | New | setup: bankroll 5 | Game: lose 500, lose 495 (stack 10,10,7,9 x2) -> 5 chips; playRound() with `100` still queued (fix 1) | 5 | 5 | PASS |
+| U257 | New | playRound() with 5 chips returns false | Game: lose 500, lose 495 (stack 10,10,7,9 x2) -> 5 chips; playRound() with `100` still queued (fix 1) | true | true | PASS |
+| U258 | New | playRound() with 5 chips prints no bet prompt | Game: lose 500, lose 495 (stack 10,10,7,9 x2) -> 5 chips; playRound() with `100` still queued (fix 1) | true | true | PASS |
+| U259 | New | playRound() with 5 chips deals nothing | Game: lose 500, lose 495 (stack 10,10,7,9 x2) -> 5 chips; playRound() with `100` still queued (fix 1) | true | true | PASS |
+| U260 | New | playRound() with 5 chips: bankroll unchanged | Game: lose 500, lose 495 (stack 10,10,7,9 x2) -> 5 chips; playRound() with `100` still queued (fix 1) | 5 | 5 | PASS |
+| U261 | New | playRound() with 5 chips consumed no input | Game: lose 500, lose 495 (stack 10,10,7,9 x2) -> 5 chips; playRound() with `100` still queued (fix 1) | "100" | "100" | PASS |
+| U262 | New | single doubled hand shows 'bet 200 (doubled)' | Game stack 5,10,6,7,10 `100 D` / stack 10,10,9,7 `100 S` (fix 4) | true | true | PASS |
+| U263 | New | non-doubled hand has no '(doubled)' label | Game stack 5,10,6,7,10 `100 D` / stack 10,10,9,7 `100 S` (fix 4) | true | true | PASS |
+| U264 | New | dealer 10-up no BJ: silent peek, player prompted, hole hidden | Game stack 10,K,8,7 `100 S` (fix 3) | true | true | PASS |
+| U265 | New | dealer 10-up 17 vs 18: bankroll 1100 | Game stack 10,K,8,7 `100 S` (fix 3) | 1100 | 1100 | PASS |
+
+## New black-box runs (`tests/blackbox.sh`)
+
+| ID | Description | Input / setup (seed: stdin) | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| B31 | Leading zeros accepted | 1: `0000000050`,`S`,`Q` | bet 50, no rejection, ends 1050 | `You    : [JD] [KC]  (20)   bet 50`, final 1050, exit 0 | PASS |
+| B32 | `000` = 0 rejected by range | 1: `000`,`100`,`S`,`Q` | "Bet must be between 10 and 500", then 1100 | as expected, exit 0 | PASS |
+| B33 | Huge still rejected; zero-padded 50 accepted | 1: `1`+20 zeros, 30 zeros+`50`, `S`,`Q` | first rejected (range), second = bet 50, 1050 | as expected, exit 0 | PASS |
+| B34 | Silent peek, dealer A-up no BJ | 6: `100`,`S`,`Q` | `Dealer : [AC] [?]`, move prompt, no "no blackjack"/"checks the hole" | as expected | PASS |
+| B35 | Silent peek, dealer K-up no BJ | 10: `100`,`S`,`Q` | `Dealer : [KS] [?]`, move prompt, no peek text | as expected | PASS |
+| B36 | Single doubled hand label | 7: `100`,`D`,`Q` | `bet 200 (doubled)` | `You    : [8D] [6H] [2S]   (16)   bet 200 (doubled)` | PASS |
+
+## Full rerun results
+
+- Unit suite: `SUMMARY: 265 passed, 0 failed, 265 total` (exit 0). U001-U229 identical results to
+  iteration 1 except U167's new wording; the seeded long-session stats are unchanged
+  (1226 rounds, 19 splits, 352 doubles, 15 reshuffles, 312 cards after every round).
+- Black-box suite: `BLACKBOX SUMMARY: 36 passed, 0 failed, 36 total`. B01-B30 all still pass
+  (B29: 767 rounds, 15 reshuffles, GAME OVER at 5; no hangs, no non-zero exits).
+
+## Failures for the Developer (iteration 2)
+
+None. Nothing to reproduce.
+
+## Excerpts (iteration 2)
+
+Silent peek with a 10-value up card (B35, seed 10) - no peek message, hole still hidden:
+```
+Place your bet (10-500):
+  Dealer : [KS] [?]                    (showing 10)
+  You    : [10S] [5S]                  (15)   bet 100
+Your move: [H]it  [S]tand  [D]ouble >
+```
+
+Single doubled hand (B36, seed 7):
+```
+  You    : [8D] [6H] [2S]              (16)   bet 200 (doubled)
+```
+
+Leading zeros (B31, seed 1, input `0000000050`):
+```
+  Dealer : [4H] [?]                    (showing 4)
+  You    : [JD] [KC]                   (20)   bet 50
+```

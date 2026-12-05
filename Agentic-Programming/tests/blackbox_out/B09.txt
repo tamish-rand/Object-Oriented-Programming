@@ -26,7 +26,6 @@ Bankroll: 1010 chips
 Place your bet (10-500): 
   Dealer : [AC] [?]                    (showing A)
   You    : [7D] [JH]                   (17)   bet 500
-Dealer checks the hole card... no blackjack.
 Your move: [H]it  [S]tand  [D]ouble > 
 Dealer reveals the hole card.
 Dealer stands.

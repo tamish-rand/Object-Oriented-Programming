@@ -23,10 +23,16 @@
 [PASS] B23 Invalid seed argument ignored (exit=0)
 [PASS] B24 Dealer peek blackjack ends round (exit=0)
 [PASS] B25 Hole card shown as [?] before player acts (exit=0)
+[PASS] B31 Leading zeros: 0000000050 accepted as 50 (exit=0)
+[PASS] B32 Leading zeros: 000 rejected as 0 (range) (exit=0)
+[PASS] B33 1+20 zeros rejected; 32-digit zero-padded 50 accepted (exit=0)
+[PASS] B34 Silent peek: dealer A-up without BJ, no peek message (exit=0)
+[PASS] B35 Silent peek: dealer K-up without BJ, no peek message (exit=0)
+[PASS] B36 Single doubled hand shows (doubled) (exit=0)
 [PASS] B26 300 KB random binary garbage (exit=0)
 [PASS] B27 300 KB printable garbage (exit=0)
 [PASS] B28 single 1,000,000-digit line, no newline (exit=0)
 [PASS] B29 long session: 767 bet prompts, 15 reshuffles, no negative bankroll (exit=0)
-[PASS] B30 random-action session (37 rounds, 0 splits, 10 doubles) (exit=0)
+[PASS] B30 random-action session (38 rounds, 0 splits, 11 doubles) (exit=0)
 
-BLACKBOX SUMMARY: 30 passed, 0 failed, 30 total
+BLACKBOX SUMMARY: 36 passed, 0 failed, 36 total
