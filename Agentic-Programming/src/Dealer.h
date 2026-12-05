@@ -20,6 +20,14 @@ public:
     // dealer holds blackjack. Does not reveal anything by itself.
     bool peekForBlackjack() const;
 
+    // True while the dealer's rule requires another card (total < 17, hand open).
+    bool mustHit() const;
+
+    // One paced step of the dealer's draw (used by the GUI): draws exactly one
+    // card if the hole card is already revealed and mustHit(); otherwise draws
+    // nothing and returns false.
+    bool drawStep(Shoe& shoe);
+
     // Reveals the hole card, then hits until total >= 17. Returns the number
     // of cards drawn. Game decides whether to call this at all (it is skipped
     // when every player hand has busted).

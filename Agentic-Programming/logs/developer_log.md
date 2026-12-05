@@ -330,3 +330,204 @@ now returns `bool` instead of `void`; callers that ignore the result are unaffec
   code reading only. No current unit test covers them directly, so the Tester may want to
   add them, e.g. `parseWholeNumber("0000000050") == 50`, `parseWholeNumber("000") == 0`,
   a 30-digit zero-padded `50` is accepted, and `"1" + 20 zeros` is rejected.
+
+---
+
+# Phase 2: GUI (raylib 5.5)
+
+## Build and run
+
+```
+# console (unchanged command; now also compiles Rules.cpp and BlackjackTable.cpp, which is harmless)
+g++ -std=c++17 -Wall -Wextra -o blackjack src/*.cpp
+
+# GUI: gui/*.cpp + every src/*.cpp except main.cpp and the console-only Game.cpp / InputHandler.cpp
+g++ -std=c++17 -Wall -Wextra -Isrc -o blackjack_gui gui/*.cpp \
+    src/Card.cpp src/Shoe.cpp src/Hand.cpp src/Participant.cpp src/Bettor.cpp \
+    src/Player.cpp src/Dealer.cpp src/Rules.cpp src/BlackjackTable.cpp \
+    -lraylib -lopengl32 -lgdi32 -lwinmm
+
+./blackjack_gui                         # play
+./blackjack_gui 42                      # or --seed 42: reproducible shoe
+./blackjack_gui --autoplay 50 [--seed S]  # self-test, exit 0 = pass, 1 = invariant failed
+```
+Bad arguments print a usage line and exit with code 2.
+
+Controls: chip buttons +10/+25/+100/+500 (keys 1-4), Clear (C), Deal (Enter), Hit (H),
+Stand (S), Double (D), Split (P), Next Round (Enter), and Play Again (Enter) / Quit (Q) on the
+game-over screen. F12 saves a screenshot to `images/`. Esc or the window close button exits.
+
+## New and changed files
+
+| File | Status | Purpose |
+|---|---|---|
+| `src/Rules.h/.cpp` | new | `Outcome` enum, `kMinBet`/`kMaxBet`, `Rules::evaluate`, `Rules::payout` (moved out of Game) |
+| `src/BlackjackTable.h/.cpp` | new | UI-independent round state machine |
+| `src/Dealer.h/.cpp` | changed | added `mustHit()` and `drawStep()`; `playTurn()` now uses them |
+| `src/Game.h/.cpp` | changed | `Outcome`/limits come from Rules; `evaluate`/`payout` forward to Rules |
+| `gui/CardRenderer.h/.cpp` | new | draws one card face up or face down |
+| `gui/Button.h/.cpp` | new | clickable button with hover/disabled looks and a shortcut key |
+| `gui/TableView.h/.cpp` | new | draws the table from read-only state |
+| `gui/GuiGame.h/.cpp` | new | window loop: input, dealer pacing, screenshots, autoplay |
+| `gui/main.cpp` | new | argument parsing (`--autoplay N`, `--seed S` or bare `S`) |
+
+## How the rules are reused, not duplicated
+
+- **Settlement moved, not copied.** `evaluate`/`payout` used to live in `Game`, which also
+  depends on the console-only `InputHandler`. I moved them, the `Outcome` enum and the
+  10/500 limits into a small `Rules` class (pure static functions). `Game::evaluate`,
+  `Game::payout`, `Game::kMinBet` and `Game::kMaxBet` still exist and forward to Rules, so
+  every test hook and the console flow are unchanged. All 265 unit tests pass. The GUI build
+  therefore does not need `Game.cpp` or `InputHandler.cpp` at all.
+- **Dealer draw rule written once.** The GUI must show the dealer drawing one card at a time,
+  so the draw-to-17 loop could not stay inside `playTurn()`. I added `Dealer::mustHit()` (the
+  only place `total < 17` is written) and `Dealer::drawStep(shoe)`, which draws exactly one card
+  and only if the hole card is already revealed and `mustHit()`. The console's `playTurn()` now
+  just loops over `drawStep()`, so both front ends run the same rule code.
+- **Everything else is called, not re-implemented.** Hand totals, soft/bust/blackjack,
+  `Player::canDoubleDown/canSplit/doubleDown/split/placeBet`, `Participant::hit` (which refuses
+  finished hands), `Dealer::peekForBlackjack`, `Shoe` reshuffle, and `Rules::evaluate/payout`.
+  `BlackjackTable` decides only *when* each happens.
+
+## Class-by-class reasoning
+
+### Rules (src/)
+- **Single responsibility:** the table limits and the settlement rules. Both front ends need
+  them, so they belong in neither `Game` nor `BlackjackTable`.
+- It is a class with static members rather than free functions, to match the
+  one-class-per-file layout.
+
+### BlackjackTable (src/)
+- **Single responsibility:** the round state machine
+  `Betting -> PlayerTurn -> DealerTurn -> RoundOver -> (Betting | GameOver)`. It has no raylib
+  and no I/O, so it can be unit tested without a window.
+- **Actions return whether they were legal**: `addChips`, `clearBet`, `deal`/`placeBet`,
+  `hit`, `stand`, `doubleDown`, `split`, `dealerStep`, `nextRound`, `playAgain`. Each has a
+  matching `can...()` query, and each action re-checks its own query, so calling an illegal
+  action changes nothing. Where `Player` already checks legality (double, split, bet), the
+  table also requires the model call to succeed.
+- **Betting:** the pending bet is built from chips. `canAddChips(c)` requires
+  `pending + c <= min(500, bankroll)`, so the bet can never exceed either limit. `canDeal()`
+  requires `10 <= pending <= maxBet`, so Deal is disabled below 10. After a round, the previous
+  bet is offered again, reduced to what is affordable (or 0 if that is under 10).
+- **Same round flow as the console:** deal order player, dealer up, player, dealer hole.
+  On a silent peek blackjack (Rule 1) the hole card is revealed and the round settles at once.
+  A player natural (Rule 6) is paid immediately. Otherwise PlayerTurn starts. `advanceTurn()`
+  applies the console's policy: a bust hand ends, a hand at 21 stands automatically, and play
+  moves to hand 2 after a split. Split aces are already finished in `Player::split`, so they go
+  straight to the dealer.
+- **DealerTurn is stepped:** the first `dealerStep()` flips the hole card. Each later step draws
+  one card while `Dealer::mustHit()`, and the final step stands and settles. If every player
+  hand busted, the dealer draws nothing (the flip is still shown, then results).
+- **Between rounds:** `nextRound()` returns every card to the discard pile, then goes to
+  GameOver if bankroll < 10. Otherwise it reshuffles if 75% has been dealt (the only place
+  that happens, with every card back in the shoe) and sets `reshuffledThisRound()` for the
+  notice. `playAgain()` replaces the Player with a fresh 1,000-chip Player; the shoe and its
+  312 cards are kept.
+- **Read-only queries for the view:** `player()`, `dealer()` (const refs), bankroll, current
+  bet, `cardsInShoe()`, `results()` (outcome, bet, net per hand), `roundNet()`,
+  `holeCardRevealed()`, `totalCardsAccounted()` (= 312), `dealerHadBlackjack()`.
+
+### CardRenderer (gui/)
+- **Single responsibility:** draw one card at a position, face up or face down. It never
+  sees game state.
+- Face up: white rounded rectangle with a shadow, rank in the top-left and bottom-right
+  corners, a small suit under the corner rank and a big centre pip. Hearts and diamonds are
+  red; clubs and spades are black.
+- **Suits are drawn with primitives** (circles and triangles: heart = 2 circles + triangle,
+  spade = inverted heart + stem, club = 3 circles + stem, diamond = 2 triangles). raylib's
+  default font has no suit glyphs, and loading a Windows font risks a missing file. Using only
+  the built-in font plus primitives means there is nothing to load, so a missing font cannot
+  crash the game.
+- Face down: a blue back with a diagonal lattice, clipped with scissor mode.
+
+### Button (gui/)
+- **Single responsibility:** a clickable rectangle (or round casino chip) with hover and
+  disabled looks and an optional shortcut key. It does not know the game.
+- `pressed()` is true only if the button is **visible and enabled** and was clicked or had its
+  key pressed this frame. A greyed-out button therefore cannot fire, by mouse or by keyboard.
+
+### TableView (gui/)
+- **Single responsibility:** draw the table: felt, HUD (bankroll, bet, cards left in shoe),
+  dealer and player hands with total pills ("soft 17", "BUST 23", "BLACKJACK"), per-hand bet
+  pills ("(x2)" when doubled), the active-hand highlight after a split, per-hand result
+  banners (WIN / LOSE / PUSH / BLACKJACK / BUST with chips), the centre message (bet prompt,
+  reshuffle notice, round net), the game-over overlay and screenshot toasts.
+- It only receives `const BlackjackTable&`, so **it cannot change game state** (enforced by
+  the compiler).
+- **Hole card rule enforced in drawing:** the dealer's second card is drawn face up only if
+  `table.holeCardRevealed()` **and** the state is not Betting or PlayerTurn. If the model ever
+  reported a reveal during those states, the view would still draw the card face down and set
+  `holeGuardTriggered()`. While the hole card is hidden, the dealer pill shows only
+  "showing X" (the up card), never the total. The view records `holeDrawnFaceUp()` per frame,
+  so autoplay checks what was actually drawn, not only the model's flag.
+
+### GuiGame (gui/)
+- **Single responsibility:** the window loop. It turns input into `BlackjackTable` actions,
+  paces the dealer, saves screenshots and runs autoplay. It contains no blackjack rules.
+- **Illegal clicks are prevented in three layers:** (1) every frame, each button's
+  enabled/visible flag is set from the matching `can...()` query; (2) a disabled or hidden
+  button never reports a press; (3) the action itself re-checks legality in the model. At most
+  one action runs per frame, so key-mashing (e.g. H and S together) cannot chain two actions
+  in one frame.
+- **Dealer pacing:** in DealerTurn a timer calls `dealerStep()` every 0.6 s (0.1 s in
+  autoplay): flip, then one card per step, then results.
+- **F12 screenshot** to `images/blackjack_<date>_<time>_<n>.png`. The folder is created with
+  `std::filesystem::create_directories` using the `error_code` overload, so it never throws.
+  Failure shows a toast instead of crashing. Pending draws are flushed, then exactly
+  `GetRenderWidth() x GetRenderHeight()` pixels are read. `LoadImageFromScreen()` was not used
+  because on this 125%-scaled Windows display it reads a DPI-scaled area larger than the
+  framebuffer, which gave an offset image with black bands.
+- **Closing:** Esc or the window close button ends the loop, and `CloseWindow()` always runs.
+
+### --autoplay N
+- Plays N rounds with random **legal** actions at a fast, visible pace (an action about every
+  0.05 s, dealer step every 0.1 s, a 0.25 s pause on results). Betting builds random chip
+  stacks, including Clear, then deals. PlayerTurn picks randomly among Hit, Stand, Double and
+  Split as allowed.
+- About 30% of ticks also **probe a random action that is illegal right now** and fail the run
+  if the model accepts it. A legal action that is refused also fails the run.
+- **Every frame after drawing:** total cards == 312; bankroll >= 0; during Betting and
+  PlayerTurn, the model has not revealed the hole card and TableView did not draw it face up;
+  the view's guard did not trigger.
+- On GameOver it presses Play Again and keeps going. A round counts when it reaches RoundOver.
+- Exit codes: 0 with `AUTOPLAY PASS: ...` (rounds, frames checked, illegal probes refused,
+  final bankroll, cards 312/312); 1 with `AUTOPLAY FAIL after X rounds: <reason>`. If the window
+  is closed early, it prints `AUTOPLAY STOPPED ...` and exits 0, because no invariant failed.
+
+## Results
+
+- Console: `g++ -std=c++17 -Wall -Wextra -o blackjack src/*.cpp` gives **0 warnings**. The link
+  step could not overwrite `blackjack.exe` because a leftover `blackjack.exe` process (PID 14020,
+  not started by me) is still running and locks the file. The same command linked successfully
+  to another output path, and `-fsyntax-only` is clean.
+- GUI build command above: **0 warnings**, exit 0.
+- `blackjack_gui --autoplay 50`: `AUTOPLAY PASS: 50 rounds, 2511 frames checked, 138 illegal
+  actions probed and refused, final bankroll 965, cards 312/312.` (exit 0). With `--seed 123`:
+  PASS, 2289 frames, 109 probes, exit 0.
+- Unit tests (`tests/test_blackjack.cpp` rebuilt against the new sources): **265 passed,
+  0 failed**.
+- Visual check: I used a throwaway copy (outside the repo, since deleted) that saved frames to
+  the scratchpad. I inspected the betting screen, the hidden hole card with "showing 2",
+  split hands side by side with hand 1 highlighted and Split greyed out, and the result
+  banners with dealer bust.
+
+## Assumptions (please review)
+
+1. **Strict chip limits:** a chip button is disabled if it would push the bet above
+   min(500, bankroll); it is not clamped. This makes "the bet can never go above" literal and
+   easy to test.
+2. **Previous bet re-offered:** after a round the previous bet is pre-filled (reduced to what
+   is affordable). The player can Clear it.
+3. **Hole flip when all hands bust:** the hole card is still flipped (one paced step) before
+   the results, but the dealer draws nothing.
+4. **Esc closes the window** (raylib default), the same as the close button.
+5. **raylib's own F12 screenshot:** the installed libraylib was built with
+   `SUPPORT_SCREEN_CAPTURE`, so pressing F12 also makes raylib save its own `screenshot000.png`
+   next to the program. That cannot be disabled without rebuilding raylib. The deliverable
+   copy is the one in `images/`. `images/` is relative to the working directory, so run the
+   program from `Agentic-Programming/`.
+6. **Autoplay window closed early:** this exits 0 with a STOPPED message, because the spec
+   uses exit 1 only for invariant failures.
+7. **Play Again keeps the shoe:** it resets the bankroll and hands, not the shoe. The 312-card
+   invariant holds because all cards were returned in `nextRound()`.

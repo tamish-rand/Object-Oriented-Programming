@@ -9,18 +9,16 @@
 #include "Dealer.h"
 #include "InputHandler.h"
 #include "Player.h"
+#include "Rules.h"   // Outcome, table limits, evaluate/payout (shared with the GUI)
 #include "Shoe.h"
-
-// Outcome of one player hand against the dealer.
-enum class Outcome { Blackjack, Win, DealerBust, Push, Lose, Bust };
 
 // Game: runs the round flow bet -> deal -> peek -> player turn -> dealer turn
 // -> settle -> collect cards. Owns the Shoe, Player and Dealer, and talks to
 // the user only through InputHandler (input) and the injected ostream (output).
 class Game {
 public:
-    static constexpr int kMinBet = 10;
-    static constexpr int kMaxBet = 500;
+    static constexpr int kMinBet = Rules::kMinBet;
+    static constexpr int kMaxBet = Rules::kMaxBet;
 
     Game(std::istream& in, std::ostream& out, std::optional<unsigned> seed = std::nullopt);
 
@@ -37,6 +35,7 @@ public:
     bool playRound();
 
     // Pure rule functions (static so they can be unit tested without a game).
+    // evaluate/payout forward to Rules (kept here so existing tests and callers work).
     static Outcome evaluate(const Hand& player, const Hand& dealer);
     // Chips returned to the bankroll for a hand with `bet` (stake + winnings).
     // Blackjack 3:2 is rounded down to whole chips.

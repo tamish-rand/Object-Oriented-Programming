@@ -15,13 +15,20 @@ bool Dealer::peekForBlackjack() const {
     return (up.isAce() || up.isTenValue()) && h.isBlackjack();
 }
 
+bool Dealer::mustHit() const {
+    // The one place the draw rule is written: soft 17 is >= 17, so the dealer stands on it.
+    return !hands_[0].isFinished() && hands_[0].total() < kStandOn;
+}
+
+bool Dealer::drawStep(Shoe& shoe) {
+    if (holeHidden_ || !mustHit()) return false;   // never draws before the hole card is shown
+    return hit(shoe);
+}
+
 int Dealer::playTurn(Shoe& shoe) {
     revealHole();
     int drawn = 0;
-    while (hands_[0].total() < kStandOn) {   // soft 17 is >= 17, so the dealer stands on it
-        if (!hit(shoe)) break;   // cannot happen (hand is open and < 17); prevents any endless loop
-        ++drawn;
-    }
+    while (drawStep(shoe)) ++drawn;   // drawStep refuses once total >= 17, so the loop always ends
     stand();
     return drawn;
 }
