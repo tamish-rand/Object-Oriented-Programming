@@ -8,18 +8,18 @@ Ignoring invalid seed 'abc', using a random shuffle.
 ----------------------------------------------------------
 Bankroll: 1000 chips
 Place your bet (10-500): 
-  Dealer : [2C] [?]                    (showing 2)
-  You    : [4S] [4S]                   (8)   bet 100
+  Dealer : [3D] [?]                    (showing 3)
+  You    : [9D] [9H]                   (18)   bet 100
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit >   'Q' is not a valid move. Choose from: HSDP.
 Your move: [H]it  [S]tand  [D]ouble  s[P]lit > 
 End of input - standing on all remaining hands.
 
 Dealer reveals the hole card.
-Dealer draws 1 card.
+Dealer draws 2 cards.
 Dealer stands.
 
-  Dealer : [2C] [6D] [AS]              (soft 19)
-  You    : [4S] [4S]                   (8)   bet 100
+  Dealer : [3D] [2C] [6S] [9H]         (20)
+  You    : [9D] [9H]                   (18)   bet 100
 
 Results:
   Dealer wins (-100 chips)

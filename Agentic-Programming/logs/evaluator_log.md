@@ -279,3 +279,178 @@ are now enforced by the model, consistent with how `Player` already guards doubl
 split. The guard comes before any shoe access, so it cannot break card conservation.
 Fix 3 brings the code into line with the spec, which is the source of truth. The only
 follow-up is on the Tester's side (N1). The code is ready.
+
+---
+---
+
+# Phase 2: GUI - evaluation of the raylib version
+
+Method: I read `DevelopmentDoc.md` ("Graphical Version (Phase 2)" plus all earlier rules),
+the "Phase 2: GUI" section of `logs/developer_log.md`, all new code (`src/Rules.*`,
+`src/BlackjackTable.*`, `gui/*`) and the changed code (`src/Dealer.*`, `src/Game.*`, through
+`git diff 7c3033a~1 7c3033a`). I traced every action against every state. I compiled twice,
+only to confirm suspicions, using throwaway files in the scratchpad and nothing in the repo:
+(a) a small raylib program that measured label widths with `MeasureText` (for issue 2);
+(b) a small driver for `BlackjackTable` (for issue 1). I did not edit `src/`, `gui/` or `tests/`.
+
+## 1. Summary verdict
+
+**NEARLY READY. 1 critical issue (a rule deviation with low impact, no crash), 5 minor issues.**
+The state machine is sound. Every action re-checks its own legality. The GUI has no rule
+logic. I found no input sequence that fires an action in the wrong state, and no path where
+the hole card is drawn face up early.
+
+| Category | Count |
+|---|---|
+| Checklist items | 40 (24 Phase 2 + 16 re-checks of earlier rules) |
+| MET | 38 |
+| PARTIAL | 1 (R11 reshuffle at 75%, see issue 1) |
+| NOT MET | 1 (V2, `BlackjackTable` unit tests: a Tester deliverable that does not exist yet, not a Developer defect) |
+| Critical issues | 1 |
+| Minor issues | 5 |
+
+## 2. Checklist
+
+### Library and build
+| # | Requirement | Status | Evidence | Reasoning |
+|---|---|---|---|---|
+| G1 | raylib 5.5, no other dependencies, no image/sound assets | MET | CardRenderer.cpp:53-83, 109-124; no `Load*` call in gui/ | Suits are drawn with primitives and the built-in font is used, so there are no files to load. Only the standard library, `raylib.h` and `rlgl.h` are included. |
+| G2 | Build command: gui/*.cpp + src/*.cpp minus main and console-only files | MET | developer_log.md:345-348 | The GUI needs only Card, Shoe, Hand, Participant, Bettor, Player, Dealer, Rules and BlackjackTable. Game.cpp and InputHandler.cpp are not needed, because Rules was moved out of Game. |
+| G3 | GUI source in gui/, UI-independent model in src/ | MET | file layout | BlackjackTable and Rules include no raylib and no iostream. The only "raylib" match in src/ is a comment at BlackjackTable.h:19. |
+
+### GUI class design (SRP / ISP)
+| # | Requirement | Status | Evidence | Reasoning |
+|---|---|---|---|---|
+| G4 | No duplicated rule logic; reuses Card/Shoe/Hand/Participant/Bettor/Player/Dealer and evaluate/payout | MET | BlackjackTable.cpp:47, 96, 113, 118, 124, 129, 156, 166-167; Game.cpp:30-36 | See section 3. There are two display-only duplications (minor issue 4). |
+| G5 | `BlackjackTable`: state machine Betting->PlayerTurn->DealerTurn->RoundOver->(Betting/GameOver); actions return legality; read-only queries; no raylib/I/O | MET | BlackjackTable.h:25, 38-86 | Every action starts with `if (!canX()) return false` or a state check, and changes nothing when it refuses. Queries include `totalCardsAccounted()` (=312). Small gap: dealerStep/nextRound/playAgain have no `can...()` query (minor issue 3). |
+| G6 | `CardRenderer` draws one card face up/down, knows no rules | MET | CardRenderer.h:12-26 | Takes only a `Card` and a position. |
+| G7 | `Button`: rectangle, label, hover/disabled looks, shortcut | MET | Button.cpp:31-39, 41-73 | `pressed()` returns false when the button is hidden or disabled, for both mouse and key. |
+| G8 | `TableView` draws from read-only state, never changes it | MET | TableView.h:31 (`const BlackjackTable&`) | The compiler enforces it. Its own mutable members are only the per-frame audit flags `holeFaceUp_` and `holeGuard_`. |
+| G9 | `GuiGame` owns the loop, turns input into actions, paces the dealer | MET | GuiGame.cpp:89-118, 289-335 | It also hosts the autoplay driver and the screenshots. That is acceptable, but it dilutes SRP (minor issue 5). |
+
+### Screen and interaction requirements
+| # | Requirement | Status | Evidence | Reasoning |
+|---|---|---|---|---|
+| S1 | ~1280x720, green felt, dealer top, player bottom, controls along the bottom | MET | TableView.h:27-29; TableView.cpp:20-21, 89-91, 97-104 | Dealer y=70, player y=378, control bar from y=612. |
+| S2 | White rounded cards with rank and suit; hearts/diamonds red, clubs/spades black | MET | CardRenderer.cpp:49-51, 89-107 | |
+| S3 | Hole card face down (patterned) until the player's turn is over, never early | MET | TableView.cpp:131-146; BlackjackTable.cpp:56-69, 142-153 | Two layers. The model reveals only on a peek blackjack, on a natural (both go straight to RoundOver in the same call) or on the first `dealerStep()`. The view draws the card face up only when it is revealed and the state is not Betting/PlayerTurn. While the card is hidden, the pill shows "showing X", never the total. Traced for the peek, split, split-aces and all-bust paths. |
+| S4 | Totals with "soft 17", BUST, BLACKJACK; split hands side by side, active one highlighted, each with its own bet | MET | TableView.cpp:36-41, 181-208 | Centres at 30% and 70% of the width, a gold glow on the active hand, a bet pill on each hand. Small overlap in one case (minor issue 2). |
+| S5 | Bankroll, current bet and cards left always visible | MET | TableView.cpp:106-122 | The HUD is drawn every frame. In GameOver it is under the 170-alpha overlay but still drawn. |
+| S6 | Chips +10/+25/+100/+500, Clear, Deal; bet never above 500 or the bankroll; Deal disabled below 10 | MET | BlackjackTable.cpp:16-38; GuiGame.cpp:65-70 | `canAddChips` caps the bet at min(500, bankroll), and `canDeal` requires at least 10. The re-offered previous bet is also clamped (BlackjackTable.cpp:195-196). |
+| S7 | Hit/Stand/Double/Split greyed out and inert when illegal; H/S/D/P and Enter | MET | GuiGame.cpp:73-77, 92-104; Button.cpp:35-39 | Enabled flags come from `can...()` every frame, and the model re-checks. |
+| S8 | Hole card flips, then one card per ~0.6 s | MET | GuiGame.cpp:15, 107-118; BlackjackTable.cpp:149-160 | The first step flips the card, each later step draws one, and the last step settles. |
+| S9 | Result banner per hand (Win/Lose/Push/Blackjack/Bust) with chips, then Next Round | MET | TableView.cpp:47-58, 210-215; GuiGame.cpp:79-80 | `next_` exists only in RoundOver, which is set only by `settle()`. |
+| S10 | Reshuffle notice between rounds | MET | BlackjackTable.cpp:190-193; TableView.cpp:226-228 | Shown whenever a reshuffle happens. The one round where a reshuffle is missing is issue 1. |
+| S11 | Game over below 10, Play Again (reset to 1,000), Quit | MET | BlackjackTable.cpp:184-188, 201-211; TableView.cpp:247-255; GuiGame.cpp:81-84, 104 | The bankroll and hands reset correctly. The shoe is not re-checked for reshuffle (issue 1). |
+| S12 | F12 screenshot into images/ | MET | GuiGame.cpp:258-287, 303, 330 | Uses the non-throwing `create_directories`, and a failure shows a toast. The path is relative to the working directory (assumption 5). |
+| S13 | Closing exits cleanly; clicks, mashing or disabled buttons never crash, freeze or act illegally | MET | GuiGame.cpp:89-105, 301, 335; main.cpp:46-52 | One action per frame (if/else chain). Disabled or hidden buttons cannot fire. `CloseWindow()` always runs. See the interaction trace below. |
+
+### GUI validation
+| # | Requirement | Status | Evidence | Reasoning |
+|---|---|---|---|---|
+| V1 | `--autoplay N`: random legal actions, visible; checks 312, bankroll >= 0 and the hole rule every frame; exit 0, or 1 with a message | MET | GuiGame.cpp:166-245, 333, 337-351; main.cpp:31-34 | It also probes illegal actions (30% of ticks), and checks what was actually drawn (`holeDrawnFaceUp`), not only the model's flag. Note: autoplay cannot catch issue 1, because it has no reshuffle check. |
+| V2 | `BlackjackTable` unit tested directly | NOT MET (Tester) | tests/test_blackjack.cpp has no reference to `BlackjackTable` | The class is testable (no window needed). The tests are the Tester's job, so this is not a Developer defect. |
+
+### Re-check of earlier critical rules as implemented by BlackjackTable
+| # | Rule | Status | Evidence | Reasoning |
+|---|---|---|---|---|
+| R1 | Payouts (win 1:1, push returns the bet, loss takes it) | MET | Rules.cpp:16-26; BlackjackTable.cpp:162-172 | Shared with the console. `net = returned - bet`. |
+| R2 | 3:2 rounded down | MET | Rules.cpp:18 | `bet + bet*3/2` in integer arithmetic. |
+| R3 | Double: first two cards, one card then stand, affordable, not on split aces | MET | Player.cpp:18-36; BlackjackTable.cpp:112-121 | |
+| R4 | Split: identical rank, once, affordable, each hand gets the bet | MET | Player.cpp:38-71; Hand.cpp:43-45 | |
+| R5 | Split aces: one card each, no further action; A+10 after a split is 21, not blackjack | MET | Player.cpp:66-69; Hand.cpp:39-41; BlackjackTable.cpp:130, 134-145 | Both hands are finished, so `advanceTurn` goes straight to DealerTurn. |
+| R6 | Dealer peek: silent; on blackjack, reveal and end the round (player BJ pushes, otherwise only the original bet is lost) | MET | BlackjackTable.cpp:56-60; Dealer.cpp:11-16 | No double or split can happen before settlement, so only the original bet is at stake. |
+| R7 | Dealer stands on all 17s including soft 17 | MET | Dealer.cpp:18-21 | `total() < 17` is written once, and `total()` already counts the soft ace as 11. |
+| R8 | Dealer doesn't draw when every hand busted | MET | BlackjackTable.cpp:156 | The flip still happens (assumption 3). |
+| R9 | Hole card hidden until the player's turn is over | MET | see S3 | |
+| R10 | 312 conservation | MET | BlackjackTable.cpp:73-79, 176-179, 237-239 | Cards only move (draw/hit/split/returnCards). `playAgain`'s second `returnCards` runs on empty hands. |
+| R11 | Reshuffle only between rounds, at 75% | PARTIAL | BlackjackTable.cpp:184-193, 201-211 | It only happens between rounds, which is correct. But the GameOver -> Play Again path skips the 75% check (issue 1, confirmed). |
+| R12 | Game over below 10 | MET | BlackjackTable.cpp:7, 184-188 | |
+| R13 | Bankroll never negative | MET | Player.cpp:11, 24, 45; BlackjackTable.cpp:16 | Every debit is guarded by `<= bankroll`. |
+| R14 | Deal order: player, dealer up, player, dealer hole | MET | BlackjackTable.cpp:73-79 | |
+| R15 | Natural paid immediately, no player action | MET | BlackjackTable.cpp:61-64 | |
+| R16 | Hand at 21 / bust ends the hand (console policy) | MET | BlackjackTable.cpp:134-145 | |
+
+### Interaction trace (what I specifically checked)
+- **Double-click Deal / Enter twice:** after the first deal the state is PlayerTurn (or RoundOver after a peek/natural). `deal_` is hidden then (GuiGame.cpp:64), and `deal()` re-checks Betting (BlackjackTable.cpp:37). The second press does nothing. On a natural, a second Enter goes to Next Round, which is legal in RoundOver.
+- **Keys during the dealer's draw:** in DealerTurn, Hit/Stand/Double/Split are visible but disabled, because every `can...()` requires PlayerTurn. Deal, Next and Play Again are hidden. Only `paceDealer` can change state.
+- **Next Round before results:** `next_` is visible and enabled only in RoundOver (GuiGame.cpp:79-80), and `nextRound()` refuses any other state (BlackjackTable.cpp:177).
+- **Shared Enter key** (Deal / Next Round / Play Again): those three buttons are never visible in the same state. Button flags are computed once before `handleInput`, and `IsKeyPressed` is edge-triggered, so one Enter cannot cascade through RoundOver -> Betting -> deal.
+- **Overlapping button rectangles across states** (chips vs Hit, Clear vs Split, Next vs Stand/Double): only the current state's buttons are visible, and a click on a hidden button does nothing. A stray click can only reach a legal action of the new state.
+- **Hole card during peek and split:** the peek never reveals unless there is a blackjack, and that case ends the round in the same call. Split and split-aces go through `advanceTurn` to DealerTurn with the card still hidden. The first frame of DealerTurn still draws it face down until the first step.
+- **GameOver -> Play Again:** gives a fresh `Player(1000)`, empty hands, pending bet 0 and Betting. Deal stays disabled until chips are added. 312 is preserved. The shoe is not re-checked (issue 1).
+- **Long split hands:** see issue 6 (thresholds measured).
+
+## 3. Rule duplication and refactor check
+
+- **gui/ contains no rule logic.** There is no total, bust, 17, payout or legality computation. All legality comes from `BlackjackTable::can...()` (GuiGame.cpp:65-84, 146-163). The only rule-like code in gui/ is:
+  - the hole-card guard at TableView.cpp:131-134. This is a deliberate second safety layer that never relaxes the rule, so it is acceptable.
+  - display formatting that copies existing model text (minor issue 4).
+  - state-based legality for dealerStep/nextRound/playAgain (minor issue 3).
+- **BlackjackTable reuses the model.** It uses `Player::placeBet/canDoubleDown/doubleDown/canSplit/split/collect/allHandsBust`, `Participant::hit/stand/returnCards`, `Dealer::peekForBlackjack/revealHole/drawStep/mustHit` and `Rules::evaluate/payout`. Its own logic covers only sequencing (`advanceTurn`, the dealer stepping) and chip accumulation.
+- **The console behaviour is identical.**
+  - `Rules::evaluate`/`payout` are a byte-for-byte move of the old `Game` bodies (diff checked), and `Game::evaluate`/`payout` forward to them.
+  - `Game::kMinBet`/`kMaxBet` are aliases with the same values.
+  - `Outcome` moved headers, and Game.h includes Rules.h, so every user still sees it.
+  - `Dealer::playTurn` changed from `while (total < 17) { if (!hit) break; ++drawn; }` to `while (drawStep(shoe)) ++drawn;`. `drawStep` adds two guards. The hole check is moot because `playTurn` reveals first. The `!isFinished()` check is also moot, because the dealer's hand is fresh each round and its only `stand()` comes after the loop. So the cards drawn and the returned count are the same.
+  - No other line of Game.cpp changed.
+
+## 4. Developer assumptions
+
+The task brief mentions 8 assumptions, but the log lists 7 (developer_log.md:515-533). I reviewed those 7.
+
+1. **Strict chip limits (disable, not clamp): agree.** This makes "never above 500 or bankroll" literally true and testable. A side effect is that some amounts can't be reached with chips (e.g. bankroll 30 allows only 10, 20 or 25). That is acceptable.
+2. **Previous bet re-offered: agree.** It is clamped to min(last, 500, bankroll) and dropped below 10, so it can never be illegal. It may be an amount that chips can't build (e.g. 337), which is still a legal bet.
+3. **Hole flip when every hand busts: agree.** The spec says "does not draw", not "does not reveal". Showing the card is fair, and it is shown only after the player's turn.
+4. **Esc closes the window: agree.** This is raylib's default and it exits cleanly. Optionally, `SetExitKey(KEY_NULL)` would prevent closing by accident.
+5. **raylib's own F12 `screenshot000.png`: agree.** It is harmless, and .gitignore covers `screenshot*.png`. The cwd-relative `images/` path is a fair limit, since it is documented.
+6. **Autoplay closed early exits 0 with STOPPED: agree.** The spec reserves exit 1 for invariant failures.
+7. **Play Again keeps the shoe: partly agree.** Card conservation holds. But keeping a shoe that is past 75% without running the reshuffle check breaks "reshuffle once 75% has been dealt" for the next round (issue 1).
+
+## 5. Issues (verified)
+
+1. **CRITICAL (rule deviation, low impact, no crash): Play Again skips the 75% reshuffle check.** BlackjackTable.cpp:184-188 and 201-211.
+   - `nextRound()` goes to GameOver *before* the `needsReshuffle()` check. `playAgain()` then goes to Betting without checking either.
+   - *Scenario:* the shoe has had 234 or more cards dealt when the bankroll drops below 10. Press Play Again, and the next round is dealt from the over-penetrated shoe, with no reshuffle and no notice.
+   - *Confirmed:* a throwaway driver (seed 7, starting bankroll 20, 5000 rounds) found 7 rounds started past 75%, all reached through Play Again.
+   - *Impact:* the shoe cannot run out. The previous round began with at most 233 cards dealt, so at least about 50 remain. The next `nextRound()` reshuffles.
+   - *Fix:* run the reshuffle check in `playAgain()` (and set `reshuffled_`), or move the check above the GameOver branch in `nextRound()`.
+2. **MINOR (display): total pill and bet pill overlap on a doubled, busted hand.** TableView.cpp:201, 204.
+   - The pills are placed at fixed offsets of cx-70 and cx+70.
+   - Measured with `MeasureText`: the "BUST  2x" pill is 132 px wide, so its right edge is at cx-4. The "bet 1000 (x2)" pill is 158 px wide (left edge cx-9), and "bet 200 (x2)" to "bet 990 (x2)" are 152 px wide (left edge cx-6).
+   - *Scenario:* double down with a bet of 50 or more and bust. The pills overlap by 2-5 px, in single and split layouts alike. This is cosmetic, and the text stays readable.
+   - *Fix:* place the pills from their measured widths, e.g. with a gap of 8 px.
+3. **MINOR (design/documentation): no `can...()` queries for `dealerStep`, `nextRound`, `playAgain`.**
+   - Instead, GuiGame.cpp:80-84 and 158-160 work out their legality from `state()`.
+   - `legalNow(A_PLAY_AGAIN)` leaves out the `startingBankroll_ >= 10` condition at BlackjackTable.cpp:202. This is harmless with the default 1000, but it is a second copy of a legality rule.
+   - The developer log ("Each has a matching can...() query") overstates the code.
+   - *Fix:* add `canDealerStep`, `canNextRound` and `canPlayAgain`, and use them.
+4. **MINOR (duplication of display text, not rules):**
+   - TableView.cpp:36-41 `handLabel` re-implements `Hand::totalString()` (Hand.cpp:92-98) with different wording.
+   - TableView.cpp:150-151 re-implements the "showing X" label from Dealer.cpp:44.
+   - The output is correct, but there are now two sources for the same text. One option is a shared formatting helper in the model, or reusing `totalString()` and uppercasing it.
+5. **MINOR (SRP): GuiGame also carries the whole autoplay driver and the screenshot code.**
+   - The autoplay driver is `autoplayTick`, `attempt`, `legalNow`, `checkInvariants` and 5 bookkeeping fields. The screenshot code is `saveScreenshot` and the toast.
+   - The spec gives GuiGame "window loop + input + dealer pacing". An `AutoPlayer` class that owns the bookkeeping and calls the same table would keep GuiGame focused.
+   - This is a design point only. The behaviour is correct.
+6. **MINOR (display, practically unreachable): split hands overlap only with very long hands.** TableView.cpp:182-191.
+   - With 96 px cards at a 38 px offset, centred at x=384 and x=896, the two card rows overlap once a split hand has 12 or more cards. The active-hand glow overlaps from 11 cards.
+   - A single hand runs off-screen only from 24 cards. The dealer row and its pill stay on screen up to about 19 cards.
+   - Such hands need about 8 or more aces and 2s in one split hand. This is listed for completeness. Normal split hands (up to about 8 cards) never overlap.
+
+I found no other issue. In particular I found nothing that can crash or freeze, no input sequence that fires an action in the wrong state, no early hole-card draw, no wrong payout and no path to a negative bankroll.
+
+## 6. Thoughts on quality and OOP design
+
+This is a well-structured Phase 2.
+- **Rules moved, not copied.** Moving `evaluate`/`payout` into `Rules`, and splitting the dealer loop into `mustHit()`/`drawStep()`, is exactly the right refactor. Both front ends now run the same rule code. The console diff is minimal and its behaviour is the same.
+- **BlackjackTable** is a clean, UI-free state machine. Each action guards itself, an illegal call changes nothing, and the `can...()`/action pairs make the GUI's enabled flags a direct reflection of the model.
+- **Defence in depth.** Illegal input is blocked three times: disabled buttons, `pressed()` refusing, and the model re-checking. The hole card is guarded twice: the model and the view's guard, plus an autoplay audit of what was actually drawn. This goes beyond the spec in a useful way.
+- **SRP/ISP of the view layer** is good. `TableView` gets a `const&`, and `CardRenderer`/`Button` know nothing about the game.
+- **Weak spots:**
+  - GuiGame is the one class doing several jobs (issue 5).
+  - A few legality and label strings exist in two places (issues 3 and 4).
+  - The only rule gap is a boundary case on a path that autoplay cannot see (issue 1). It is a one-line fix in `playAgain()`.
+- **For the Tester:**
+  - Add direct `BlackjackTable` unit tests (V2), including a test for issue 1: reach GameOver with 234 or more cards dealt, then Play Again, and expect a reshuffle.
+  - Add tests that every action is refused in every wrong state, with 312 cards and an unchanged bankroll afterwards.

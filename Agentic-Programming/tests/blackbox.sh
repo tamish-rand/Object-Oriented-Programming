@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Black-box scripted runs of blackjack.exe (Tester agent).
-# Usage (Git Bash, from Agentic-Programming/):  bash tests/blackbox.sh
+# Usage (Git Bash, from Agentic-Programming/):  bash tests/blackbox.sh   [BLACKJACK_EXE=path to use another build]
 # Every run is wrapped in `timeout 10`; exit code 124 = hang, >=128 or non-zero = crash.
 # Each case prints: [PASS|FAIL] <id> <description> (exit=<code>) and, on failure, why.
 
 cd "$(dirname "$0")/.." || exit 1
-EXE=./blackjack.exe
+EXE="${BLACKJACK_EXE:-./blackjack.exe}"   # override, e.g. BLACKJACK_EXE=tests/blackjack_console.exe
 OUTDIR=tests/blackbox_out
 mkdir -p "$OUTDIR"
 pass=0; fail=0

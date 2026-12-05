@@ -1,0 +1,273 @@
+[PASS] T001 new table starts in Betting | setup: new table, seed 1 | expected: Betting | actual: Betting
+[PASS] T002 new table bankroll 1000 | setup: new table, seed 1 | expected: 1000 | actual: 1000
+[PASS] T003 new table pending bet 0 | setup: new table, seed 1 | expected: 0 | actual: 0
+[PASS] T004 new table 312 cards in shoe | setup: new table, seed 1 | expected: 312 | actual: 312
+[PASS] T005 new table totalCardsAccounted 312 | setup: new table, seed 1 | expected: 312 | actual: 312
+[PASS] T006 placeBet(100) accepted | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: true | actual: true
+[PASS] T007 Betting -> PlayerTurn after the deal | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: PlayerTurn | actual: PlayerTurn
+[PASS] T008 bet taken: bankroll 900 | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 900 | actual: 900
+[PASS] T009 currentBet 100 during PlayerTurn | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 100 | actual: 100
+[PASS] T010 player 2 cards, dealer 2 cards | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 22 | actual: 22
+[PASS] T011 shoe 308 after initial deal | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 308 | actual: 308
+[PASS] T012 312 accounted during PlayerTurn | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 312 | actual: 312
+[PASS] T013 stand accepted | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: true | actual: true
+[PASS] T014 PlayerTurn -> DealerTurn after stand | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: DealerTurn | actual: DealerTurn
+[PASS] T015 dealerStep 1 accepted (flip) | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: true | actual: true
+[PASS] T016 still DealerTurn after flip | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: DealerTurn | actual: DealerTurn
+[PASS] T017 dealerStep 2 accepted (dealer 17 settles) | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: true | actual: true
+[PASS] T018 DealerTurn -> RoundOver | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: RoundOver | actual: RoundOver
+[PASS] T019 one result, Win | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: Win | actual: Win
+[PASS] T020 bankroll 1100 after 18 vs 17 | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 1100 | actual: 1100
+[PASS] T021 roundNet +100 | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 100 | actual: 100
+[PASS] T022 nextRound accepted | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: true | actual: true
+[PASS] T023 RoundOver -> Betting | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: Betting | actual: Betting
+[PASS] T024 all 312 cards back in shoe (draw+discard) | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 312 | actual: 312
+[PASS] T025 hands empty after nextRound | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 0 | actual: 0
+[PASS] T026 previous bet 100 re-offered as pending | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 100 | actual: 100
+[PASS] T027 results cleared after nextRound | setup: stack P 10,8 / D 9,8; bet 100; stand | expected: 0 | actual: 0
+[PASS] T028 lost all-in: bankroll 0 in RoundOver | setup: bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | expected: 0 | actual: 0
+[PASS] T029 nextRound accepted | setup: bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | expected: true | actual: true
+[PASS] T030 RoundOver -> GameOver when bankroll < 10 | setup: bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | expected: GameOver | actual: GameOver
+[PASS] T031 playAgain accepted | setup: bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | expected: true | actual: true
+[PASS] T032 GameOver -> Betting after Play Again | setup: bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | expected: Betting | actual: Betting
+[PASS] T033 hit refused in Betting, nothing changes | setup: new table (Betting), pending 0 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T034 stand refused in Betting, nothing changes | setup: new table (Betting), pending 0 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T035 doubleDown refused in Betting, nothing changes | setup: new table (Betting), pending 0 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T036 split refused in Betting, nothing changes | setup: new table (Betting), pending 0 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T037 dealerStep refused in Betting, nothing changes | setup: new table (Betting), pending 0 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T038 nextRound refused in Betting, nothing changes | setup: new table (Betting), pending 0 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T039 playAgain refused in Betting, nothing changes | setup: new table (Betting), pending 0 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T040 deal with pending 0 refused in Betting, nothing changes | setup: new table (Betting), pending 0 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T041 clearBet with pending 0 refused in Betting, nothing changes | setup: new table (Betting), pending 0 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T042 can* queries all false in Betting | setup: new table (Betting), pending 0 | expected: true | actual: true
+[PASS] T043 placeBet(100) refused in PlayerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | expected: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T044 addChips(10) refused in PlayerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | expected: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T045 clearBet refused in PlayerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | expected: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T046 deal refused in PlayerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | expected: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T047 dealerStep refused in PlayerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | expected: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T048 nextRound refused in PlayerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | expected: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T049 playAgain refused in PlayerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | expected: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T050 split on 10,6 (not a pair) refused in PlayerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | expected: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T051 canAddChips/canDeal/canClearBet false in PlayerTurn | setup: stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | expected: true | actual: true
+[PASS] T052 hit refused in DealerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | expected: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T053 stand refused in DealerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | expected: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T054 doubleDown refused in DealerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | expected: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T055 split refused in DealerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | expected: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T056 placeBet(50) refused in DealerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | expected: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T057 addChips(25) refused in DealerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | expected: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T058 nextRound refused in DealerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | expected: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T059 playAgain refused in DealerTurn, nothing changes | setup: stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | expected: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T060 hit refused in RoundOver, nothing changes | setup: stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | expected: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | actual: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2
+[PASS] T061 stand refused in RoundOver, nothing changes | setup: stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | expected: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | actual: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2
+[PASS] T062 doubleDown refused in RoundOver, nothing changes | setup: stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | expected: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | actual: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2
+[PASS] T063 split refused in RoundOver, nothing changes | setup: stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | expected: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | actual: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2
+[PASS] T064 dealerStep refused in RoundOver, nothing changes | setup: stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | expected: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | actual: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2
+[PASS] T065 placeBet(100) refused in RoundOver, nothing changes | setup: stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | expected: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | actual: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2
+[PASS] T066 addChips(10) refused in RoundOver, nothing changes | setup: stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | expected: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | actual: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2
+[PASS] T067 deal refused in RoundOver, nothing changes | setup: stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | expected: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | actual: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2
+[PASS] T068 playAgain refused in RoundOver, nothing changes | setup: stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | expected: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | actual: false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2
+[PASS] T069 placeBet(10) refused in GameOver, nothing changes | setup: bankroll 100, lose 100 -> nextRound (GameOver) | expected: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | actual: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0
+[PASS] T070 addChips(10) refused in GameOver, nothing changes | setup: bankroll 100, lose 100 -> nextRound (GameOver) | expected: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | actual: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0
+[PASS] T071 deal refused in GameOver, nothing changes | setup: bankroll 100, lose 100 -> nextRound (GameOver) | expected: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | actual: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0
+[PASS] T072 hit refused in GameOver, nothing changes | setup: bankroll 100, lose 100 -> nextRound (GameOver) | expected: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | actual: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0
+[PASS] T073 stand refused in GameOver, nothing changes | setup: bankroll 100, lose 100 -> nextRound (GameOver) | expected: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | actual: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0
+[PASS] T074 dealerStep refused in GameOver, nothing changes | setup: bankroll 100, lose 100 -> nextRound (GameOver) | expected: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | actual: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0
+[PASS] T075 nextRound refused in GameOver, nothing changes | setup: bankroll 100, lose 100 -> nextRound (GameOver) | expected: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | actual: false, GameOver shoe=308 bank=0 pend=0 cards P0/D0
+[PASS] T076 placeBet(9) refused in Betting, nothing changes | setup: new table, bankroll 1000 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T077 placeBet(0) refused in Betting, nothing changes | setup: new table, bankroll 1000 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T078 placeBet(-50) refused in Betting, nothing changes | setup: new table, bankroll 1000 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T079 placeBet(501) refused in Betting, nothing changes | setup: new table, bankroll 1000 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T080 maxBet = 500 with bankroll 1000 | setup: new table, bankroll 1000 | expected: 500 | actual: 500
+[PASS] T081 addChips(0) refused in Betting, nothing changes | setup: new table, bankroll 1000 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T082 addChips(-10) refused in Betting, nothing changes | setup: new table, bankroll 1000 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T083 addChips(501) refused in Betting, nothing changes | setup: new table, bankroll 1000 | expected: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=0 cards P0/D0
+[PASS] T084 addChips(500) accepted | setup: new table, bankroll 1000 | expected: true | actual: true
+[PASS] T085 addChips(10) above 500 refused in Betting, nothing changes | setup: new table, bankroll 1000 | expected: false, Betting shoe=312 bank=1000 pend=500 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=500 cards P0/D0
+[PASS] T086 pending stays 500 | setup: new table, bankroll 1000 | expected: 500 | actual: 500
+[PASS] T087 clearBet accepted | setup: new table, bankroll 1000 | expected: true | actual: true
+[PASS] T088 pending 0 after clear | setup: new table, bankroll 1000 | expected: 0 | actual: 0
+[PASS] T089 pending 5: canDeal false (below 10) | setup: new table, bankroll 1000 | expected: true | actual: true
+[PASS] T090 deal with pending 5 refused in Betting, nothing changes | setup: new table, bankroll 1000 | expected: false, Betting shoe=312 bank=1000 pend=5 cards P0/D0 | actual: false, Betting shoe=312 bank=1000 pend=5 cards P0/D0
+[PASS] T091 pending 10: canDeal true | setup: new table, bankroll 1000 | expected: true | actual: true
+[PASS] T092 placeBet(10) accepted (minimum) | setup: fresh table; placeBet(10) | expected: true | actual: true
+[PASS] T093 bankroll 990 after bet 10 | setup: fresh table; placeBet(10) | expected: 990 | actual: 990
+[PASS] T094 placeBet(500) accepted (maximum) | setup: fresh table; placeBet(500) | expected: true | actual: true
+[PASS] T095 bankroll 500 after bet 500 | setup: fresh table; placeBet(500) | expected: 500 | actual: 500
+[PASS] T096 five +100 chips accepted | setup: fresh table; chips 100+100+100+100+100 then deal | expected: true | actual: true
+[PASS] T097 deal() accepted with pending 500 | setup: fresh table; chips 100+100+100+100+100 then deal | expected: true | actual: true
+[PASS] T098 deal() takes the pending bet: bankroll 500 | setup: fresh table; chips 100+100+100+100+100 then deal | expected: 500 | actual: 500
+[PASS] T099 deal() leaves Betting | setup: fresh table; chips 100+100+100+100+100 then deal | expected: true | actual: true
+[PASS] T100 maxBet = bankroll 250 | setup: bankroll 250 | expected: 250 | actual: 250
+[PASS] T101 placeBet(251) above bankroll refused in Betting, nothing changes | setup: bankroll 250 | expected: false, Betting shoe=312 bank=250 pend=0 cards P0/D0 | actual: false, Betting shoe=312 bank=250 pend=0 cards P0/D0
+[PASS] T102 addChips(100) to 300 > bankroll refused in Betting, nothing changes | setup: bankroll 250 | expected: false, Betting shoe=312 bank=250 pend=200 cards P0/D0 | actual: false, Betting shoe=312 bank=250 pend=200 cards P0/D0
+[PASS] T103 addChips(25) to 225 accepted | setup: bankroll 250 | expected: true | actual: true
+[PASS] T104 addChips(25) to 250 accepted | setup: bankroll 250 | expected: true | actual: true
+[PASS] T105 addChips(10) to 260 > bankroll refused in Betting, nothing changes | setup: bankroll 250 | expected: false, Betting shoe=312 bank=250 pend=250 cards P0/D0 | actual: false, Betting shoe=312 bank=250 pend=250 cards P0/D0
+[PASS] T106 deal of the whole 250 bankroll accepted | setup: bankroll 250 | expected: true | actual: true
+[PASS] T107 bankroll 0 after betting it all | setup: bankroll 250 | expected: 0 | actual: 0
+[PASS] T108 re-offered bet reduced to bankroll 200 | setup: bankroll 500, bet 300, lose (P 10,7 / D 10,9) | expected: 200 | actual: 200
+[PASS] T109 re-offered bet is dealable | setup: bankroll 500, bet 300, lose (P 10,7 / D 10,9) | expected: true | actual: true
+[PASS] T110 canDoubleDown on first two cards | setup: P 10,6 / D 9,7, bet 100, next card 5 | expected: true | actual: true
+[PASS] T111 doubleDown accepted | setup: P 10,6 / D 9,7, bet 100, next card 5 | expected: true | actual: true
+[PASS] T112 double: exactly one card drawn (3 cards) | setup: P 10,6 / D 9,7, bet 100, next card 5 | expected: 3 | actual: 3
+[PASS] T113 double: bet 200 | setup: P 10,6 / D 9,7, bet 100, next card 5 | expected: 200 | actual: 200
+[PASS] T114 double: bankroll 800 | setup: P 10,6 / D 9,7, bet 100, next card 5 | expected: 800 | actual: 800
+[PASS] T115 double: turn over -> DealerTurn | setup: P 10,6 / D 9,7, bet 100, next card 5 | expected: DealerTurn | actual: DealerTurn
+[PASS] T116 doubled hand settles with bet 200 | setup: P 10,6 / D 9,7, bet 100, next card 5 | expected: 200 | actual: 200
+[PASS] T117 doubleDown after a hit refused in PlayerTurn, nothing changes | setup: P 5,3 / D 9,7, bet 100; hit 2 | expected: false, PlayerTurn shoe=307 bank=900 pend=100 cards P3/D2 | actual: false, PlayerTurn shoe=307 bank=900 pend=100 cards P3/D2
+[PASS] T118 canDoubleDown false when unaffordable | setup: bankroll 150, P 5,6 / D 9,7, bet 100 (50 left) | expected: true | actual: true
+[PASS] T119 doubleDown unaffordable refused in PlayerTurn, nothing changes | setup: bankroll 150, P 5,6 / D 9,7, bet 100 (50 left) | expected: false, PlayerTurn shoe=308 bank=50 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=50 pend=100 cards P2/D2
+[PASS] T120 doubleDown with exactly enough accepted | setup: bankroll 200, P 5,6 / D 9,7, bet 100 (exactly 100 left), next 10 | expected: true | actual: true
+[PASS] T121 bankroll 0 after exact double | setup: bankroll 200, P 5,6 / D 9,7, bet 100 (exactly 100 left), next 10 | expected: 0 | actual: 0
+[PASS] T122 canSplit on 8,8 | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: true | actual: true
+[PASS] T123 split accepted | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: true | actual: true
+[PASS] T124 two hands after split | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 2 | actual: 2
+[PASS] T125 each split hand has 2 cards | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 22 | actual: 22
+[PASS] T126 each split hand bet 100 | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 200 | actual: 200
+[PASS] T127 bankroll 800 after split | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 800 | actual: 800
+[PASS] T128 currentBet 200 after split | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 200 | actual: 200
+[PASS] T129 active hand 0 after split | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 0 | actual: 0
+[PASS] T130 still PlayerTurn after split | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: PlayerTurn | actual: PlayerTurn
+[PASS] T131 second split (8,3 hand, split used) refused in PlayerTurn, nothing changes | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: false, PlayerTurn shoe=306 bank=800 pend=100 cards P4/D2 | actual: false, PlayerTurn shoe=306 bank=800 pend=100 cards P4/D2
+[PASS] T132 double allowed on fresh split hand (8,3) | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: true | actual: true
+[PASS] T133 hit hand 1 (8,3 + 8 = 19) | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: true | actual: true
+[PASS] T134 stand hand 1 | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: true | actual: true
+[PASS] T135 active hand moves to hand 2 | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 1 | actual: 1
+[PASS] T136 hand 1 untouched after moving on (19) | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 19 | actual: 19
+[PASS] T137 stand hand 2 | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: true | actual: true
+[PASS] T138 after both hands -> DealerTurn | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: DealerTurn | actual: DealerTurn
+[PASS] T139 two results after split | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 2 | actual: 2
+[PASS] T140 split round: 312 cards accounted after settle | setup: P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | expected: 312 | actual: 312
+[PASS] T141 resplit of 8,8 (only one split per round) refused in PlayerTurn, nothing changes | setup: P 8,8 / D 9,7, re-pair: split, next 8 to hand 1 | expected: false, PlayerTurn shoe=306 bank=800 pend=100 cards P4/D2 | actual: false, PlayerTurn shoe=306 bank=800 pend=100 cards P4/D2
+[PASS] T142 split K,Q (different ranks) refused in PlayerTurn, nothing changes | setup: P K,Q / D 9,7, bet 100 | expected: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2
+[PASS] T143 canSplit false when unaffordable | setup: bankroll 150, P 8,8 / D 9,7, bet 100 | expected: true | actual: true
+[PASS] T144 split unaffordable refused in PlayerTurn, nothing changes | setup: bankroll 150, P 8,8 / D 9,7, bet 100 | expected: false, PlayerTurn shoe=308 bank=50 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=308 bank=50 pend=100 cards P2/D2
+[PASS] T145 split after a hit (3 cards) refused in PlayerTurn, nothing changes | setup: P 8,8 / D 9,7, bet 100; hit 2 | expected: false, PlayerTurn shoe=307 bank=900 pend=100 cards P3/D2 | actual: false, PlayerTurn shoe=307 bank=900 pend=100 cards P3/D2
+[PASS] T146 split aces accepted | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: true | actual: true
+[PASS] T147 split aces: both hands finished | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: true | actual: true
+[PASS] T148 split aces: one card each (2 cards per hand) | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: 22 | actual: 22
+[PASS] T149 split aces: straight to DealerTurn | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: DealerTurn | actual: DealerTurn
+[PASS] T150 split aces: hit refused | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: true | actual: true
+[PASS] T151 split aces: A+K is not blackjack | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: true | actual: true
+[PASS] T152 split aces: A+K vs 17 is Win (1:1, not 3:2) | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: Win | actual: Win
+[PASS] T153 split aces: A+K net +100 | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: 100 | actual: 100
+[PASS] T154 split aces: A+5 (soft 16) vs 17 Lose net -100 | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: -100 | actual: -100
+[PASS] T155 split aces: bankroll 1000 (+100 -100) | setup: P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | expected: 1000 | actual: 1000
+[PASS] T156 placeBet accepted | setup: P 10,7 / D A,K, bet 100 | expected: true | actual: true
+[PASS] T157 dealer A-up blackjack: round ends at once (RoundOver) | setup: P 10,7 / D A,K, bet 100 | expected: RoundOver | actual: RoundOver
+[PASS] T158 dealerHadBlackjack true | setup: P 10,7 / D A,K, bet 100 | expected: true | actual: true
+[PASS] T159 hole revealed on dealer blackjack | setup: P 10,7 / D A,K, bet 100 | expected: true | actual: true
+[PASS] T160 player loses 100 | setup: P 10,7 / D A,K, bet 100 | expected: -100 | actual: -100
+[PASS] T161 outcome Lose | setup: P 10,7 / D A,K, bet 100 | expected: Lose | actual: Lose
+[PASS] T162 no player action possible | setup: P 10,7 / D A,K, bet 100 | expected: true | actual: true
+[PASS] T163 player still has 2 cards | setup: P 10,7 / D A,K, bet 100 | expected: 2 | actual: 2
+[PASS] T164 dealer 10-up blackjack: RoundOver | setup: P 9,9 / D K,A, bet 100 | expected: RoundOver | actual: RoundOver
+[PASS] T165 split refused after peek blackjack | setup: P 9,9 / D K,A, bet 100 | expected: true | actual: true
+[PASS] T166 bankroll 900 | setup: P 9,9 / D K,A, bet 100 | expected: 900 | actual: 900
+[PASS] T167 dealer A-up without blackjack: PlayerTurn | setup: P 10,7 / D A,9, bet 100 | expected: PlayerTurn | actual: PlayerTurn
+[PASS] T168 hole still hidden (silent peek) | setup: P 10,7 / D A,9, bet 100 | expected: true | actual: true
+[PASS] T169 dealerHadBlackjack false | setup: P 10,7 / D A,9, bet 100 | expected: true | actual: true
+[PASS] T170 both blackjack: RoundOver | setup: P A,K / D A,Q, bet 100 | expected: RoundOver | actual: RoundOver
+[PASS] T171 both blackjack: Push | setup: P A,K / D A,Q, bet 100 | expected: Push | actual: Push
+[PASS] T172 both blackjack: bankroll 1000 | setup: P A,K / D A,Q, bet 100 | expected: 1000 | actual: 1000
+[PASS] T173 player natural: RoundOver at once | setup: P A,K / D 9,7, bet 100 | expected: RoundOver | actual: RoundOver
+[PASS] T174 player natural: Blackjack | setup: P A,K / D 9,7, bet 100 | expected: Blackjack | actual: Blackjack
+[PASS] T175 player natural: net +150 (3:2) | setup: P A,K / D 9,7, bet 100 | expected: 150 | actual: 150
+[PASS] T176 player natural: bankroll 1150 | setup: P A,K / D 9,7, bet 100 | expected: 1150 | actual: 1150
+[PASS] T177 player natural: dealer drew nothing | setup: P A,K / D 9,7, bet 100 | expected: 2 | actual: 2
+[PASS] T178 blackjack on 15 pays 22 (3:2 rounded down) | setup: P A,J / D 9,7, bet 15 | expected: 22 | actual: 22
+[PASS] T179 bankroll 1022 | setup: P A,J / D 9,7, bet 15 | expected: 1022 | actual: 1022
+[PASS] T180 hole hidden at start of DealerTurn | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: true | actual: true
+[PASS] T181 step 1 flips the hole card | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: true | actual: true
+[PASS] T182 step 1 draws nothing (2 cards) | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: 2 | actual: 2
+[PASS] T183 step 2 draws one card (3 cards, total 9) | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: 309 | actual: 309
+[PASS] T184 still DealerTurn after step 2 | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: DealerTurn | actual: DealerTurn
+[PASS] T185 step 3 draws one card (4 cards, total 14) | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: 414 | actual: 414
+[PASS] T186 step 4 draws one card (5 cards, total 20) | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: 520 | actual: 520
+[PASS] T187 still DealerTurn at 20 until the settle step | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: DealerTurn | actual: DealerTurn
+[PASS] T188 step 5 settles: RoundOver, no extra card | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: 51 | actual: 51
+[PASS] T189 19 vs 20: Lose | setup: P 10,9 / D 2,3; stand; dealer draws 4,5,6 | expected: Lose | actual: Lose
+[PASS] T190 hard 17: dealer stands (2 cards) | setup: P 10,9 / D 10,7; stand | expected: 2 | actual: 2
+[PASS] T191 hard 17: flip + settle = 2 steps | setup: P 10,9 / D 10,7; stand | expected: 2 | actual: 2
+[PASS] T192 A-up 6-hole: PlayerTurn | setup: P 10,9 / D A,6 (soft 17, no BJ); stand | expected: PlayerTurn | actual: PlayerTurn
+[PASS] T193 soft 17 (A,6): dealer stands, 2 cards | setup: P 10,9 / D A,6 (soft 17, no BJ); stand | expected: 2 | actual: 2
+[PASS] T194 19 vs soft 17: Win | setup: P 10,9 / D A,6 (soft 17, no BJ); stand | expected: Win | actual: Win
+[PASS] T195 drawn soft 17 (2,4,A): dealer stands at 3 cards | setup: P 10,9 / D 2,4; stand; dealer draws A (soft 17), then 10 available | expected: 3 | actual: 3
+[PASS] T196 dealer total 17 soft | setup: P 10,9 / D 2,4; stand; dealer draws A (soft 17), then 10 available | expected: true | actual: true
+[PASS] T197 dealer 16 must hit: 21 with 3 cards | setup: P 10,9 / D 10,6; stand; dealer draws 5 | expected: 321 | actual: 321
+[PASS] T198 player bust -> DealerTurn automatically | setup: P 10,6 / D 5,6; hit 10 (bust) | expected: DealerTurn | actual: DealerTurn
+[PASS] T199 all hands bust: dealer draws no card (2 cards at 11) | setup: P 10,6 / D 5,6; hit 10 (bust) | expected: 2 | actual: 2
+[PASS] T200 all hands bust: shoe unchanged during dealer turn | setup: P 10,6 / D 5,6; hit 10 (bust) | expected: 307 | actual: 307
+[PASS] T201 all hands bust: hole still flipped | setup: P 10,6 / D 5,6; hit 10 (bust) | expected: true | actual: true
+[PASS] T202 all hands bust: outcome Bust | setup: P 10,6 / D 5,6; hit 10 (bust) | expected: Bust | actual: Bust
+[PASS] T203 all hands bust: flip + settle = 2 steps | setup: P 10,6 / D 5,6; hit 10 (bust) | expected: 2 | actual: 2
+[PASS] T204 split hand 1 bust moves to hand 2 | setup: P 8,8 / D 5,6; split; 6,6; hit 10 each (both bust) | expected: 1 | actual: 1
+[PASS] T205 both split hands bust -> DealerTurn | setup: P 8,8 / D 5,6; split; 6,6; hit 10 each (both bust) | expected: DealerTurn | actual: DealerTurn
+[PASS] T206 both split hands bust: dealer draws nothing | setup: P 8,8 / D 5,6; split; 6,6; hit 10 each (both bust) | expected: 2 | actual: 2
+[PASS] T207 both split hands bust: net -200 | setup: P 8,8 / D 5,6; split; 6,6; hit 10 each (both bust) | expected: -200 | actual: -200
+[PASS] T208 one split hand alive: dealer draws (3 cards, 21) | setup: P 8,8 / D 5,6; split; 6,6; hit 10 on hand 1 (bust), stand hand 2; dealer draws 10 | expected: 321 | actual: 321
+[PASS] T209 hand at 21 stands automatically -> DealerTurn | setup: P 10,6 / D 9,7; hit 5 -> 21 | expected: DealerTurn | actual: DealerTurn
+[PASS] T210 Betting: hole not revealed (no cards) | setup: P 2,3 / D 9,7; hit 2, hit 3 | expected: true | actual: true
+[PASS] T211 PlayerTurn after deal: hole hidden | setup: P 2,3 / D 9,7; hit 2, hit 3 | expected: true | actual: true
+[PASS] T212 PlayerTurn after hit 1: hole hidden | setup: P 2,3 / D 9,7; hit 2, hit 3 | expected: true | actual: true
+[PASS] T213 PlayerTurn after hit 2: hole hidden | setup: P 2,3 / D 9,7; hit 2, hit 3 | expected: true | actual: true
+[PASS] T214 DealerTurn before first step: hole hidden | setup: P 2,3 / D 9,7; hit 2, hit 3 | expected: true | actual: true
+[PASS] T215 after first dealerStep: revealed | setup: P 2,3 / D 9,7; hit 2, hit 3 | expected: true | actual: true
+[PASS] T216 RoundOver: revealed | setup: P 2,3 / D 9,7; hit 2, hit 3 | expected: true | actual: true
+[PASS] T217 next Betting: hidden again | setup: P 2,3 / D 9,7; hit 2, hit 3 | expected: true | actual: true
+[PASS] T218 next round PlayerTurn: hidden | setup: P 2,3 / D 9,7; hit 2, hit 3 | expected: true | actual: true
+[PASS] T219 double on split hand 1 moves to hand 2 | setup: P 8,8 / D 9,7; split; 2,3; double hand 1 (draw 10) | expected: 1 | actual: 1
+[PASS] T220 split + double, hand 2 still to play: hole hidden | setup: P 8,8 / D 9,7; split; 2,3; double hand 1 (draw 10) | expected: true | actual: true
+[PASS] T221 payout: Win 1:1 (19 vs 17) | setup: stack 4 cards, bet 100, actions 'S' | expected: Win net 100 bank 1100 | actual: Win net 100 bank 1100
+[PASS] T222 payout: Lose (17 vs 19) | setup: stack 4 cards, bet 100, actions 'S' | expected: Lose net -100 bank 900 | actual: Lose net -100 bank 900
+[PASS] T223 payout: Push (18 vs 18) | setup: stack 4 cards, bet 100, actions 'S' | expected: Push net 0 bank 1000 | actual: Push net 0 bank 1000
+[PASS] T224 payout: DealerBust 1:1 (12 vs 10,6,10) | setup: stack 5 cards, bet 100, actions 'S' | expected: DealerBust net 100 bank 1100 | actual: DealerBust net 100 bank 1100
+[PASS] T225 payout: Bust (10,6,10) | setup: stack 5 cards, bet 100, actions 'H' | expected: Bust net -100 bank 900 | actual: Bust net -100 bank 900
+[PASS] T226 payout: Blackjack 3:2 (A,K vs 10,7) | setup: stack 4 cards, bet 100, actions '' | expected: Blackjack net 150 bank 1150 | actual: Blackjack net 150 bank 1150
+[PASS] T227 payout: Blackjack 3:2 on odd bet 25 -> +37 | setup: stack 4 cards, bet 25, actions '' | expected: Blackjack net 37 bank 1037 | actual: Blackjack net 37 bank 1037
+[PASS] T228 payout: Dealer blackjack beats 20 (peek) | setup: stack 4 cards, bet 100, actions '' | expected: Lose net -100 bank 900 | actual: Lose net -100 bank 900
+[PASS] T229 payout: Both blackjack push | setup: stack 4 cards, bet 100, actions '' | expected: Push net 0 bank 1000 | actual: Push net 0 bank 1000
+[PASS] T230 payout: Double win (11 + 10 vs 18) +200 | setup: stack 5 cards, bet 100, actions 'D' | expected: Win net 200 bank 1200 | actual: Win net 200 bank 1200
+[PASS] T231 payout: Double lose (11 + 2 vs 18) -200 | setup: stack 5 cards, bet 100, actions 'D' | expected: Lose net -200 bank 800 | actual: Lose net -200 bank 800
+[PASS] T232 payout: Double vs dealer bust +200 | setup: stack 6 cards, bet 100, actions 'D' | expected: DealerBust net 200 bank 1200 | actual: DealerBust net 200 bank 1200
+[PASS] T233 payout: Three-card 21 vs dealer three-card 21 push | setup: stack 6 cards, bet 100, actions 'H' | expected: Push net 0 bank 1000 | actual: Push net 0 bank 1000
+[PASS] T234 payout: Player bust loses even if dealer would bust | setup: stack 6 cards, bet 100, actions 'H' | expected: Bust net -100 bank 900 | actual: Bust net -100 bank 900
+[PASS] T235 payout: Split: hand1 19 Win, hand2 15 Lose vs 18 -> net 0 | setup: stack 6 cards, bet 100, actions 'PSS' | expected: Win net 0 bank 1000 | actual: Win net 0 bank 1000
+[PASS] T236 payout: Split: both win vs dealer bust +200 | setup: stack 7 cards, bet 100, actions 'PSS' | expected: DealerBust net 200 bank 1200 | actual: DealerBust net 200 bank 1200
+[PASS] T237 payout: Split 10s: 10+A = 21 is Win (not blackjack) +100 each | setup: stack 6 cards, bet 100, actions 'P' | expected: Win net 200 bank 1200 | actual: Win net 200 bank 1200
+[PASS] T238 after first 500 loss: Betting with 500 | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: Betting 500 | actual: Betting 500
+[PASS] T239 bankroll 0 after second loss | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: 0 | actual: 0
+[PASS] T240 bankroll 0 -> GameOver | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: GameOver | actual: GameOver
+[PASS] T241 GameOver: 312 cards, all in the shoe | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: 312 | actual: 312
+[PASS] T242 GameOver: pending bet 0 | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: 0 | actual: 0
+[PASS] T243 Play Again accepted | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: true | actual: true
+[PASS] T244 Play Again resets bankroll to 1000 | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: 1000 | actual: 1000
+[PASS] T245 Play Again -> Betting, pending 0 | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: Betting 0 | actual: Betting 0
+[PASS] T246 Play Again keeps 312 cards | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: 312 | actual: 312
+[PASS] T247 Play Again: can bet again | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: true | actual: true
+[PASS] T248 second playAgain mid-round refused in PlayerTurn, nothing changes | setup: default table; lose 500 twice (P 10,7 / D 10,9 x2) | expected: false, PlayerTurn shoe=300 bank=900 pend=100 cards P2/D2 | actual: false, PlayerTurn shoe=300 bank=900 pend=100 cards P2/D2
+[PASS] T249 bankroll 9 (< 10) -> GameOver | setup: bankroll 19; bet 10 lose -> 9 | expected: GameOver | actual: GameOver
+[PASS] T250 Play Again resets to starting bankroll 19 | setup: bankroll 19; bet 10 lose -> 9 | expected: true | actual: true
+[PASS] T251 bankroll exactly 10 -> Betting (not game over) | setup: bankroll 20; bet 10 lose -> 10 | expected: Betting | actual: Betting
+[PASS] T252 re-offered bet 10 | setup: bankroll 20; bet 10 lose -> 10 | expected: 10 | actual: 10
+[PASS] T253 bankroll 5 at start -> GameOver immediately | setup: table constructed with bankroll 5 | expected: GameOver | actual: GameOver
+[PASS] T254 playAgain when starting bankroll < 10 refused in GameOver, nothing changes | setup: table constructed with bankroll 5 | expected: false, GameOver shoe=312 bank=5 pend=0 cards P0/D0 | actual: false, GameOver shoe=312 bank=5 pend=0 cards P0/D0
+[PASS] T255 300 rounds played | setup: seed 11; 300 rounds bet 10 + stand | expected: 300 | actual: 300
+[PASS] T256 reshuffle happened at least 3 times | setup: seed 11; 300 rounds bet 10 + stand | expected: true | actual: true
+[PASS] T257 draw pile never grows during a round | setup: seed 11; 300 rounds bet 10 + stand | expected: 0 | actual: 0
+[PASS] T258 reshuffle flag never set during a round | setup: seed 11; 300 rounds bet 10 + stand | expected: 0 | actual: 0
+[PASS] T259 after every reshuffle all 312 cards are in the draw pile | setup: seed 11; 300 rounds bet 10 + stand | expected: 0 | actual: 0
+[PASS] T260 reshuffle flag cleared by the next deal | setup: seed 11; 300 rounds bet 10 + stand | expected: 0 | actual: 0
+[PASS] T261 shoe never ran far past 75% (no mid-round reshuffle needed) | setup: seed 11; 300 rounds bet 10 + stand | expected: true | actual: true
+[PASS] T262 75% dealt while still in RoundOver: no reshuffle yet | setup: seed 12; deal until 234 dealt, check flag only at nextRound | expected: true | actual: true
+[PASS] T263 nextRound reshuffles: flag set, 312 in draw pile | setup: seed 12; deal until 234 dealt, check flag only at nextRound | expected: true | actual: true
+[PASS] T264 fuzz seed 101: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 101, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 83324, accepted 12598, refused 70726, splits 30, doubles 518, reshuffles 44, game overs 80
+[PASS] T265 fuzz seed 202: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 202, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 82735, accepted 12465, refused 70270, splits 38, doubles 586, reshuffles 45, game overs 58
+[PASS] T266 fuzz seed 303: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 303, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 88231, accepted 12554, refused 75677, splits 38, doubles 538, reshuffles 45, game overs 74
+[PASS] T267 fuzz seed 404: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 404, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 82555, accepted 12491, refused 70064, splits 31, doubles 508, reshuffles 44, game overs 71
+[PASS] T268 fuzz seed 505: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | setup: seed 505, 2000 rounds, random legal+illegal actions | expected: 2000 rounds, 0 violations | actual: 2000 rounds, 0 violations; actions 82443, accepted 12516, refused 69927, splits 28, doubles 557, reshuffles 44, game overs 63
+[PASS] T269 fuzz total rounds | setup: sum of the 5 fuzz seeds | expected: 10000 | actual: 10000
+[PASS] T270 fuzz exercised splits, doubles, reshuffles and game overs | setup: sum of the 5 fuzz seeds | expected: true | actual: true
+  fuzz totals: 419288 actions, 356664 refused with no change, 165 splits, 2707 doubles, 222 reshuffles, 346 game overs
+
+SUMMARY: 270 passed, 0 failed, 270 total

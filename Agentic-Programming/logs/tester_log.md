@@ -574,3 +574,426 @@ Leading zeros (B31, seed 1, input `0000000050`):
   Dealer : [4H] [?]                    (showing 4)
   You    : [JD] [KC]                   (20)   bet 50
 ```
+
+---
+
+# Phase 2: GUI
+
+Input: "Graphical Version (Phase 2)" section of `DevelopmentDoc.md` and the "Phase 2: GUI" section
+of `logs/developer_log.md`. New code under test: `src/Rules.*`, `src/BlackjackTable.*`,
+`Dealer::mustHit()/drawStep()`, `gui/*`. `src/` and `gui/` were not edited. Nothing committed.
+
+## Summary (Phase 2)
+
+| Suite | Passed | Failed | Total |
+|---|---|---|---|
+| Builds (console, GUI, unit-test binary, table-test binary; all `-Wall -Wextra`) | 4 | 0 | 4 |
+| Regression: existing unit suite `tests/test_blackjack.cpp` (U001-U265) | 265 | 0 | 265 |
+| Regression: black-box runs `tests/blackbox.sh` (B01-B36) | 36 | 0 | 36 |
+| New: `BlackjackTable` unit tests `tests/test_table.cpp` (T001-T270) | 270 | 0 | 270 |
+| New: GUI runs (3 autoplay + 10 bad-argument cases, G01-G13) | 13 | 0 | 13 |
+| **Total** | **588** | **0** | **588** |
+
+**No failures.** No regressions after the Rules/Dealer refactor.
+Manual visual checks (appearance, layout, colours, card faces, button look, banners, F12
+screenshot quality) are **left to the human programmer in the loop**; the tests here check the
+model and the autoplay invariants, not how the screen looks.
+
+## Build (Phase 2)
+
+Toolchain: MSYS2 ucrt64 `g++.exe (Rev5, Built by MSYS2 project) 16.1.0`, `PATH=/c/msys64/ucrt64/bin:$PATH`.
+
+| ID | Command | Result |
+|---|---|---|
+| BLD-P2-1 | `g++ -std=c++17 -Wall -Wextra -o blackjack src/*.cpp` | Compile clean, **link failed: `cannot open output file blackjack.exe: Permission denied`**. A `blackjack.exe` process (PID 14020, the user's, not started by the Tester) is still running and locks the file. Not killed. Environment issue, not a code failure. |
+| BLD-P2-1b | `g++ -std=c++17 -Wall -Wextra -o tests/blackjack_console src/*.cpp` | PASS - exit 0, zero warnings. This build is the one the black-box suite ran against. |
+| BLD-P2-2 | `g++ -std=c++17 -Wall -Wextra -Isrc -o blackjack_gui gui/*.cpp src/Card.cpp src/Shoe.cpp src/Hand.cpp src/Participant.cpp src/Bettor.cpp src/Player.cpp src/Dealer.cpp src/Rules.cpp src/BlackjackTable.cpp -lraylib -lopengl32 -lgdi32 -lwinmm` | PASS - exit 0, zero warnings |
+| BLD-P2-3 | `g++ -std=c++17 -Wall -Wextra -Isrc -o tests/run_tests tests/test_blackjack.cpp <src/*.cpp except main.cpp>` | PASS - exit 0, zero warnings |
+| BLD-P2-4 | `g++ -std=c++17 -Wall -Wextra -Isrc -o tests/run_table_tests tests/test_table.cpp src/Card.cpp src/Shoe.cpp src/Hand.cpp src/Participant.cpp src/Bettor.cpp src/Player.cpp src/Dealer.cpp src/Rules.cpp src/BlackjackTable.cpp` (no raylib) | PASS - exit 0, zero warnings |
+
+Windows Application Control did not block any of the fresh executables. Nothing was bypassed.
+
+## Regression rerun
+
+| Suite | Command | Result |
+|---|---|---|
+| Unit | `./tests/run_tests > tests/unit_output.txt` | **265 passed, 0 failed, 265 total** (exit 0). Same count and IDs as iteration 2; `Game::evaluate/payout` forwarding to `Rules` and `Dealer::playTurn` via `drawStep` changed no result. |
+| Black-box | `BLACKJACK_EXE=./tests/blackjack_console.exe bash tests/blackbox.sh > tests/blackbox_output.txt` | **36 passed, 0 failed, 36 total**. B29: 767 bet prompts, 15 reshuffles, no negative bankroll. B30: 35 rounds, 9 doubles. |
+
+Test-script change: `tests/blackbox.sh` now reads the executable from `BLACKJACK_EXE`
+(default `./blackjack.exe`, so the old command still works), so it can be pointed at another
+build while `blackjack.exe` is locked. No case was changed.
+`tests/blackbox_out/B23/B26/B27/B30.txt` differ from the committed copies only because those
+runs use a random shuffle or random input by design.
+
+## New `BlackjackTable` unit tests (`tests/test_table.cpp`, T001-T270)
+
+**How the shoe is stacked:** `BlackjackTable` owns its `Shoe` privately and has no test hook
+for it (unlike `Game::shoe()` in the console version). To use the existing `Shoe::stackTop()`
+without editing `src/`, the test reaches the private `shoe_` member through the standard
+"explicit template instantiation ignores access checks" idiom (`ShoeAccess` block at the top of
+the file; standard C++, no `#define private public`). Deal order is player, dealer up, player,
+dealer hole, then later draws in order. Notation in "setup": `P 10,7 / D 9,8` = player gets
+10 and 7, dealer up 9, hole 8.
+*Suggestion for the Developer (not a failure):* a `Shoe& shoeForTesting()` or a constructor
+taking a `Shoe` would make this hack unnecessary.
+
+**"refused ... nothing changes" tests** take a snapshot of everything observable before and
+after the call (state, draw pile, discard pile, bankroll, pending bet, current bet, every
+player card, dealer cards, hand count, active hand, hole flag, results, round net). They pass
+only if the action returned `false` **and** the snapshot is identical.
+
+**Fuzz tests (T264-T270):** 5 seeds x 2000 rounds = **10,000 rounds, 419,288 random actions**
+(every action of the API, including random `placeBet` / `addChips` amounts from -20 to 700, so
+most calls are illegal). 356,664 calls were refused with no change; 165 splits, 2,707 doubles,
+222 reshuffles and 346 game overs (each followed by Play Again) were exercised. After **every**
+action the test checks: 312 cards accounted (and shoe + hands raw count = 312); bankroll >= 0;
+`can...()` agrees with what the action returned; a refused action changed nothing; only legal
+state transitions (`Betting -> PlayerTurn | RoundOver`, `PlayerTurn -> DealerTurn`,
+`DealerTurn -> RoundOver`, `RoundOver -> Betting | GameOver`, `GameOver -> Betting`); hole card
+not revealed in Betting or PlayerTurn; chips conserved mid-round (bankroll + bets on table =
+bankroll at round start). At each RoundOver: bankroll = start + `roundNet()`, each result's net
+= `Rules::payout - bet`, result bets = stake, hole revealed, dealer >= 17 unless all hands bust
+or a natural/peek ended the round, dealer drew nothing when all hands bust, dealer never drew a
+card while already at >= 17 (hard or soft). At each `nextRound`: all 312 cards back in the shoe,
+and a reshuffle leaves all 312 in the draw pile. GameOver only with bankroll < 10; Play Again
+resets to 1000.
+
+| ID | Description | Setup | Expected | Actual | Result |
+|---|---|---|---|---|---|
+| T001 | new table starts in Betting | new table, seed 1 | Betting | Betting | PASS |
+| T002 | new table bankroll 1000 | new table, seed 1 | 1000 | 1000 | PASS |
+| T003 | new table pending bet 0 | new table, seed 1 | 0 | 0 | PASS |
+| T004 | new table 312 cards in shoe | new table, seed 1 | 312 | 312 | PASS |
+| T005 | new table totalCardsAccounted 312 | new table, seed 1 | 312 | 312 | PASS |
+| T006 | placeBet(100) accepted | stack P 10,8 / D 9,8; bet 100; stand | true | true | PASS |
+| T007 | Betting -> PlayerTurn after the deal | stack P 10,8 / D 9,8; bet 100; stand | PlayerTurn | PlayerTurn | PASS |
+| T008 | bet taken: bankroll 900 | stack P 10,8 / D 9,8; bet 100; stand | 900 | 900 | PASS |
+| T009 | currentBet 100 during PlayerTurn | stack P 10,8 / D 9,8; bet 100; stand | 100 | 100 | PASS |
+| T010 | player 2 cards, dealer 2 cards | stack P 10,8 / D 9,8; bet 100; stand | 22 | 22 | PASS |
+| T011 | shoe 308 after initial deal | stack P 10,8 / D 9,8; bet 100; stand | 308 | 308 | PASS |
+| T012 | 312 accounted during PlayerTurn | stack P 10,8 / D 9,8; bet 100; stand | 312 | 312 | PASS |
+| T013 | stand accepted | stack P 10,8 / D 9,8; bet 100; stand | true | true | PASS |
+| T014 | PlayerTurn -> DealerTurn after stand | stack P 10,8 / D 9,8; bet 100; stand | DealerTurn | DealerTurn | PASS |
+| T015 | dealerStep 1 accepted (flip) | stack P 10,8 / D 9,8; bet 100; stand | true | true | PASS |
+| T016 | still DealerTurn after flip | stack P 10,8 / D 9,8; bet 100; stand | DealerTurn | DealerTurn | PASS |
+| T017 | dealerStep 2 accepted (dealer 17 settles) | stack P 10,8 / D 9,8; bet 100; stand | true | true | PASS |
+| T018 | DealerTurn -> RoundOver | stack P 10,8 / D 9,8; bet 100; stand | RoundOver | RoundOver | PASS |
+| T019 | one result, Win | stack P 10,8 / D 9,8; bet 100; stand | Win | Win | PASS |
+| T020 | bankroll 1100 after 18 vs 17 | stack P 10,8 / D 9,8; bet 100; stand | 1100 | 1100 | PASS |
+| T021 | roundNet +100 | stack P 10,8 / D 9,8; bet 100; stand | 100 | 100 | PASS |
+| T022 | nextRound accepted | stack P 10,8 / D 9,8; bet 100; stand | true | true | PASS |
+| T023 | RoundOver -> Betting | stack P 10,8 / D 9,8; bet 100; stand | Betting | Betting | PASS |
+| T024 | all 312 cards back in shoe (draw+discard) | stack P 10,8 / D 9,8; bet 100; stand | 312 | 312 | PASS |
+| T025 | hands empty after nextRound | stack P 10,8 / D 9,8; bet 100; stand | 0 | 0 | PASS |
+| T026 | previous bet 100 re-offered as pending | stack P 10,8 / D 9,8; bet 100; stand | 100 | 100 | PASS |
+| T027 | results cleared after nextRound | stack P 10,8 / D 9,8; bet 100; stand | 0 | 0 | PASS |
+| T028 | lost all-in: bankroll 0 in RoundOver | bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | 0 | 0 | PASS |
+| T029 | nextRound accepted | bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | true | true | PASS |
+| T030 | RoundOver -> GameOver when bankroll < 10 | bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | GameOver | GameOver | PASS |
+| T031 | playAgain accepted | bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | true | true | PASS |
+| T032 | GameOver -> Betting after Play Again | bankroll 100, stack P 10,7 / D 10,9; bet 100; stand | Betting | Betting | PASS |
+| T033 | hit refused in Betting, nothing changes | new table (Betting), pending 0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T034 | stand refused in Betting, nothing changes | new table (Betting), pending 0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T035 | doubleDown refused in Betting, nothing changes | new table (Betting), pending 0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T036 | split refused in Betting, nothing changes | new table (Betting), pending 0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T037 | dealerStep refused in Betting, nothing changes | new table (Betting), pending 0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T038 | nextRound refused in Betting, nothing changes | new table (Betting), pending 0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T039 | playAgain refused in Betting, nothing changes | new table (Betting), pending 0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T040 | deal with pending 0 refused in Betting, nothing changes | new table (Betting), pending 0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T041 | clearBet with pending 0 refused in Betting, nothing changes | new table (Betting), pending 0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T042 | can* queries all false in Betting | new table (Betting), pending 0 | true | true | PASS |
+| T043 | placeBet(100) refused in PlayerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T044 | addChips(10) refused in PlayerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T045 | clearBet refused in PlayerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T046 | deal refused in PlayerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T047 | dealerStep refused in PlayerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T048 | nextRound refused in PlayerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T049 | playAgain refused in PlayerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T050 | split on 10,6 (not a pair) refused in PlayerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T051 | canAddChips/canDeal/canClearBet false in PlayerTurn | stack P 10,6 / D 9,7; bet 100 (PlayerTurn) | true | true | PASS |
+| T052 | hit refused in DealerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T053 | stand refused in DealerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T054 | doubleDown refused in DealerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T055 | split refused in DealerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T056 | placeBet(50) refused in DealerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T057 | addChips(25) refused in DealerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T058 | nextRound refused in DealerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T059 | playAgain refused in DealerTurn, nothing changes | stack P 10,6 / D 9,7; bet 100; stand (DealerTurn, hole hidden) | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, DealerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T060 | hit refused in RoundOver, nothing changes | stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | PASS |
+| T061 | stand refused in RoundOver, nothing changes | stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | PASS |
+| T062 | doubleDown refused in RoundOver, nothing changes | stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | PASS |
+| T063 | split refused in RoundOver, nothing changes | stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | PASS |
+| T064 | dealerStep refused in RoundOver, nothing changes | stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | PASS |
+| T065 | placeBet(100) refused in RoundOver, nothing changes | stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | PASS |
+| T066 | addChips(10) refused in RoundOver, nothing changes | stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | PASS |
+| T067 | deal refused in RoundOver, nothing changes | stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | PASS |
+| T068 | playAgain refused in RoundOver, nothing changes | stack P 10,8 / D 9,8; bet 100; stand; dealer done (RoundOver) | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | false, RoundOver shoe=308 bank=1100 pend=100 cards P2/D2 | PASS |
+| T069 | placeBet(10) refused in GameOver, nothing changes | bankroll 100, lose 100 -> nextRound (GameOver) | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | PASS |
+| T070 | addChips(10) refused in GameOver, nothing changes | bankroll 100, lose 100 -> nextRound (GameOver) | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | PASS |
+| T071 | deal refused in GameOver, nothing changes | bankroll 100, lose 100 -> nextRound (GameOver) | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | PASS |
+| T072 | hit refused in GameOver, nothing changes | bankroll 100, lose 100 -> nextRound (GameOver) | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | PASS |
+| T073 | stand refused in GameOver, nothing changes | bankroll 100, lose 100 -> nextRound (GameOver) | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | PASS |
+| T074 | dealerStep refused in GameOver, nothing changes | bankroll 100, lose 100 -> nextRound (GameOver) | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | PASS |
+| T075 | nextRound refused in GameOver, nothing changes | bankroll 100, lose 100 -> nextRound (GameOver) | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | false, GameOver shoe=308 bank=0 pend=0 cards P0/D0 | PASS |
+| T076 | placeBet(9) refused in Betting, nothing changes | new table, bankroll 1000 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T077 | placeBet(0) refused in Betting, nothing changes | new table, bankroll 1000 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T078 | placeBet(-50) refused in Betting, nothing changes | new table, bankroll 1000 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T079 | placeBet(501) refused in Betting, nothing changes | new table, bankroll 1000 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T080 | maxBet = 500 with bankroll 1000 | new table, bankroll 1000 | 500 | 500 | PASS |
+| T081 | addChips(0) refused in Betting, nothing changes | new table, bankroll 1000 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T082 | addChips(-10) refused in Betting, nothing changes | new table, bankroll 1000 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T083 | addChips(501) refused in Betting, nothing changes | new table, bankroll 1000 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=0 cards P0/D0 | PASS |
+| T084 | addChips(500) accepted | new table, bankroll 1000 | true | true | PASS |
+| T085 | addChips(10) above 500 refused in Betting, nothing changes | new table, bankroll 1000 | false, Betting shoe=312 bank=1000 pend=500 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=500 cards P0/D0 | PASS |
+| T086 | pending stays 500 | new table, bankroll 1000 | 500 | 500 | PASS |
+| T087 | clearBet accepted | new table, bankroll 1000 | true | true | PASS |
+| T088 | pending 0 after clear | new table, bankroll 1000 | 0 | 0 | PASS |
+| T089 | pending 5: canDeal false (below 10) | new table, bankroll 1000 | true | true | PASS |
+| T090 | deal with pending 5 refused in Betting, nothing changes | new table, bankroll 1000 | false, Betting shoe=312 bank=1000 pend=5 cards P0/D0 | false, Betting shoe=312 bank=1000 pend=5 cards P0/D0 | PASS |
+| T091 | pending 10: canDeal true | new table, bankroll 1000 | true | true | PASS |
+| T092 | placeBet(10) accepted (minimum) | fresh table; placeBet(10) | true | true | PASS |
+| T093 | bankroll 990 after bet 10 | fresh table; placeBet(10) | 990 | 990 | PASS |
+| T094 | placeBet(500) accepted (maximum) | fresh table; placeBet(500) | true | true | PASS |
+| T095 | bankroll 500 after bet 500 | fresh table; placeBet(500) | 500 | 500 | PASS |
+| T096 | five +100 chips accepted | fresh table; chips 100+100+100+100+100 then deal | true | true | PASS |
+| T097 | deal() accepted with pending 500 | fresh table; chips 100+100+100+100+100 then deal | true | true | PASS |
+| T098 | deal() takes the pending bet: bankroll 500 | fresh table; chips 100+100+100+100+100 then deal | 500 | 500 | PASS |
+| T099 | deal() leaves Betting | fresh table; chips 100+100+100+100+100 then deal | true | true | PASS |
+| T100 | maxBet = bankroll 250 | bankroll 250 | 250 | 250 | PASS |
+| T101 | placeBet(251) above bankroll refused in Betting, nothing changes | bankroll 250 | false, Betting shoe=312 bank=250 pend=0 cards P0/D0 | false, Betting shoe=312 bank=250 pend=0 cards P0/D0 | PASS |
+| T102 | addChips(100) to 300 > bankroll refused in Betting, nothing changes | bankroll 250 | false, Betting shoe=312 bank=250 pend=200 cards P0/D0 | false, Betting shoe=312 bank=250 pend=200 cards P0/D0 | PASS |
+| T103 | addChips(25) to 225 accepted | bankroll 250 | true | true | PASS |
+| T104 | addChips(25) to 250 accepted | bankroll 250 | true | true | PASS |
+| T105 | addChips(10) to 260 > bankroll refused in Betting, nothing changes | bankroll 250 | false, Betting shoe=312 bank=250 pend=250 cards P0/D0 | false, Betting shoe=312 bank=250 pend=250 cards P0/D0 | PASS |
+| T106 | deal of the whole 250 bankroll accepted | bankroll 250 | true | true | PASS |
+| T107 | bankroll 0 after betting it all | bankroll 250 | 0 | 0 | PASS |
+| T108 | re-offered bet reduced to bankroll 200 | bankroll 500, bet 300, lose (P 10,7 / D 10,9) | 200 | 200 | PASS |
+| T109 | re-offered bet is dealable | bankroll 500, bet 300, lose (P 10,7 / D 10,9) | true | true | PASS |
+| T110 | canDoubleDown on first two cards | P 10,6 / D 9,7, bet 100, next card 5 | true | true | PASS |
+| T111 | doubleDown accepted | P 10,6 / D 9,7, bet 100, next card 5 | true | true | PASS |
+| T112 | double: exactly one card drawn (3 cards) | P 10,6 / D 9,7, bet 100, next card 5 | 3 | 3 | PASS |
+| T113 | double: bet 200 | P 10,6 / D 9,7, bet 100, next card 5 | 200 | 200 | PASS |
+| T114 | double: bankroll 800 | P 10,6 / D 9,7, bet 100, next card 5 | 800 | 800 | PASS |
+| T115 | double: turn over -> DealerTurn | P 10,6 / D 9,7, bet 100, next card 5 | DealerTurn | DealerTurn | PASS |
+| T116 | doubled hand settles with bet 200 | P 10,6 / D 9,7, bet 100, next card 5 | 200 | 200 | PASS |
+| T117 | doubleDown after a hit refused in PlayerTurn, nothing changes | P 5,3 / D 9,7, bet 100; hit 2 | false, PlayerTurn shoe=307 bank=900 pend=100 cards P3/D2 | false, PlayerTurn shoe=307 bank=900 pend=100 cards P3/D2 | PASS |
+| T118 | canDoubleDown false when unaffordable | bankroll 150, P 5,6 / D 9,7, bet 100 (50 left) | true | true | PASS |
+| T119 | doubleDown unaffordable refused in PlayerTurn, nothing changes | bankroll 150, P 5,6 / D 9,7, bet 100 (50 left) | false, PlayerTurn shoe=308 bank=50 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=50 pend=100 cards P2/D2 | PASS |
+| T120 | doubleDown with exactly enough accepted | bankroll 200, P 5,6 / D 9,7, bet 100 (exactly 100 left), next 10 | true | true | PASS |
+| T121 | bankroll 0 after exact double | bankroll 200, P 5,6 / D 9,7, bet 100 (exactly 100 left), next 10 | 0 | 0 | PASS |
+| T122 | canSplit on 8,8 | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | true | true | PASS |
+| T123 | split accepted | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | true | true | PASS |
+| T124 | two hands after split | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 2 | 2 | PASS |
+| T125 | each split hand has 2 cards | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 22 | 22 | PASS |
+| T126 | each split hand bet 100 | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 200 | 200 | PASS |
+| T127 | bankroll 800 after split | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 800 | 800 | PASS |
+| T128 | currentBet 200 after split | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 200 | 200 | PASS |
+| T129 | active hand 0 after split | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 0 | 0 | PASS |
+| T130 | still PlayerTurn after split | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | PlayerTurn | PlayerTurn | PASS |
+| T131 | second split (8,3 hand, split used) refused in PlayerTurn, nothing changes | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | false, PlayerTurn shoe=306 bank=800 pend=100 cards P4/D2 | false, PlayerTurn shoe=306 bank=800 pend=100 cards P4/D2 | PASS |
+| T132 | double allowed on fresh split hand (8,3) | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | true | true | PASS |
+| T133 | hit hand 1 (8,3 + 8 = 19) | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | true | true | PASS |
+| T134 | stand hand 1 | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | true | true | PASS |
+| T135 | active hand moves to hand 2 | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 1 | 1 | PASS |
+| T136 | hand 1 untouched after moving on (19) | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 19 | 19 | PASS |
+| T137 | stand hand 2 | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | true | true | PASS |
+| T138 | after both hands -> DealerTurn | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | DealerTurn | DealerTurn | PASS |
+| T139 | two results after split | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 2 | 2 | PASS |
+| T140 | split round: 312 cards accounted after settle | P 8,8 / D 9,7, bet 100; split; next cards 3 (hand1), 10 (hand2), 8 (hand1 hit) | 312 | 312 | PASS |
+| T141 | resplit of 8,8 (only one split per round) refused in PlayerTurn, nothing changes | P 8,8 / D 9,7, re-pair: split, next 8 to hand 1 | false, PlayerTurn shoe=306 bank=800 pend=100 cards P4/D2 | false, PlayerTurn shoe=306 bank=800 pend=100 cards P4/D2 | PASS |
+| T142 | split K,Q (different ranks) refused in PlayerTurn, nothing changes | P K,Q / D 9,7, bet 100 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=900 pend=100 cards P2/D2 | PASS |
+| T143 | canSplit false when unaffordable | bankroll 150, P 8,8 / D 9,7, bet 100 | true | true | PASS |
+| T144 | split unaffordable refused in PlayerTurn, nothing changes | bankroll 150, P 8,8 / D 9,7, bet 100 | false, PlayerTurn shoe=308 bank=50 pend=100 cards P2/D2 | false, PlayerTurn shoe=308 bank=50 pend=100 cards P2/D2 | PASS |
+| T145 | split after a hit (3 cards) refused in PlayerTurn, nothing changes | P 8,8 / D 9,7, bet 100; hit 2 | false, PlayerTurn shoe=307 bank=900 pend=100 cards P3/D2 | false, PlayerTurn shoe=307 bank=900 pend=100 cards P3/D2 | PASS |
+| T146 | split aces accepted | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | true | true | PASS |
+| T147 | split aces: both hands finished | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | true | true | PASS |
+| T148 | split aces: one card each (2 cards per hand) | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | 22 | 22 | PASS |
+| T149 | split aces: straight to DealerTurn | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | DealerTurn | DealerTurn | PASS |
+| T150 | split aces: hit refused | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | true | true | PASS |
+| T151 | split aces: A+K is not blackjack | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | true | true | PASS |
+| T152 | split aces: A+K vs 17 is Win (1:1, not 3:2) | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | Win | Win | PASS |
+| T153 | split aces: A+K net +100 | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | 100 | 100 | PASS |
+| T154 | split aces: A+5 (soft 16) vs 17 Lose net -100 | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | -100 | -100 | PASS |
+| T155 | split aces: bankroll 1000 (+100 -100) | P A,A / D 9,8, bet 100; split; next K (hand1), 5 (hand2) | 1000 | 1000 | PASS |
+| T156 | placeBet accepted | P 10,7 / D A,K, bet 100 | true | true | PASS |
+| T157 | dealer A-up blackjack: round ends at once (RoundOver) | P 10,7 / D A,K, bet 100 | RoundOver | RoundOver | PASS |
+| T158 | dealerHadBlackjack true | P 10,7 / D A,K, bet 100 | true | true | PASS |
+| T159 | hole revealed on dealer blackjack | P 10,7 / D A,K, bet 100 | true | true | PASS |
+| T160 | player loses 100 | P 10,7 / D A,K, bet 100 | -100 | -100 | PASS |
+| T161 | outcome Lose | P 10,7 / D A,K, bet 100 | Lose | Lose | PASS |
+| T162 | no player action possible | P 10,7 / D A,K, bet 100 | true | true | PASS |
+| T163 | player still has 2 cards | P 10,7 / D A,K, bet 100 | 2 | 2 | PASS |
+| T164 | dealer 10-up blackjack: RoundOver | P 9,9 / D K,A, bet 100 | RoundOver | RoundOver | PASS |
+| T165 | split refused after peek blackjack | P 9,9 / D K,A, bet 100 | true | true | PASS |
+| T166 | bankroll 900 | P 9,9 / D K,A, bet 100 | 900 | 900 | PASS |
+| T167 | dealer A-up without blackjack: PlayerTurn | P 10,7 / D A,9, bet 100 | PlayerTurn | PlayerTurn | PASS |
+| T168 | hole still hidden (silent peek) | P 10,7 / D A,9, bet 100 | true | true | PASS |
+| T169 | dealerHadBlackjack false | P 10,7 / D A,9, bet 100 | true | true | PASS |
+| T170 | both blackjack: RoundOver | P A,K / D A,Q, bet 100 | RoundOver | RoundOver | PASS |
+| T171 | both blackjack: Push | P A,K / D A,Q, bet 100 | Push | Push | PASS |
+| T172 | both blackjack: bankroll 1000 | P A,K / D A,Q, bet 100 | 1000 | 1000 | PASS |
+| T173 | player natural: RoundOver at once | P A,K / D 9,7, bet 100 | RoundOver | RoundOver | PASS |
+| T174 | player natural: Blackjack | P A,K / D 9,7, bet 100 | Blackjack | Blackjack | PASS |
+| T175 | player natural: net +150 (3:2) | P A,K / D 9,7, bet 100 | 150 | 150 | PASS |
+| T176 | player natural: bankroll 1150 | P A,K / D 9,7, bet 100 | 1150 | 1150 | PASS |
+| T177 | player natural: dealer drew nothing | P A,K / D 9,7, bet 100 | 2 | 2 | PASS |
+| T178 | blackjack on 15 pays 22 (3:2 rounded down) | P A,J / D 9,7, bet 15 | 22 | 22 | PASS |
+| T179 | bankroll 1022 | P A,J / D 9,7, bet 15 | 1022 | 1022 | PASS |
+| T180 | hole hidden at start of DealerTurn | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | true | true | PASS |
+| T181 | step 1 flips the hole card | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | true | true | PASS |
+| T182 | step 1 draws nothing (2 cards) | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | 2 | 2 | PASS |
+| T183 | step 2 draws one card (3 cards, total 9) | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | 309 | 309 | PASS |
+| T184 | still DealerTurn after step 2 | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | DealerTurn | DealerTurn | PASS |
+| T185 | step 3 draws one card (4 cards, total 14) | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | 414 | 414 | PASS |
+| T186 | step 4 draws one card (5 cards, total 20) | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | 520 | 520 | PASS |
+| T187 | still DealerTurn at 20 until the settle step | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | DealerTurn | DealerTurn | PASS |
+| T188 | step 5 settles: RoundOver, no extra card | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | 51 | 51 | PASS |
+| T189 | 19 vs 20: Lose | P 10,9 / D 2,3; stand; dealer draws 4,5,6 | Lose | Lose | PASS |
+| T190 | hard 17: dealer stands (2 cards) | P 10,9 / D 10,7; stand | 2 | 2 | PASS |
+| T191 | hard 17: flip + settle = 2 steps | P 10,9 / D 10,7; stand | 2 | 2 | PASS |
+| T192 | A-up 6-hole: PlayerTurn | P 10,9 / D A,6 (soft 17, no BJ); stand | PlayerTurn | PlayerTurn | PASS |
+| T193 | soft 17 (A,6): dealer stands, 2 cards | P 10,9 / D A,6 (soft 17, no BJ); stand | 2 | 2 | PASS |
+| T194 | 19 vs soft 17: Win | P 10,9 / D A,6 (soft 17, no BJ); stand | Win | Win | PASS |
+| T195 | drawn soft 17 (2,4,A): dealer stands at 3 cards | P 10,9 / D 2,4; stand; dealer draws A (soft 17), then 10 available | 3 | 3 | PASS |
+| T196 | dealer total 17 soft | P 10,9 / D 2,4; stand; dealer draws A (soft 17), then 10 available | true | true | PASS |
+| T197 | dealer 16 must hit: 21 with 3 cards | P 10,9 / D 10,6; stand; dealer draws 5 | 321 | 321 | PASS |
+| T198 | player bust -> DealerTurn automatically | P 10,6 / D 5,6; hit 10 (bust) | DealerTurn | DealerTurn | PASS |
+| T199 | all hands bust: dealer draws no card (2 cards at 11) | P 10,6 / D 5,6; hit 10 (bust) | 2 | 2 | PASS |
+| T200 | all hands bust: shoe unchanged during dealer turn | P 10,6 / D 5,6; hit 10 (bust) | 307 | 307 | PASS |
+| T201 | all hands bust: hole still flipped | P 10,6 / D 5,6; hit 10 (bust) | true | true | PASS |
+| T202 | all hands bust: outcome Bust | P 10,6 / D 5,6; hit 10 (bust) | Bust | Bust | PASS |
+| T203 | all hands bust: flip + settle = 2 steps | P 10,6 / D 5,6; hit 10 (bust) | 2 | 2 | PASS |
+| T204 | split hand 1 bust moves to hand 2 | P 8,8 / D 5,6; split; 6,6; hit 10 each (both bust) | 1 | 1 | PASS |
+| T205 | both split hands bust -> DealerTurn | P 8,8 / D 5,6; split; 6,6; hit 10 each (both bust) | DealerTurn | DealerTurn | PASS |
+| T206 | both split hands bust: dealer draws nothing | P 8,8 / D 5,6; split; 6,6; hit 10 each (both bust) | 2 | 2 | PASS |
+| T207 | both split hands bust: net -200 | P 8,8 / D 5,6; split; 6,6; hit 10 each (both bust) | -200 | -200 | PASS |
+| T208 | one split hand alive: dealer draws (3 cards, 21) | P 8,8 / D 5,6; split; 6,6; hit 10 on hand 1 (bust), stand hand 2; dealer draws 10 | 321 | 321 | PASS |
+| T209 | hand at 21 stands automatically -> DealerTurn | P 10,6 / D 9,7; hit 5 -> 21 | DealerTurn | DealerTurn | PASS |
+| T210 | Betting: hole not revealed (no cards) | P 2,3 / D 9,7; hit 2, hit 3 | true | true | PASS |
+| T211 | PlayerTurn after deal: hole hidden | P 2,3 / D 9,7; hit 2, hit 3 | true | true | PASS |
+| T212 | PlayerTurn after hit 1: hole hidden | P 2,3 / D 9,7; hit 2, hit 3 | true | true | PASS |
+| T213 | PlayerTurn after hit 2: hole hidden | P 2,3 / D 9,7; hit 2, hit 3 | true | true | PASS |
+| T214 | DealerTurn before first step: hole hidden | P 2,3 / D 9,7; hit 2, hit 3 | true | true | PASS |
+| T215 | after first dealerStep: revealed | P 2,3 / D 9,7; hit 2, hit 3 | true | true | PASS |
+| T216 | RoundOver: revealed | P 2,3 / D 9,7; hit 2, hit 3 | true | true | PASS |
+| T217 | next Betting: hidden again | P 2,3 / D 9,7; hit 2, hit 3 | true | true | PASS |
+| T218 | next round PlayerTurn: hidden | P 2,3 / D 9,7; hit 2, hit 3 | true | true | PASS |
+| T219 | double on split hand 1 moves to hand 2 | P 8,8 / D 9,7; split; 2,3; double hand 1 (draw 10) | 1 | 1 | PASS |
+| T220 | split + double, hand 2 still to play: hole hidden | P 8,8 / D 9,7; split; 2,3; double hand 1 (draw 10) | true | true | PASS |
+| T221 | payout: Win 1:1 (19 vs 17) | stack 4 cards, bet 100, actions 'S' | Win net 100 bank 1100 | Win net 100 bank 1100 | PASS |
+| T222 | payout: Lose (17 vs 19) | stack 4 cards, bet 100, actions 'S' | Lose net -100 bank 900 | Lose net -100 bank 900 | PASS |
+| T223 | payout: Push (18 vs 18) | stack 4 cards, bet 100, actions 'S' | Push net 0 bank 1000 | Push net 0 bank 1000 | PASS |
+| T224 | payout: DealerBust 1:1 (12 vs 10,6,10) | stack 5 cards, bet 100, actions 'S' | DealerBust net 100 bank 1100 | DealerBust net 100 bank 1100 | PASS |
+| T225 | payout: Bust (10,6,10) | stack 5 cards, bet 100, actions 'H' | Bust net -100 bank 900 | Bust net -100 bank 900 | PASS |
+| T226 | payout: Blackjack 3:2 (A,K vs 10,7) | stack 4 cards, bet 100, actions '' | Blackjack net 150 bank 1150 | Blackjack net 150 bank 1150 | PASS |
+| T227 | payout: Blackjack 3:2 on odd bet 25 -> +37 | stack 4 cards, bet 25, actions '' | Blackjack net 37 bank 1037 | Blackjack net 37 bank 1037 | PASS |
+| T228 | payout: Dealer blackjack beats 20 (peek) | stack 4 cards, bet 100, actions '' | Lose net -100 bank 900 | Lose net -100 bank 900 | PASS |
+| T229 | payout: Both blackjack push | stack 4 cards, bet 100, actions '' | Push net 0 bank 1000 | Push net 0 bank 1000 | PASS |
+| T230 | payout: Double win (11 + 10 vs 18) +200 | stack 5 cards, bet 100, actions 'D' | Win net 200 bank 1200 | Win net 200 bank 1200 | PASS |
+| T231 | payout: Double lose (11 + 2 vs 18) -200 | stack 5 cards, bet 100, actions 'D' | Lose net -200 bank 800 | Lose net -200 bank 800 | PASS |
+| T232 | payout: Double vs dealer bust +200 | stack 6 cards, bet 100, actions 'D' | DealerBust net 200 bank 1200 | DealerBust net 200 bank 1200 | PASS |
+| T233 | payout: Three-card 21 vs dealer three-card 21 push | stack 6 cards, bet 100, actions 'H' | Push net 0 bank 1000 | Push net 0 bank 1000 | PASS |
+| T234 | payout: Player bust loses even if dealer would bust | stack 6 cards, bet 100, actions 'H' | Bust net -100 bank 900 | Bust net -100 bank 900 | PASS |
+| T235 | payout: Split: hand1 19 Win, hand2 15 Lose vs 18 -> net 0 | stack 6 cards, bet 100, actions 'PSS' | Win net 0 bank 1000 | Win net 0 bank 1000 | PASS |
+| T236 | payout: Split: both win vs dealer bust +200 | stack 7 cards, bet 100, actions 'PSS' | DealerBust net 200 bank 1200 | DealerBust net 200 bank 1200 | PASS |
+| T237 | payout: Split 10s: 10+A = 21 is Win (not blackjack) +100 each | stack 6 cards, bet 100, actions 'P' | Win net 200 bank 1200 | Win net 200 bank 1200 | PASS |
+| T238 | after first 500 loss: Betting with 500 | default table; lose 500 twice (P 10,7 / D 10,9 x2) | Betting 500 | Betting 500 | PASS |
+| T239 | bankroll 0 after second loss | default table; lose 500 twice (P 10,7 / D 10,9 x2) | 0 | 0 | PASS |
+| T240 | bankroll 0 -> GameOver | default table; lose 500 twice (P 10,7 / D 10,9 x2) | GameOver | GameOver | PASS |
+| T241 | GameOver: 312 cards, all in the shoe | default table; lose 500 twice (P 10,7 / D 10,9 x2) | 312 | 312 | PASS |
+| T242 | GameOver: pending bet 0 | default table; lose 500 twice (P 10,7 / D 10,9 x2) | 0 | 0 | PASS |
+| T243 | Play Again accepted | default table; lose 500 twice (P 10,7 / D 10,9 x2) | true | true | PASS |
+| T244 | Play Again resets bankroll to 1000 | default table; lose 500 twice (P 10,7 / D 10,9 x2) | 1000 | 1000 | PASS |
+| T245 | Play Again -> Betting, pending 0 | default table; lose 500 twice (P 10,7 / D 10,9 x2) | Betting 0 | Betting 0 | PASS |
+| T246 | Play Again keeps 312 cards | default table; lose 500 twice (P 10,7 / D 10,9 x2) | 312 | 312 | PASS |
+| T247 | Play Again: can bet again | default table; lose 500 twice (P 10,7 / D 10,9 x2) | true | true | PASS |
+| T248 | second playAgain mid-round refused in PlayerTurn, nothing changes | default table; lose 500 twice (P 10,7 / D 10,9 x2) | false, PlayerTurn shoe=300 bank=900 pend=100 cards P2/D2 | false, PlayerTurn shoe=300 bank=900 pend=100 cards P2/D2 | PASS |
+| T249 | bankroll 9 (< 10) -> GameOver | bankroll 19; bet 10 lose -> 9 | GameOver | GameOver | PASS |
+| T250 | Play Again resets to starting bankroll 19 | bankroll 19; bet 10 lose -> 9 | true | true | PASS |
+| T251 | bankroll exactly 10 -> Betting (not game over) | bankroll 20; bet 10 lose -> 10 | Betting | Betting | PASS |
+| T252 | re-offered bet 10 | bankroll 20; bet 10 lose -> 10 | 10 | 10 | PASS |
+| T253 | bankroll 5 at start -> GameOver immediately | table constructed with bankroll 5 | GameOver | GameOver | PASS |
+| T254 | playAgain when starting bankroll < 10 refused in GameOver, nothing changes | table constructed with bankroll 5 | false, GameOver shoe=312 bank=5 pend=0 cards P0/D0 | false, GameOver shoe=312 bank=5 pend=0 cards P0/D0 | PASS |
+| T255 | 300 rounds played | seed 11; 300 rounds bet 10 + stand | 300 | 300 | PASS |
+| T256 | reshuffle happened at least 3 times | seed 11; 300 rounds bet 10 + stand | true | true | PASS |
+| T257 | draw pile never grows during a round | seed 11; 300 rounds bet 10 + stand | 0 | 0 | PASS |
+| T258 | reshuffle flag never set during a round | seed 11; 300 rounds bet 10 + stand | 0 | 0 | PASS |
+| T259 | after every reshuffle all 312 cards are in the draw pile | seed 11; 300 rounds bet 10 + stand | 0 | 0 | PASS |
+| T260 | reshuffle flag cleared by the next deal | seed 11; 300 rounds bet 10 + stand | 0 | 0 | PASS |
+| T261 | shoe never ran far past 75% (no mid-round reshuffle needed) | seed 11; 300 rounds bet 10 + stand | true | true | PASS |
+| T262 | 75% dealt while still in RoundOver: no reshuffle yet | seed 12; deal until 234 dealt, check flag only at nextRound | true | true | PASS |
+| T263 | nextRound reshuffles: flag set, 312 in draw pile | seed 12; deal until 234 dealt, check flag only at nextRound | true | true | PASS |
+| T264 | fuzz seed 101: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | seed 101, 2000 rounds, random legal+illegal actions | 2000 rounds, 0 violations | 2000 rounds, 0 violations; actions 83324, accepted 12598, refused 70726, splits 30, doubles 518, reshuffles 44, game overs 80 | PASS |
+| T265 | fuzz seed 202: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | seed 202, 2000 rounds, random legal+illegal actions | 2000 rounds, 0 violations | 2000 rounds, 0 violations; actions 82735, accepted 12465, refused 70270, splits 38, doubles 586, reshuffles 45, game overs 58 | PASS |
+| T266 | fuzz seed 303: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | seed 303, 2000 rounds, random legal+illegal actions | 2000 rounds, 0 violations | 2000 rounds, 0 violations; actions 88231, accepted 12554, refused 75677, splits 38, doubles 538, reshuffles 45, game overs 74 | PASS |
+| T267 | fuzz seed 404: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | seed 404, 2000 rounds, random legal+illegal actions | 2000 rounds, 0 violations | 2000 rounds, 0 violations; actions 82555, accepted 12491, refused 70064, splits 31, doubles 508, reshuffles 44, game overs 71 | PASS |
+| T268 | fuzz seed 505: invariants hold (312 cards, bankroll>=0, refused = no change, legal transitions, chips conserved, dealer rule, hole hidden) | seed 505, 2000 rounds, random legal+illegal actions | 2000 rounds, 0 violations | 2000 rounds, 0 violations; actions 82443, accepted 12516, refused 69927, splits 28, doubles 557, reshuffles 44, game overs 63 | PASS |
+| T269 | fuzz total rounds | sum of the 5 fuzz seeds | 10000 | 10000 | PASS |
+| T270 | fuzz exercised splits, doubles, reshuffles and game overs | sum of the 5 fuzz seeds | true | true | PASS |
+
+Coverage map of the requested areas: state machine order T001-T032; refused actions in every
+state T033-T075 (Betting, PlayerTurn, DealerTurn, RoundOver, GameOver); bet limits 10/500/bankroll
+and chip building T076-T109; double and split legality/affordability, one split per round,
+split aces T110-T155; dealer peek and naturals T156-T179; dealerStep one card at a time, hard 17,
+soft 17 (dealt and drawn), dealer 16, no draw when all hands bust, auto-stand at 21 T180-T209;
+hole card hidden until DealerTurn T210-T220; every payout type T221-T237; game over below 10,
+exactly 10, Play Again reset T238-T254; reshuffle only between rounds T255-T263; random fuzz
+T264-T270.
+
+## GUI runs (`blackjack_gui.exe`)
+
+Each run wrapped in `timeout 300` (exit 124 would mean a hang). The autoplay runs opened a
+window on screen for their duration (about 40 s for 50 rounds, about 160-170 s for 200 rounds).
+
+| ID | Command | Expected | Exit code | Output line | Result |
+|---|---|---|---|---|---|
+| G01 | `blackjack_gui --autoplay 50` | exit 0, AUTOPLAY PASS | 0 | `AUTOPLAY PASS: 50 rounds, 2469 frames checked, 133 illegal actions probed and refused, final bankroll 605, cards 312/312.` | PASS |
+| G02 | `blackjack_gui --autoplay 200 --seed 7` | exit 0, AUTOPLAY PASS | 0 | `AUTOPLAY PASS: 200 rounds, 9582 frames checked, 484 illegal actions probed and refused, final bankroll 307, cards 312/312.` | PASS |
+| G03 | `blackjack_gui --autoplay 200 --seed 2026` | exit 0, AUTOPLAY PASS | 0 | `AUTOPLAY PASS: 200 rounds, 9972 frames checked, 532 illegal actions probed and refused, final bankroll 635, cards 312/312.` | PASS |
+| G04 | `blackjack_gui --autoplay` (missing N) | usage line, exit 2 | 2 | `Usage: blackjack_gui [--autoplay N] [--seed S \| S]` | PASS |
+| G05 | `blackjack_gui --autoplay 0` | usage, exit 2 | 2 | usage line (same) | PASS |
+| G06 | `blackjack_gui --autoplay abc` | usage, exit 2 | 2 | usage line | PASS |
+| G07 | `blackjack_gui --autoplay -5` | usage, exit 2 | 2 | usage line | PASS |
+| G08 | `blackjack_gui --seed` (missing S) | usage, exit 2 | 2 | usage line | PASS |
+| G09 | `blackjack_gui --seed xyz` | usage, exit 2 | 2 | usage line | PASS |
+| G10 | `blackjack_gui --bogus` | usage, exit 2 | 2 | usage line | PASS |
+| G11 | `blackjack_gui abc` | usage, exit 2 | 2 | usage line | PASS |
+| G12 | `blackjack_gui --autoplay 1234567890` (10 digits, over the 9-digit limit) | usage, exit 2 | 2 | usage line | PASS |
+| G13 | `blackjack_gui 12.5` | usage, exit 2 | 2 | usage line | PASS |
+
+The bad-argument cases print the usage line on stderr and exit before any window is opened.
+
+## Failures for the Developer (Phase 2)
+
+None. All 588 checks passed.
+
+Observations (not failures):
+1. `BlackjackTable` has no test hook to stack its shoe (see above). Tests work around it without touching `src/`.
+2. The console executable could not be relinked in place because the user's `blackjack.exe`
+   (PID 14020) holds the file. Rebuild `blackjack.exe` once that process is closed.
+
+## Not covered here (left to the human programmer in the loop)
+
+- Visual appearance and layout: felt colour, card faces and suit shapes, red/black suits,
+  face-down pattern, soft/BUST/BLACKJACK labels, side-by-side split hands and active-hand
+  highlight, greyed-out buttons, result banners, reshuffle notice, game-over screen.
+- Mouse clicks, keyboard shortcuts (H/S/D/P/Enter/C/1-4/Q), F12 screenshot output in `images/`,
+  closing the window mid-game, and the 0.6 s dealer pacing in normal (non-autoplay) play.
+  Autoplay exercises the model actions and the hole-card drawing rule, but not real input events.
+
+## How to re-run (Phase 2)
+
+```
+export PATH=/c/msys64/ucrt64/bin:$PATH
+# table tests (no window)
+g++ -std=c++17 -Wall -Wextra -Isrc -o tests/run_table_tests tests/test_table.cpp src/Card.cpp src/Shoe.cpp src/Hand.cpp src/Participant.cpp src/Bettor.cpp src/Player.cpp src/Dealer.cpp src/Rules.cpp src/BlackjackTable.cpp
+./tests/run_table_tests > tests/table_output.txt
+# regression
+./tests/run_tests > tests/unit_output.txt
+BLACKJACK_EXE=./tests/blackjack_console.exe bash tests/blackbox.sh   # or plain bash tests/blackbox.sh
+# GUI
+timeout 300 ./blackjack_gui --autoplay 50; echo $?
+timeout 300 ./blackjack_gui --autoplay 200 --seed 7; echo $?
+timeout 300 ./blackjack_gui --bogus; echo $?    # expect usage, 2
+```
