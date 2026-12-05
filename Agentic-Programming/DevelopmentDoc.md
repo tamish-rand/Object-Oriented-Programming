@@ -164,6 +164,43 @@ These resolve points the requirements above leave open:
 2. Never crash on bad input.
 3. Clean, readable console display.
 
+## Graphical Version (Phase 2)
+The game must also be a visually interactive, playable game in a window, not just terminal input. All rules, requirements, clarifications, failure conditions and priorities above apply unchanged. The console version stays and must keep building and passing its tests.
+
+### Library and Build
+- raylib 5.5 (C++17, installed through MSYS2 ucrt64). No other dependencies and no image or sound asset files are required.
+- Build: `g++ -std=c++17 -Wall -Wextra -Isrc -o blackjack_gui gui/*.cpp <all src/*.cpp except main.cpp and the console-only files> -lraylib -lopengl32 -lgdi32 -lwinmm`
+- GUI source goes in `gui/`; the UI-independent model goes in `src/`.
+
+### GUI Class Design (SRP / ISP)
+The rule logic must not be duplicated inside drawing code. The GUI reuses `Card`, `Shoe`, `Hand`, `Participant`, `Bettor`, `Player`, `Dealer`, and `Game::evaluate`/`Game::payout`.
+
+| Class | Single responsibility |
+|---|---|
+| `BlackjackTable` (src/) | UI-independent round state machine: `Betting -> PlayerTurn -> DealerTurn -> RoundOver -> (Betting or GameOver)`. Exposes actions (`placeBet`, `hit`, `stand`, `doubleDown`, `split`, `dealerStep`, `nextRound`) that return whether they were legal, plus read-only queries (state, hands, legal actions, bankroll, results, card count = 312). No raylib, no I/O, so it is unit-testable. |
+| `CardRenderer` (gui/) | Draws one card face up or face down at a position. Knows nothing about rules. |
+| `Button` (gui/) | Clickable rectangle with label, hover and disabled looks, and an optional keyboard shortcut. |
+| `TableView` (gui/) | Draws the table from `BlackjackTable`'s read-only state: hands, totals, bets, bankroll, messages. Never changes game state. |
+| `GuiGame` (gui/) | Owns the window loop. Turns clicks and keys into `BlackjackTable` actions and paces the dealer's draws. |
+
+### Screen and Interaction Requirements
+- Window about 1280x720 with a green felt table. Dealer area at the top, player area at the bottom, controls along the bottom edge.
+- Cards are drawn as white rounded rectangles showing rank and suit, with hearts and diamonds in red and clubs and spades in black. The hole card is drawn face down (patterned back) until the player's turn is over. It must never be drawn face up early.
+- Each hand shows its total, with soft hands as "soft 17", plus "BUST" and "BLACKJACK" labels. After a split, both hands appear side by side, the active hand is highlighted, and each shows its own bet.
+- Always visible: bankroll, current bet, and cards left in the shoe.
+- Betting: chip buttons (+10, +25, +100, +500), Clear, and Deal. The bet can never go above 500 or the bankroll, and Deal is disabled below 10.
+- Actions: Hit, Stand, Double, Split buttons. A button is greyed out and does nothing whenever the move is illegal. Keyboard shortcuts H, S, D, P, and Enter for Deal or Next Round.
+- The dealer's hole card flips, then the dealer draws one card at a time with a short delay (about 0.6 s) so the player can watch.
+- Round results: a banner for each hand (Win / Lose / Push / Blackjack / Bust) and chips won or lost, then a Next Round button.
+- Reshuffle notice when the shoe is reshuffled between rounds.
+- Game over screen when the bankroll is below 10, with Play Again (reset to 1,000) and Quit.
+- F12 saves a screenshot into `images/` (for the lab deliverable).
+- Closing the window at any time exits cleanly. Clicking anywhere, mashing keys, or clicking disabled buttons must never crash, freeze, or change the game illegally.
+
+### GUI Validation
+- `blackjack_gui --autoplay N` plays N rounds by itself, with fast random legal actions and visible on screen. It checks the 312-card count, bankroll >= 0 and the hole card rule every frame, then exits with code 0, or code 1 with a message if any invariant failed. This lets the Tester run the GUI without clicking.
+- `BlackjackTable` is unit-tested directly (no window needed).
+
 ## Methods of Execution and Validation (Programmer in the Loop)
 
 Pipeline:
