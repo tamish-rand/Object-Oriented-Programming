@@ -1,0 +1,231 @@
+[PASS] U001 Card value of 2 | expected: 2 | actual: 2
+[PASS] U002 Card value of 3 | expected: 3 | actual: 3
+[PASS] U003 Card value of 4 | expected: 4 | actual: 4
+[PASS] U004 Card value of 5 | expected: 5 | actual: 5
+[PASS] U005 Card value of 6 | expected: 6 | actual: 6
+[PASS] U006 Card value of 7 | expected: 7 | actual: 7
+[PASS] U007 Card value of 8 | expected: 8 | actual: 8
+[PASS] U008 Card value of 9 | expected: 9 | actual: 9
+[PASS] U009 Card value of 10 | expected: 10 | actual: 10
+[PASS] U010 Card value J | expected: 10 | actual: 10
+[PASS] U011 Card value Q | expected: 10 | actual: 10
+[PASS] U012 Card value K | expected: 10 | actual: 10
+[PASS] U013 Card value A (11 before hand adjustment) | expected: 11 | actual: 11
+[PASS] U014 K is ten-value, A is not | expected: true | actual: true
+[PASS] U015 Card toString 10H | expected: "10H" | actual: "10H"
+[PASS] U016 Card toString AS | expected: "AS" | actual: "AS"
+[PASS] U017 Hand 10+7 = 17 | expected: 17 | actual: 17
+[PASS] U018 Hand A+6 = 17 | expected: 17 | actual: 17
+[PASS] U019 Hand A+6 is soft | expected: true | actual: true
+[PASS] U020 Hand A+6 text 'soft 17' | expected: "soft 17" | actual: "soft 17"
+[PASS] U021 Hand A+A = 12 (soft) | expected: 12 | actual: 12
+[PASS] U022 Hand A+A+9 = 21 | expected: 21 | actual: 21
+[PASS] U023 Hand A+A+A+A = 14 | expected: 14 | actual: 14
+[PASS] U024 Hand A+6+10 = 17 hard | expected: 17 | actual: 17
+[PASS] U025 Hand A+6+10 not soft | expected: true | actual: true
+[PASS] U026 Hand A+6+10 text '17' | expected: "17" | actual: "17"
+[PASS] U027 Hand 10+6+A+A = 18 hard | expected: 18 | actual: 18
+[PASS] U028 Hand A+9+A (soft 21) | expected: 21 | actual: 21
+[PASS] U029 Hand 9+9+A+A+A = 21 | expected: 21 | actual: 21
+[PASS] U030 Hand K+Q+5 = 25 | expected: 25 | actual: 25
+[PASS] U031 Hand K+Q+5 is bust | expected: true | actual: true
+[PASS] U032 Hand K+Q+A = 21 not bust | expected: true | actual: true
+[PASS] U033 Hand K+Q+2 bust text contains 'bust' | expected: true | actual: true
+[PASS] U034 Hand A+K is blackjack | expected: true | actual: true
+[PASS] U035 Hand 10+A is blackjack | expected: true | actual: true
+[PASS] U036 Hand A+K text 'Blackjack!' | expected: "Blackjack!" | actual: "Blackjack!"
+[PASS] U037 Hand 7+7+7 = 21 is NOT blackjack | expected: true | actual: true
+[PASS] U038 Hand A+5+5 = 21 is NOT blackjack | expected: true | actual: true
+[PASS] U039 Split hand A+K is NOT blackjack | expected: true | actual: true
+[PASS] U040 Split hand A+K total 21 | expected: 21 | actual: 21
+[PASS] U041 Split hand A+K text is 'soft 21' (not Blackjack!) | expected: "soft 21" | actual: "soft 21"
+[PASS] U042 canSplit K+K | expected: true | actual: true
+[PASS] U043 canSplit 8+8 | expected: true | actual: true
+[PASS] U044 cannot split K+Q | expected: true | actual: true
+[PASS] U045 cannot split 10+J | expected: true | actual: true
+[PASS] U046 cannot split three cards 8+8+8 | expected: true | actual: true
+[PASS] U047 payout Win bet 100 -> 200 returned | expected: 200 | actual: 200
+[PASS] U048 payout DealerBust bet 100 -> 200 | expected: 200 | actual: 200
+[PASS] U049 payout Lose bet 100 -> 0 | expected: 0 | actual: 0
+[PASS] U050 payout Bust bet 100 -> 0 | expected: 0 | actual: 0
+[PASS] U051 payout Push bet 100 -> 100 | expected: 100 | actual: 100
+[PASS] U052 payout Blackjack bet 10 -> 25 (net +15) | expected: 25 | actual: 25
+[PASS] U053 payout Blackjack bet 15 -> 37 (net +22, rounded down) | expected: 37 | actual: 37
+[PASS] U054 payout Blackjack bet 25 -> 62 (net +37) | expected: 62 | actual: 62
+[PASS] U055 payout Blackjack bet 500 -> 1250 | expected: 1250 | actual: 1250
+[PASS] U056 payout doubled bet 200 Win -> 400 | expected: 400 | actual: 400
+[PASS] U057 evaluate player BJ vs dealer BJ = Push | expected: true | actual: true
+[PASS] U058 evaluate player BJ vs dealer 3-card 21 = Blackjack | expected: true | actual: true
+[PASS] U059 evaluate player 3-card 21 vs dealer BJ = Lose | expected: true | actual: true
+[PASS] U060 evaluate 20 vs 19 = Win | expected: true | actual: true
+[PASS] U061 evaluate 17 vs 19 = Lose | expected: true | actual: true
+[PASS] U062 evaluate 19 vs 19 = Push | expected: true | actual: true
+[PASS] U063 evaluate 17 vs dealer bust = DealerBust | expected: true | actual: true
+[PASS] U064 evaluate player bust vs dealer bust = Bust (player loses) | expected: true | actual: true
+[PASS] U065 evaluate split A+K vs 20 = Win (1:1, not Blackjack) | expected: true | actual: true
+[PASS] U066 payout split A+K vs 20 bet 100 -> 200 | expected: 200 | actual: 200
+[PASS] U067 Fresh shoe has 312 cards | expected: 312 | actual: 312
+[PASS] U068 Fresh shoe draw pile 312 | expected: 312 | actual: 312
+[PASS] U069 Fresh shoe has each of 52 cards exactly 6 times | expected: true | actual: true
+[PASS] U070 Same seed -> same order, different seed -> different order | expected: true | actual: true
+[PASS] U071 needsReshuffle false after 233 dealt | expected: true | actual: true
+[PASS] U072 needsReshuffle true after 234 dealt (75%) | expected: true | actual: true
+[PASS] U073 After reshuffle draw pile is 312 | expected: 312 | actual: 312
+[PASS] U074 After reshuffle discard pile is 0 | expected: 0 | actual: 0
+[PASS] U075 After reshuffle needsReshuffle false | expected: true | actual: true
+[PASS] U076 stackTop places A,2,K in draw order | expected: true | actual: true
+[PASS] U077 stackTop keeps 312 cards (309 + 3 drawn) | expected: 312 | actual: 312
+[PASS] U078 Dealer stands on soft 17 (A+6): draws 0 | expected: 0 | actual: 0
+[PASS] U079 Dealer soft 17 total stays 17 | expected: 17 | actual: 17
+[PASS] U080 Dealer stands on hard 17: draws 0 | expected: 0 | actual: 0
+[PASS] U081 Dealer hits 16: draws 1 | expected: 1 | actual: 1
+[PASS] U082 Dealer 16 + 5 = 21 | expected: 21 | actual: 21
+[PASS] U083 Dealer hits soft 16 then stands on soft 17 | expected: true | actual: true
+[PASS] U084 Dealer hole hidden after deal | expected: true | actual: true
+[PASS] U085 Dealer showHand hides hole as [?] | expected: true | actual: true
+[PASS] U086 Dealer peek detects K up + A hole blackjack | expected: true | actual: true
+[PASS] U087 Peek does not reveal the hole card | expected: true | actual: true
+[PASS] U088 Dealer showHand after reveal shows hole card | expected: true | actual: true
+[PASS] U089 Dealer peek false without blackjack (9+7) | expected: true | actual: true
+[PASS] U090 Dealer draw-to-17 rule holds for 2000 random deals | expected: never below 17, never draws on 17+ | actual: held
+[PASS] U091 placeBet rejects 0 | expected: true | actual: true
+[PASS] U092 placeBet rejects negative | expected: true | actual: true
+[PASS] U093 placeBet rejects more than bankroll | expected: true | actual: true
+[PASS] U094 bankroll unchanged after rejected bets | expected: 150 | actual: 150
+[PASS] U095 placeBet 100 accepted | expected: true | actual: true
+[PASS] U096 bet deducted from bankroll | expected: 50 | actual: 50
+[PASS] U097 canDoubleDown false with 50 chips on a 100 bet | expected: true | actual: true
+[PASS] U098 doubleDown refused without enough chips | expected: true | actual: true
+[PASS] U099 canSplit false with 50 chips on a 100 bet (8+8) | expected: true | actual: true
+[PASS] U100 split refused without enough chips | expected: true | actual: true
+[PASS] U101 bankroll still 50, never negative | expected: 50 | actual: 50
+[PASS] U102 still one hand of two cards | expected: 12 | actual: 12
+[PASS] U103 canDoubleDown true with exactly enough chips (100 for 100) | expected: true | actual: true
+[PASS] U104 canSplit true with exactly enough chips | expected: true | actual: true
+[PASS] U105 canDoubleDown false after third card | expected: true | actual: true
+[PASS] U106 canSplit false after third card | expected: true | actual: true
+[PASS] U107 split A+A succeeds | expected: true | actual: true
+[PASS] U108 split A+A: two hands | expected: 2 | actual: 2
+[PASS] U109 split aces: each hand exactly 2 cards | expected: true | actual: true
+[PASS] U110 split aces: both hands finished (no hit) | expected: true | actual: true
+[PASS] U111 split aces: hand 1 A+K is not blackjack | expected: true | actual: true
+[PASS] U112 split aces: hand 2 A+A cannot be re-split | expected: true | actual: true
+[PASS] U113 split aces: no double on split aces | expected: true | actual: true
+[PASS] U114 split aces: bankroll 1000-200 = 800 | expected: 800 | actual: 800
+[PASS] U115 split aces: each hand has original bet 100 | expected: true | actual: true
+[PASS] U116 K+Q cannot be split (needs identical rank) | expected: true | actual: true
+[PASS] U117 trim spaces/tabs | expected: "a b" | actual: "a b"
+[PASS] U118 trim empty | expected: "" | actual: ""
+[PASS] U119 parseWholeNumber '42' = 42 | expected: true | actual: true
+[PASS] U120 parseWholeNumber ' 42 ' = 42 | expected: true | actual: true
+[PASS] U121 parseWholeNumber '' = none | expected: true | actual: true
+[PASS] U122 parseWholeNumber '-5' = none | expected: true | actual: true
+[PASS] U123 parseWholeNumber '+5' = none | expected: true | actual: true
+[PASS] U124 parseWholeNumber '1.5' = none | expected: true | actual: true
+[PASS] U125 parseWholeNumber '50abc' = none | expected: true | actual: true
+[PASS] U126 parseWholeNumber '5 0' = none | expected: true | actual: true
+[PASS] U127 parseWholeNumber huge 20 digits = none (no overflow) | expected: true | actual: true
+[PASS] U128 readBet skips 9 bad inputs then returns 100 | expected: true | actual: true
+[PASS] U129 readBet prompted 10 times | expected: 10 | actual: 10
+[PASS] U130 readBet out-of-range message for 0, 9, 501, huge | expected: 4 | actual: 4
+[PASS] U131 readBet accepts boundary 10 in [10,10] | expected: true | actual: true
+[PASS] U132 readBet rejects 301 when max is bankroll 300 | expected: true | actual: true
+[PASS] U133 readBet returns nullopt on EOF | expected: true | actual: true
+[PASS] U134 readAction rejects d, P, x, hh, empty then accepts lowercase s -> 'S' | expected: true | actual: true
+[PASS] U135 readAction gives double-specific message | expected: true | actual: true
+[PASS] U136 readAction gives split-specific message | expected: true | actual: true
+[PASS] U137 readAction lowercase h -> 'H' | expected: true | actual: true
+[PASS] U138 readAction returns nullopt on EOF | expected: true | actual: true
+[PASS] U139 readPlayAgain rejects 'maybe','yes' then y -> true | expected: true | actual: true
+[PASS] U140 readPlayAgain q -> false | expected: true | actual: true
+[PASS] U141 readPlayAgain EOF -> nullopt | expected: true | actual: true
+[PASS] U142 Round win: playRound returns true | expected: true | actual: true
+[PASS] U143 Round win 19 vs 17: bankroll 1100 | expected: 1100 | actual: 1100
+[PASS] U144 Round win: output 'You win (+100 chips)' | expected: true | actual: true
+[PASS] U145 Round win: dealer line before player acts shows [?] and not the 7 | expected: true | actual: true
+[PASS] U146 Round win: hole-card discipline | expected: "" | actual: ""
+[PASS] U147 Round win: 312 cards accounted | expected: 312 | actual: 312
+[PASS] U148 Round win: all cards back in shoe between rounds | expected: 312 | actual: 312
+[PASS] U149 Round loss 17 vs 19: bankroll 900 | expected: 900 | actual: 900
+[PASS] U150 Round loss: output 'Dealer wins (-100 chips)' | expected: true | actual: true
+[PASS] U151 Round push 18 vs 18: bankroll 1000 | expected: 1000 | actual: 1000
+[PASS] U152 Round push: output 'Push' | expected: true | actual: true
+[PASS] U153 Natural blackjack bet 15: bankroll 1022 | expected: 1022 | actual: 1022
+[PASS] U154 Natural blackjack: output '+22 chips' | expected: true | actual: true
+[PASS] U155 Natural blackjack: player takes no action (no 'Your move') | expected: true | actual: true
+[PASS] U156 Natural blackjack: dealer does not draw | expected: true | actual: true
+[PASS] U157 Natural blackjack: playRound true | expected: true | actual: true
+[PASS] U158 Natural blackjack: hole-card discipline | expected: "" | actual: ""
+[PASS] U159 Natural BJ vs dealer 10-up (no dealer BJ) bet 100: 1150 | expected: 1150 | actual: 1150
+[PASS] U160 Player BJ vs dealer BJ: push, bankroll 1000 | expected: 1000 | actual: 1000
+[PASS] U161 Player BJ vs dealer BJ: no action prompt | expected: true | actual: true
+[PASS] U162 Dealer peek A-up BJ: lose original bet, bankroll 900 | expected: 900 | actual: 900
+[PASS] U163 Dealer peek A-up BJ: round ends, no player action | expected: true | actual: true
+[PASS] U164 Dealer peek A-up BJ: announces dealer blackjack | expected: true | actual: true
+[PASS] U165 Dealer peek: hole-card discipline | expected: "" | actual: ""
+[PASS] U166 Dealer peek 10-up + A hole BJ: bankroll 900, no action | expected: 9000 | actual: 9000
+[PASS] U167 Dealer A-up no BJ: 'no blackjack', player acts | expected: true | actual: true
+[PASS] U168 Dealer A-up no BJ: hole card not revealed by peek | expected: true | actual: true
+[PASS] U169 Dealer soft 17 in game: shows 'soft 17' and does not draw | expected: true | actual: true
+[PASS] U170 Dealer soft 17 vs player 18: bankroll 1100 | expected: 1100 | actual: 1100
+[PASS] U171 Dealer 16 hits in game: 'Dealer draws 1 card' | expected: true | actual: true
+[PASS] U172 Dealer 16+5=21 vs 19: bankroll 900 | expected: 900 | actual: 900
+[PASS] U173 Dealer hard 17 stands in game | expected: true | actual: true
+[PASS] U174 Dealer hard 17 vs 18: bankroll 1100 | expected: 1100 | actual: 1100
+[PASS] U175 Dealer busts 16+K: 'Dealer busts - you win' | expected: true | actual: true
+[PASS] U176 Dealer bust: bankroll 1100 | expected: 1100 | actual: 1100
+[PASS] U177 Player bust: dealer does not draw | expected: true | actual: true
+[PASS] U178 Player bust: bankroll 900 | expected: 900 | actual: 900
+[PASS] U179 Player bust: 312 cards | expected: 312 | actual: 312
+[PASS] U180 Multiple hits allowed then round settles | expected: true | actual: true
+[PASS] U181 Double win 21 vs 17: bankroll 1200 | expected: 1200 | actual: 1200
+[PASS] U182 Double: output 'bet is now 200' | expected: true | actual: true
+[PASS] U183 Double: exactly one action prompt (stands after one card) | expected: 1 | actual: 1
+[PASS] U184 Double loss 13 vs 19: bankroll 800 | expected: 800 | actual: 800
+[PASS] U185 Double bust 26: bankroll 800, dealer does not draw | expected: 8000 | actual: 8000
+[PASS] U186 Double after hit rejected with message | expected: true | actual: true
+[PASS] U187 Double after hit: bet not doubled, 10 vs 17 -> 900 | expected: 900 | actual: 900
+[PASS] U188 Setup: lose 500 -> 500 | expected: 500 | actual: 500
+[PASS] U189 Double refused without enough chips (game) | expected: true | actual: true
+[PASS] U190 Split refused without enough chips (game) | expected: true | actual: true
+[PASS] U191 No double/split happened: 16 vs 17 loses 300 -> 200 | expected: 200 | actual: 200
+[PASS] U192 Split K+K: two hands played | expected: true | actual: true
+[PASS] U193 Split K+K 19 & 18 vs 17: bankroll 1200 | expected: 1200 | actual: 1200
+[PASS] U194 Split K+K: round total +200 | expected: true | actual: true
+[PASS] U195 Split: hole-card discipline | expected: "" | actual: ""
+[PASS] U196 Split: 312 cards | expected: 312 | actual: 312
+[PASS] U197 Split K+Q rejected | expected: true | actual: true
+[PASS] U198 Split K+Q: plays as one hand 20 vs 17 -> 1100 | expected: 1100 | actual: 1100
+[PASS] U199 Re-split 8+8 after split rejected (once per round) | expected: true | actual: true
+[PASS] U200 Re-split rejected: two hands only, 16 & 11 vs 17 -> 800 | expected: 800 | actual: 800
+[PASS] U201 Split aces: only one prompt (no actions after split) | expected: 1 | actual: 1
+[PASS] U202 Split aces: hand 1 A+K pays 1:1 (+100), not 3:2 | expected: true | actual: true
+[PASS] U203 Split aces: hand 2 soft 16 loses | expected: true | actual: true
+[PASS] U204 Split aces: bankroll 1000 | expected: 1000 | actual: 1000
+[PASS] U205 Split 10s, hand 1 gets A = 21 auto-stands, paid 1:1 | expected: true | actual: true
+[PASS] U206 Split 10s: 21 & 19 vs 17 -> 1200 | expected: 1200 | actual: 1200
+[PASS] U207 Double after split (non-aces) allowed | expected: true | actual: true
+[PASS] U208 Double after split: 21(200) & 18(100) vs 17 -> 1300 | expected: 1300 | actual: 1300
+[PASS] U209 Pair of aces vs dealer BJ: no split possible, lose 100 only | expected: true | actual: true
+[PASS] U210 EOF at bet prompt: playRound returns false | expected: true | actual: true
+[PASS] U211 EOF at bet prompt: bankroll 1000 | expected: 1000 | actual: 1000
+[PASS] U212 EOF at bet prompt: no cards dealt (draw pile 312) | expected: 312 | actual: 312
+[PASS] U213 EOF at action prompt: playRound returns false | expected: true | actual: true
+[PASS] U214 EOF at action: stands, 16 vs 17 -> 900 | expected: 900 | actual: 900
+[PASS] U215 EOF at action: 312 cards | expected: 312 | actual: 312
+[PASS] U216 EOF mid split: both hands stand, settles 18 & 18 vs 17 -> 1200 | expected: true | actual: true
+[PASS] U217 run(): EOF at play-again quits cleanly | expected: true | actual: true
+[PASS] U218 run(): Q quits | expected: true | actual: true
+[PASS] U219 Game over: bankroll 5 after losing 500 then 495 | expected: 5 | actual: 5
+[PASS] U220 Game over: prints GAME OVER | expected: true | actual: true
+[PASS] U221 Game over: no play-again prompt once under 10 chips | expected: true | actual: true
+[PASS] U222 Exactly 10 chips is not game over: asks bet (10-10) | expected: true | actual: true
+[PASS] U223 Max bet clamps to bankroll: prompt shows (10-500) at 500 | expected: true | actual: true
+[PASS] U224 Long sessions: no exception / shoe never runs out (1226 rounds, 19 splits, 352 doubles, 15 reshuffles) | expected: no exception | actual: none
+[PASS] U225 Long sessions: bankroll never negative | expected: true | actual: true
+[PASS] U226 Long sessions: 312 cards after every round, each card exactly 6x at end | expected: true | actual: true
+[PASS] U227 Long sessions: reshuffle only at round start and only when >=234 dealt | expected: true | actual: true
+[PASS] U228 Long sessions: hole card hidden until reveal in every round | expected: true | actual: true
+[PASS] U229 Long sessions: splits, doubles and reshuffles all exercised | expected: all > 0 | actual: 1226 rounds, 19 splits, 352 doubles, 15 reshuffles
+
+SUMMARY: 229 passed, 0 failed, 229 total

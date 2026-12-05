@@ -1,0 +1,28 @@
+Ignoring invalid seed 'abc', using a random shuffle.
+==========================================================
+                      BLACKJACK
+  6-deck shoe | Blackjack pays 3:2 | Dealer stands on 17
+  Bets 10-500 | You start with 1000 chips
+==========================================================
+
+----------------------------------------------------------
+Bankroll: 1000 chips
+Place your bet (10-500): 
+  Dealer : [5D] [?]                    (showing 5)
+  You    : [3D] [5H]                   (8)   bet 100
+Your move: [H]it  [S]tand  [D]ouble >   'Q' is not a valid move. Choose from: HSD.
+Your move: [H]it  [S]tand  [D]ouble > 
+End of input - standing on all remaining hands.
+
+Dealer reveals the hole card.
+Dealer draws 1 card.
+Dealer stands.
+
+  Dealer : [5D] [9C] [6S]              (20)
+  You    : [3D] [5H]                   (8)   bet 100
+
+Results:
+  Dealer wins (-100 chips)
+Bankroll: 900 chips
+Input ended. Leaving the table.
+Final bankroll: 900 chips. Thanks for playing!
