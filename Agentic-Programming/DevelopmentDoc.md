@@ -25,15 +25,75 @@ Each class has one responsibility. Small interfaces keep classes from depending 
 
 ```mermaid
 classDiagram
-    class Card { -Rank rank; -Suit suit; +value() int; +toString() string }
-    class Shoe { -vector~Card~ drawPile; -vector~Card~ discardPile; +draw() Card; +discard(cards); +needsReshuffle() bool; +reshuffle(); +totalCards() int }
-    class Hand { -vector~Card~ cards; -int bet; +add(Card); +total() int; +isSoft() bool; +isBust() bool; +isBlackjack() bool; +canSplit() bool }
-    class Participant { <<abstract>> #Hand hand; +hit(Shoe&); +stand(); +showHand() }
-    class Bettor { <<interface>> +placeBet(int); +doubleDown(); +split(); +bankroll() int }
-    class Player
-    class Dealer { -bool holeHidden; +playTurn(Shoe&); +revealHole() }
-    class InputHandler { +readBet(min,max) int; +readAction(allowed) char; +readPlayAgain() bool }
-    class Game { -Shoe shoe; -Player player; -Dealer dealer; +run(); -playRound(); -settle() }
+    class Card {
+        -Rank rank
+        -Suit suit
+        +value() int
+        +toString() string
+    }
+    class Shoe {
+        -vector~Card~ drawPile
+        -vector~Card~ discardPile
+        +draw() Card
+        +discard(cards)
+        +needsReshuffle() bool
+        +reshuffle()
+        +totalCards() int
+    }
+    class Hand {
+        -vector~Card~ cards
+        -int bet
+        +add(Card)
+        +total() int
+        +isSoft() bool
+        +isBust() bool
+        +isBlackjack() bool
+        +canSplit() bool
+    }
+    class Participant {
+        <<abstract>>
+        #vector~Hand~ hands
+        +hit(Shoe&, handIndex) bool
+        +stand(handIndex)
+        +showHand(ostream&)*
+        +returnCards(Shoe&)
+    }
+    class Bettor {
+        <<interface>>
+        +bankroll() int
+        +placeBet(int) bool
+        +canDoubleDown(handIndex) bool
+        +doubleDown(Shoe&, handIndex) bool
+        +canSplit(handIndex) bool
+        +split(Shoe&, handIndex) bool
+        +collect(int)
+    }
+    class Player {
+        -int bankroll
+        +showHand(ostream&)
+    }
+    class Dealer {
+        -bool holeHidden
+        +peekForBlackjack() bool
+        +playTurn(Shoe&) int
+        +revealHole()
+        +showHand(ostream&)
+    }
+    class InputHandler {
+        +readBet(min, max) optional~int~
+        +readAction(allowed) optional~char~
+        +readPlayAgain() optional~bool~
+    }
+    class Game {
+        -Shoe shoe
+        -Player player
+        -Dealer dealer
+        +run() int
+        +playRound() bool
+        -playerTurn() bool
+        -dealerTurn()
+        -settle()
+    }
     Participant <|-- Player
     Participant <|-- Dealer
     Bettor <|.. Player
@@ -41,10 +101,11 @@ classDiagram
     Game *-- Player
     Game *-- Dealer
     Game --> InputHandler
-    Participant o-- Hand
+    Participant *-- Hand
     Hand o-- Card
     Shoe *-- Card
 ```
+*Diagram updated after iteration 2 to match the implementation: `Participant` holds a list of hands so the player can split (the dealer always has one), input methods return `optional` so end of input can be detected, and `hit` returns `bool` so it can refuse a finished hand.*
 
 ### Card Requirement
 - Use a shoe of 6 standard 52-card decks (312 cards), shuffled at the start.
