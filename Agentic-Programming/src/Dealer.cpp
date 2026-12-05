@@ -1,0 +1,46 @@
+#include "Dealer.h"
+
+#include <iomanip>
+
+const Card& Dealer::upCard() const { return hands_[0].card(0); }
+
+bool Dealer::isHoleHidden() const { return holeHidden_; }
+
+void Dealer::revealHole() { holeHidden_ = false; }
+
+bool Dealer::peekForBlackjack() const {
+    const Hand& h = hands_[0];
+    if (h.size() != 2) return false;
+    const Card& up = h.card(0);
+    return (up.isAce() || up.isTenValue()) && h.isBlackjack();
+}
+
+int Dealer::playTurn(Shoe& shoe) {
+    revealHole();
+    int drawn = 0;
+    while (hands_[0].total() < kStandOn) {   // soft 17 is >= 17, so the dealer stands on it
+        hit(shoe);
+        ++drawn;
+    }
+    stand();
+    return drawn;
+}
+
+void Dealer::showHand(std::ostream& out) const {
+    const Hand& h = hands_[0];
+    out << "  Dealer : ";
+    if (holeHidden_ && h.size() >= 2) {
+        // Only the up card is shown; every card after the first is the hidden hole card.
+        std::string shown = "[" + h.card(0).toString() + "] [?]";
+        const Card& up = h.card(0);
+        out << std::left << std::setw(28) << shown
+            << "(showing " << (up.isAce() ? std::string("A") : std::to_string(up.value())) << ")\n";
+    } else {
+        out << std::left << std::setw(28) << h.cardsString() << "(" << h.totalString() << ")\n";
+    }
+}
+
+void Dealer::returnCards(Shoe& shoe) {
+    Participant::returnCards(shoe);
+    holeHidden_ = true;
+}
