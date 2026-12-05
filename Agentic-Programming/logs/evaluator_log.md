@@ -202,3 +202,80 @@ crash-proof single-player blackjack with a clean console. The code delivers that
 seedable `Shoe`, `stackTop` hook, `totalCardsAccounted()` and the injected streams give
 the Tester everything needed. The issues above are polish, plus one spec-interpretation
 question (issue 3) for the programmer in the loop. None blocks moving on to the Tester.
+
+---
+---
+
+# Iteration 2 - verification of the Developer's fixes
+
+Method: I read the changed code (commit a2b1733, `logs/developer_log.md` "Iteration 2")
+and traced the callers of every changed function. I did not run anything.
+
+## Updated summary verdict
+
+**READY. 6/6 issues RESOLVED, 0 regressions in `src/`, 0 new critical issues, 1 new minor note.**
+
+| Category | Iteration 1 | Iteration 2 |
+|---|---|---|
+| Checklist MET | 45 | 46 |
+| Checklist PARTIAL | 2 | 1 (S11 class-diagram deviations, unchanged and still justified) |
+| Checklist NOT MET | 0 | 0 |
+| Critical issues | 0 | 0 |
+| Minor issues open | 6 | 0 (+1 new minor note, N1) |
+
+## Fix-by-fix verification
+
+| # | Issue | Status | Evidence | Reasoning |
+|---|---|---|---|---|
+| 1 | `placeBet` result ignored; `playRound()` has no bankroll guard | RESOLVED | Game.cpp:99-102, 113-119 | When the bankroll is below 10, `playRound` returns false before any reshuffle, prompt or deal. A failed `placeBet` now returns false before dealing, so a hand with a bet of 0 can no longer be dealt. |
+| 2 | `hit()` does not refuse a finished hand | RESOLVED | Participant.h:20-23, Participant.cpp:5-13 | `hit` returns false for an invalid index, a finished hand or a bust hand. The check happens before `shoe.draw()`, so a refused hit moves no card. Split aces, doubled hands and stood hands are now protected in the model itself. |
+| 3 | "no blackjack" message conflicts with Rule 1 "silent" | RESOLVED | Game.cpp:130-148 | The no-blackjack branch prints nothing about the peek. `peekForBlackjack()` already requires an A or 10-value up card (Dealer.cpp:11-16), so removing `dealerCanPeek` does not change the logic. On dealer blackjack the hole card is still revealed (Game.cpp:135-137). |
+| 4 | Single doubled hand not labelled "(doubled)" | RESOLVED | Player.cpp:80-82 | Same label as the split-hand display at Player.cpp:89-90. |
+| 5 | `push_back(second)` copies the Hand | RESOLVED | Player.cpp:4, 60 | Now `hands_.push_back(std::move(second))`, so the code matches its comment. |
+| 6 | Leading-zero bets rejected with a misleading message | RESOLVED | InputHandler.cpp:35-47, 67-75 | Leading zeros are stripped after the all-digits check (`000` stays `0`), and the 9-digit limit now counts only significant digits. `0000000050` parses as 50. Any string reaching `stoll` has at most 9 digits, so overflow is still impossible. Input of more than 9 significant digits gets the range message, which is accurate. |
+
+## Checklist items re-marked
+
+| # | Item | Iteration 1 | Iteration 2 | Reasoning |
+|---|---|---|---|---|
+| R1 | Dealer peek, silent; nothing revealed if no blackjack | PARTIAL | **MET** | The peek is silent when there is no blackjack (Game.cpp:130-132). The reveal and the round-end on blackjack are unchanged. |
+| S11 | Matches the class diagram | PARTIAL (justified) | PARTIAL (justified), unchanged | The three intentional deviations (`vector<Hand>`, `optional<>` input returns, public `playRound`) are still there. Iteration 2 adds a fourth: `hit` returns `bool` where the diagram has `+hit(Shoe&)`. All four are documented and none harms the design. Only the programmer can turn this MET, by updating the diagram. |
+
+## Regression checks requested by the coordinator
+
+1. **Does `Dealer::playTurn` still draw to 17 and terminate?** Yes (Dealer.cpp:18-27).
+   - The loop condition `total() < 17` is unchanged, so the dealer still stands on all 17s, including soft 17.
+   - Inside the loop, `hit` cannot be refused. The total is below 17, so the hand is not bust. The dealer's hand is never finished at that point, because the only `stand()` is after the loop and `returnCards` resets the hand to a fresh `Hand{}` each round (Participant.cpp:19-22).
+   - Each iteration draws one card, and the total cannot go down, so the loop ends. The new `if (!hit(shoe)) break;` is a backstop that also rules out an endless loop.
+   - `drawn` is incremented only after a successful hit, so the "Dealer draws N cards" message stays accurate.
+2. **Other `hit` callers.** I checked every caller.
+   - The four deal calls (Game.cpp:122-125) act on fresh, unfinished, empty hands, so they always succeed. They ignore the return value, which is safe.
+   - The player 'H' call (Game.cpp:191) is reached only inside `while (!isFinished())`, after the bust and 21 checks, so it always succeeds.
+   - No caller needed to change behaviour.
+3. **Is 312-card conservation intact?** Yes.
+   - The refusal in `hit` happens before `shoe.draw()`, so a refused hit moves no card.
+   - The split change replaces a copy with a move, so the card count is the same and the temporary duplicate is gone.
+   - `doubleDown` (Player.cpp:27-35) still draws directly into the hand. It is guarded by `canDoubleDown`, which requires an unfinished 2-card hand, so it cannot draw into a finished hand.
+   - No other path that moves cards changed (Shoe, Hand, `returnCards`).
+4. **Does the `playRound()` early return leave state inconsistent?** No.
+   - *Bankroll guard (Game.cpp:99-102):* it runs before the reshuffle check, the bet and the deal. No chips move, no cards leave the shoe, and the hands are still the empty ones `collectCards` left. Skipping the reshuffle is correct, because the next round that can be played will run the check.
+   - *`placeBet` failure (Game.cpp:114-119):* `placeBet` changes nothing when it fails (Player.cpp:11-12), and the return comes before the first `hit`. So the bankroll is unchanged, the hands are empty and all 312 cards are in the shoe.
+   - *Both cases:* returning false ends the caller's loop. In `run()` neither path can be reached, because `run` checks the bankroll first and `readBet` caps the bet at the bankroll.
+
+## New issues (verified)
+
+- **N1 - minor (test suite, not `src/`) - tests/test_blackjack.cpp:559 (U167):** the test still asserts that the output contains "no blackjack". Fix 3 correctly removed that text to satisfy Rule 1, so this test now fails (the Developer reports 228/229).
+  - This is not a code defect. The test encodes the old, non-compliant behaviour.
+  - *For the Tester:* assert that the player is prompted ("Your move") and that the output before that prompt contains neither "no blackjack" nor the hole card.
+  - *Also for the Tester:* tests for the new behaviour of fixes 2 and 6, such as `hit` on a finished, split-ace or doubled hand returning false with the shoe count unchanged, and `parseWholeNumber("0000000050") == 50`.
+
+No other new issues. In particular I found no new crash, freeze, payout, bankroll or hole-card problem in the iteration 2 changes.
+
+## Thoughts (iteration 2)
+
+The fixes are small, targeted and match the developer log line for line. Fix 2 improves
+the SRP/defence-in-depth story: the "no further cards" rules for split aces and doubles
+are now enforced by the model, consistent with how `Player` already guards double and
+split. The guard comes before any shoe access, so it cannot break card conservation.
+Fix 3 brings the code into line with the spec, which is the source of truth. The only
+follow-up is on the Tester's side (N1). The code is ready.
